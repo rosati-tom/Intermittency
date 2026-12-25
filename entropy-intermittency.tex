@@ -1,0 +1,1000 @@
+% Standalone research note. Compile with latexmk -pdf entropy-intermittency.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext}
+\usepackage{mathtools,amsthm,newpxmath,microtype,needspace}
+\usepackage[textwidth=158mm,textheight=246mm,centering,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{link}{rgb}{.05,.24,.40}
+\usepackage[colorlinks,allcolors=link,bookmarksnumbered,
+ pdftitle={An entropy criterion for intermittency}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\enspace #1}{}}
+\fancyhead[L]{\footnotesize\scshape An entropy criterion for intermittency}
+\fancyhead[R]{\footnotesize\itshape\nouppercase{\leftmark}\qquad\upshape\thepage}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.6em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus 1ex minus .2ex}{1ex}
+\newcommand{\topic}[1]{\par\addvspace{.6em}\Needspace{3\baselineskip}\noindent\emph{#1.}\enspace\ignorespaces}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\push}{_{\#}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\textup{arXiv:}\nolinkurl{#1}}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.02}
+\allowdisplaybreaks[1]
+\clubpenalty=9000 \widowpenalty=9000
+\raggedbottom
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\rk}{\mathcal K}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\grad}{\nabla}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\TVn}{\mathrm{TV}}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries An entropy criterion for intermittency\par}
+\smallskip
+{\itshape A partial result for velocities with critical correlation time}
+\end{center}
+
+Consider an increment of a passive scalar driven by independent Gaussian
+forcing, white in time. Given the velocity, the increment is Gaussian
+with a random variance \(V\). The question is whether the law of the
+velocity, reweighted by \(V/\E V\), becomes increasingly distinguishable
+from its original law as the separation tends to zero.
+
+We give a sufficient condition for a power lower bound on \emph{every}
+normalised moment of order \(p>2\). It involves the size of a transported
+dipole and the conditional second moment of the scalar at an intermediate
+scale. Tightness of the normalised product, which follows from separate estimates,
+suffices for divergence without a rate. Neither condition requires the
+existence of scaling exponents. The estimates on the dipole and the scalar
+are hypotheses. We have not proved that they hold uniformly down to zero
+diffusivity for the Gaussian ensemble considered here. For finite time,
+Section~\ref{unit} reduces the question to two estimates on the free
+dipole at time one.
+
+\section{The energy bias}\label{model}
+Fix \(d\ge2\), \(0<h<1\), \(z=1-h\) and \(a,c>0\). In backward elapsed
+time let the velocity \(v\) be centred Gaussian with covariance
+\begin{equation}\label{cov}
+ \E v_t(x)v_s(y)^\top =
+ c\int (e^{ik\cdot x}-1)(e^{-ik\cdot y}-1)e^{-a|k|^z|t-s|}
+   \Pi_k\,\frac{\nu(\dd k)}{|k|^{d+2h}},\quad
+ \Pi_k=I-\frac{kk^\top}{|k|^2}.
+\end{equation}
+Here \(\nu(\dd k)=(2\pi)^{-d}\dd k\). The velocity vanishes at zero.
+This is the incompressible quasi-Lagrangian model of
+Chaves, Gaw\k{e}dzki, Horvai, Kupiainen and Vergassola
+\cite[\S3]{CGHKV} on the line where the correlation and turnover times
+are comparable. The rescaled process \(R^{-h}v_{t+R^zs}(Rx)\)
+has the law of \(v_s(x)\) for deterministic \(t,R>0\).
+We realise its Fourier coefficients by stationary Ornstein--Uhlenbeck
+processes, with damping \(a|k|^z\). Write \(\FF_t\) for their history
+up to time \(t\), including the initial field.
+
+For \(\kappa>0\) let \(P_{s,t}\) send an initial measure to the law
+at time \(t\) of
+\[
+                 \dd X=v_t(X)\,\dd t+\sqrt{2\kappa}\,\dd B_t
+\]
+with \(v\) held fixed. Here \(B\) is an independent Brownian motion.
+The velocity is continuous and grows sublinearly on finite time intervals.
+Indeed its spatial increment variance is \(C|x-y|^{2h}\), and on bounded
+balls its temporal increment variance is \(O(|t-s|^\epsilon)\) for
+\(0<\epsilon<\min(1,2h/z)\), by \eqref{cov}. Gaussian continuity
+estimates on a unit cylinder, followed by scaling and summation over
+dyadic balls, give all moments of
+\(\sup_{t\le1,x}\ang{x}^{-b}|v_t(x)|\) for \(h<b<1\), where
+\(\ang{x}=(1+|x|^2)^{1/2}\). Positive diffusivity and Girsanov's
+formula give uniqueness in law by localisation, and sublinear growth
+precludes explosion. Incompressibility gives contraction of every
+spatial \(L^q\) norm, \(1\le q\le\infty\), by smooth approximation.
+
+Take the scalar equation
+\(\dd\theta+u\cdot\nabla\theta\,\dd t=\kappa\Delta\theta\,\dd t+\dd F\),
+with \(u_t=-v_{-t}\), zero data at \(-T\) and independent Gaussian
+forcing with nonzero nonnegative radial Schwartz spectral density \(w\).
+For a unit vector \(e\) and \(0<r<1\), set
+\[
+ \mu_t=P_{0,t}(\delta_{re}-\delta_0),\qquad
+ Q(f)=\int w(k)|\widehat f(k)|^2\nu(\dd k),\qquad
+ V_t=\int_0^t Q(\mu_s)\,\dd s,\qquad V=V_T.
+\]
+The backward representation and the conditional It\^o isometry give
+\[
+ S_p=\E|\theta(0,re)-\theta(0,0)|^p=m_p\E V^{p/2},\qquad
+ m_p=\E|N(0,1)|^p,\qquad D=\E V=S_2 .
+\]
+One may take \(T=\infty\) for \(d>2\). Indeed Nash's inequality
+\cite{Nash} gives
+\(\|P_{s,t}f\|_2\lesssim(\kappa(t-s))^{-d/4}\|f\|_{\TV}\)
+by integrating the \(L^2\) energy inequality, first on smooth data and
+then by approximation. Thus \(Q(\mu_t)\lesssim
+\min(1,(\kappa t)^{-d/2})\). In both settings \(0<D<\infty\).
+We always use \(T>0\).
+
+This is exactly the forcing-weighted version of the unforced observation.
+If \(\mu_t^\eta\) starts at \(\delta_e-\delta_0\) with diffusivity
+\(\eta=\kappa r^{z-2}\), scaling gives
+\[
+ V\ \stackrel{\rm law}{=}\
+ r^{z-d}\int_0^{T/r^z}\int w(k/r)|\widehat{\mu_t^\eta}(k)|^2
+                                      \nu(\dd k)\,\dd t .
+\]
+No asymptotic comparison of Fourier cutoffs is needed.
+
+\topic{Conditional information}
+Put \(Z=V/D\), \(\dd\QQ=Z\dd\PP\), \(H_t=\E[V\mid\FF_t]\),
+\(Z_t=H_t/D\). Jensen's inequality under \(\QQ\) gives
+\begin{equation}\label{jensen}
+ \log\frac{S_p}{m_p S_2^{p/2}}
+ =\log\E Z^{p/2}
+ \ge (p/2-1)\Ent(\QQ\mid\PP),\qquad
+ \Ent(\QQ\mid\PP)=\E Z\log Z .
+\end{equation}
+Individual Fourier shells need not detect all the information.
+For example, on \(n\) independent fair signs the density
+\(2^{n-1}\one_{\{\text{all signs equal}\}}\) leaves every marginal
+unchanged and has entropy \((n-1)\log 2\). We reveal the velocity
+chronologically instead.
+
+On any interval \([t,t']\) with \(t>0\), let \(X=H_{t'}/H_t\).
+Then \(\E[X\mid\FF_t]=1\), since \(H_t\ge V_t>0\) by
+continuity at zero and \(Q(\delta_{re}-\delta_0)>0\).
+The entropy increment is
+\begin{equation}\label{chain}
+ \E[Z_{t'}\log Z_{t'}]-\E[Z_t\log Z_t]
+       =\E[Z_t\,\E[X\log X-X+1\mid\FF_t]].
+\end{equation}
+In particular, if on an event \(E\in\FF_t\)
+\(\PP(X\le1/2\mid\FF_t)\ge c_0>0\), the increment is at least
+\(c\,\QQ(E)\). Under the original law we also have
+\begin{equation}\label{hell}
+ \E\sqrt{Z_t}-\E\sqrt{Z_{t'}}
+   =\tfrac12\E\big[\sqrt{Z_t}\,\E[(1-\sqrt X)^2\mid\FF_t]\big]
+   \ge c\,\E[\sqrt{Z_t}\one_E].
+\end{equation}
+Both bounds add over disjoint intervals. The point of using the
+conditional estimate is that the test of a new interval may depend on
+the entire incoming profile.
+
+\section{Two criteria at finite scales}\label{criteria}
+Take a collection \(\mathcal I\) of \(n\) scales \(R\ge r\) such that
+the intervals \([R^z,2R^z]\subset[0,T)\) have disjoint interiors.
+We assume \(\kappa\le r^{2-z}\). Fix
+\[
+        2<q<\infty,\qquad b_0>d/2,\qquad m>b_0+d+2 .
+\]
+With \(D_A x=Ax\) define the incoming density and its size by
+\[
+ f_R=(D_{1/R})\push\mu_{R^z},\qquad
+ A_R=\|\ang{x}^m f_R\|_{L^q_x}.
+\]
+The density exists at positive time by diffusion. In particular
+\(f_R\) has integral zero. At the \emph{end} of the interval put
+\(t'=2R^z\). For a point \(x\) let
+\(b_x(s,k)=\widehat{P_{t',s}(\delta_{Rx}-\delta_0)}(k)\).
+The conditional covariance of the remaining scalar, in units of \(R\), is
+\[
+ K_R(x,y)=\E\left[
+   \int_{t'}^T\!\!\int w(k)\operatorname{Re}
+             \big(b_x(s,k)\overline{b_y(s,k)}\big)
+                         \nu(\dd k)\,\dd s\ \middle|\ \FF_{t'}\right],
+ \qquad
+ B_R=\int\ang{x}^{-2b_0}K_R(x,x)\,\dd x .
+\]
+The positive kernel \(K_R\) depends only on the terminal velocity
+state and deterministic parameters. In particular \(B_R\) is a
+spatial average of conditional second moments, and \(\E B_R\) is
+given by the corresponding ordinary second moments with time horizon
+\(T-t'\). For \(g=(D_{1/R})\push\mu_{t'}\), mass cancellation gives
+\begin{equation}\label{tail}
+ H_{t'}=V_{t'}+\int K_R(x,y)g(x)g(y)\,\dd x\,\dd y .
+\end{equation}
+
+\begin{theorem}[Power growth]\label{power}
+There are constants \(c,C>0\), independent of \(r,\kappa,T,n\), with
+the following property. Suppose for some fixed \(L<\infty\)
+\begin{equation}\tag{P}\label{P}
+                \E[A_R^2 B_R]\le L D\qquad(R\in\mathcal I).
+\end{equation}
+Then for every \(p>2\),
+\begin{equation}\label{result}
+ \log\frac{S_p}{m_p S_2^{p/2}}
+  \ge (p/2-1)\left(cn-C\sum_{R\in\mathcal I}\frac{R^{2+z}}{D}\right).
+\end{equation}
+The constants may depend on \(L\), the model and the displayed
+choices of weights and integrability.
+\end{theorem}
+
+\begin{theorem}[Divergence]\label{div}
+Consider a sequence of such problems with \(n\to\infty\) and
+\(n^{-1}\sum_{R\in\mathcal I}R^{2+z}/D\to0\). Suppose the variables
+\(A_R^2 B_R/D\) are tight under \(\PP\), uniformly over the indicated
+scales and problems. Then
+\[
+              \frac{S_b}{S_2^{b/2}}\longrightarrow0\quad(0<b<2),\qquad
+              \frac{S_p}{S_2^{p/2}}\longrightarrow\infty
+                        \quad\text{for every }p>2 .
+\]
+In particular it suffices that \(\E A_R^2\,\E B_R\lesssim D\).
+\end{theorem}
+
+The distinction between the product inside and outside the expectation
+is essential. The last assertion follows from
+\(\E[A_R\sqrt{B_R}]\le(\E A_R^2\,\E B_R)^{1/2}\) and Markov's
+inequality. For example, if for some \(0<\beta<2+z\)
+\begin{equation}\label{example}
+ D\gtrsim r^\beta,\qquad \E B_R\lesssim R^\beta,\qquad
+                  \E A_R^2\lesssim (r/R)^\beta,
+\end{equation}
+one may take consecutive scales \(R=2^{j/z}r\le r^\theta\) with
+\(\beta/(2+z)<\theta<1\). There are order \(\log(1/r)\) of them
+and the error sum tends to zero. Theorem~\ref{div} then applies.
+If \eqref{P} also holds, Theorem~\ref{power} gives a strictly positive
+lower logarithmic exponent for the normalised moments. The exponent
+\(\beta\) need not be identified with \(z\).
+
+\section{A conditional decrease of the energy}\label{drop}
+On the interval \([t,t']=[R^z,2R^z]\), use time units \(R^z\) and
+space units \(R\). The diffusivity becomes \(\delta=\kappa R^{z-2}\le1\).
+Given \(\FF_t\), the new velocity is \(u_s=m_s+\xi_s\), \(0\le s\le1\).
+Here \(m_s\) is the conditional mean and \(\xi\) the independent
+Ornstein--Uhlenbeck field of \eqref{cov} started from zero. In Fourier
+variables \(m_s\) retains the initial modes with factor
+\(e^{-a|k|^zs}\), followed by subtraction at the origin.
+Fix \(b\in(h,1)\) and put
+\[
+ M_R=\sup_{s\le1,x}\frac{|m_s(x)|}{\ang{x}^b}
+   +\sup_{1/8\le s\le 3/4,x}
+    \frac{|\partial_s m_s(x)|+|\nabla m_s(x)|}{\ang{x}^b}.
+\]
+
+\begin{lemma}[One time interval]\label{pulse}
+Fix \(M,L<\infty\). Given the history at time \(t\), assume \(M_R\le M\)
+and
+\begin{equation}\label{median}
+      \PP(A_R^2 B_R>L H_t\mid\FF_t)\le1/8 .
+\end{equation}
+There is a \(p_0=p_0(M,L)>0\), uniform in the scale and diffusivity,
+such that
+\[
+       \PP(H_{t'}-V_{t'}\le H_t/4\mid\FF_t)\ge p_0 .
+\]
+In particular it suffices to have
+\begin{equation}\label{local}
+      A_R^2\,\E[B_R\mid\FF_t]\le L H_t ,
+\end{equation}
+by Markov's inequality with \(8L\) in \eqref{median}.
+\end{lemma}
+
+We first carry out the summation to specify the uniformity needed
+in this lemma. If in addition
+\(\E[V_{t'}\mid\FF_t]\le p_0 H_t/8\), Markov's inequality gives
+\(\PP(H_{t'}\le H_t/2\mid\FF_t)\ge p_0/2\).
+We call the intersection of these three conditions \(E_R\).
+
+\topic{Two elementary estimates}
+One has, uniformly on the indicated scales,
+\begin{equation}\label{early}
+             \E V_{t'}\lesssim R^{2+z}.
+\end{equation}
+Rescale the whole path up to \(t'\) by \(R\). It starts in the unit
+ball and has diffusivity at most one. Its maximum \(D_*\) satisfies
+\(D_*\le 1+\sqrt2\sup_{s\le2}|B_s|+C M_*(1+D_*)^b\), where \(M_*\)
+is the weighted velocity supremum on \([0,2]\) with the law in
+\eqref{cov}. Thus all moments are bounded. Mass cancellation and
+\(|e^{ik\cdot x}-1|\le|k||x|\) give \eqref{early}.
+
+We also have, with \(I=\Ent(\QQ\mid\PP)\),
+\begin{equation}\label{velocity}
+              \E_\QQ\sum_{R\in\mathcal I} M_R
+                 \lesssim n+\sqrt{n I}.
+\end{equation}
+Here are details since the fields at different scales are correlated.
+Each supremum is over centred Gaussian linear functionals. Its
+expectation is bounded independently of \(R\). For the first term
+this follows by conditional expectation of the velocity supremum.
+For the differentiated fields it follows from the Fourier exponential
+cutoff for \(s\ge1/8\). More explicitly, the spatial derivative
+has bounded variance and the temporal derivative has variance
+\(\lesssim \ang{x}^{2h}\) by
+\(|k|^z e^{-a|k|^z/8}\lesssim1\). The same bounds hold after any
+fixed positive number of further spatial and time derivatives.
+Sobolev embedding on unit boxes followed by summation of sufficiently
+high moments with the weight \(\ang{x}^{-b}\) gives the assertion.
+
+For \(R\le S\), the covariance of any two such normalised evaluations
+at scales \(R,S\) is at most \(C(R/S)^\epsilon\) for
+\(0<\epsilon<\min(h,1-h,b-h)\). In frequency units of \(1/S\) bound
+the smaller-scale phase by \(C(R|k|/S)^{h+\epsilon}|x|^{h+\epsilon}\)
+and the larger by \(C\min(1,|k||y|)\). A spatial derivative of a
+phase satisfies the same bound with \(\ang{x},\ang{y}\) in place
+of \(|x|,|y|\), thanks to the cutoff. Time derivatives cost a bounded
+factor. The remaining radial integral is bounded by
+\(C\ang{y}^{h-\epsilon}\), and Fourier normalisation contributes
+\((R/S)^{-h}\). This proves the covariance bound.
+Since the scales are geometrically separated, the sum of suprema
+is itself a supremum of Gaussian linear functionals of variance
+\(O(n)\). Gaussian concentration \cite[Ch.~2]{AT} gives a centred
+log moment generating function bounded by \(C n\lambda^2\) for
+\(\lambda>0\) (equivalently apply Gaussian Lipschitz concentration
+on finite grids). The entropy inequality
+\(\E_\QQ Y\le I+\log\E e^Y\), obtained by Jensen, proves
+\eqref{velocity} after optimisation.
+
+\begin{proof}[Proof of Theorem~\ref{power} given Lemma~\ref{pulse}]
+We can assume \(I\le n\). Choose \(M\) large enough in \eqref{velocity}
+that \(\sum_R\QQ(M_R>M)\le n/4\). For any nonnegative variable \(Y\)
+the identity
+\[
+       \E_\QQ\frac{\E[Y\mid\FF_t]}{H_t}=\frac{\E Y}{D}
+\]
+is just conditioning. Apply it to \(A_R^2 B_R\) and \(V_{t'}\).
+Taking the constant in \eqref{local} to be \(4(L+1)\) with \(L\)
+from \eqref{P}, we obtain
+\[
+ \sum_R\QQ(E_R)\ge n/2-Cp_0^{-1}\sum_R R^{2+z}/D .
+\]
+The claim follows from \eqref{chain} and \eqref{jensen}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{div} given Lemma~\ref{pulse}]
+Suppose \(\E\sqrt Z\ge\epsilon>0\) along a subsequence.
+By Jensen, on \(J_t=\{l\le Z_t\le l^{-1}\}\) we have
+\(\E[\sqrt{Z_t}\one_{J_t}]\ge\E\sqrt Z-2\sqrt l\).
+Fix \(l>0\) small. The probability of \(J_t\) and failure of
+\eqref{median} is at most \(8\PP(A_R^2B_R>LlD)\).
+By tightness and the first moment estimate on \(M_R\), choose
+\(L,M\) so both this bound and \(\PP(M_R>M)\) are below
+\(\epsilon\sqrt l/8\). On \(J_t\) the probability of failure of the
+condition on \(V_{t'}\) tends to zero on average by \eqref{early}.
+Thus \(\sum_R\E[\sqrt{Z_t}\one_{E_R}]\ge n\epsilon/2\) eventually,
+contradicting \eqref{hell}. Hence \(\E\sqrt Z\to0\). Interpolation
+with \(\E Z=1\) and Jensen give \(\E Z^{b/2}\to0\) for \(0<b<2\)
+and \(\E Z^{p/2}\ge(\E\sqrt Z)^{-(p-2)}\) for \(p>2\).
+\end{proof}
+
+\section{Spatial compactness from the fresh noise}\label{compact}
+
+The point of this section is that one need not assume any positive
+Sobolev regularity of the incoming dipole. We work on the unit interval
+of Lemma~\ref{pulse}, conditional on a fixed initial history with
+\(M_R\le M\). Let \(f\) be deterministic with
+\(\|\ang{x}^{m} f\|_q\le1\), and denote its transported density by
+\(f_s\). Let \(U_s\) be the full Gaussian state of the fresh modes at
+time \(s\), normalised to have unit variance in each noise coordinate.
+Write \(\pi\) for its standard Gaussian law, realised on a countable
+orthonormal basis of the real Fourier noise space. Set
+\[
+ F_s(U_s,x,y)=\E[f_s(x)f_s(y)\mid U_s],\qquad
+ J=[1/4,1/2].
+\]
+The initial history remains fixed in this notation. Conditioning on
+the current state separates the past profile from the future propagator.
+
+\begin{lemma}\label{smooth}
+For every ball \(B\) and \(\epsilon>0\) there is a finite-dimensional
+subspace \(E\subset L^2(B\times B)\) such that
+\[
+        \int_J\E\,\operatorname{dist}_{L^2(B\times B)}
+                      (F_s,E)^2\,\dd s<\epsilon .
+\]
+The subspace is uniform over the histories above, \(f\) as above and
+\(0<\delta\le1\). Only the spatial variables are projected.
+\end{lemma}
+
+\begin{proof}
+We give the Fourier argument, in the spirit of kinetic regularity
+estimates \cite{Bouchut,Zhu}. The transport here involves pairs of
+points and infinitely many Gaussian coordinates. The loss of
+nondegeneracy at coincidence will be dealt with by integrability.
+
+\topic{The joint equation}
+Write \(X=(x,y)\), \(W_s(U,X)=(u_s(x),u_s(y))\).
+For an Ornstein--Uhlenbeck mode of damping \(\rho=a|k|^z\) started
+from zero, division by its standard deviation at time \(s\) gives
+a mode with damping
+\[
+               l_s(k)=\rho/(1-e^{-2\rho s})
+\]
+and noise amplitude \(\sqrt{2l_s(k)}\). The coefficient of this
+standardised variable in the velocity contains the factor
+\((1-e^{-2\rho s})^{1/2}\). On \(1/8\le s\le3/4\) one has
+\(l_s\asymp l=1+\rho\). With \(D_U\) the Gaussian gradient and
+\(D_U^*\) its adjoint in \(L^2(\pi)\), the equation is
+\begin{equation}\label{joint}
+ (\partial_s+W_s\cdot\nabla_X-\delta\Delta_X)F
+                  =-D_U^* l_s D_U F .
+\end{equation}
+Indeed test the product \(f_s\otimes f_s\) against a function of
+the modes and \(X\), apply It\^o's formula, and use the symmetry of
+the Gaussian generator. Conditional expectation commutes with the
+velocity factor. Incompressibility and contraction give
+\begin{align}
+ \sup_{s,U}\big(\|F_s(U)\|_2+\|F_s(U)\|_q\big)&\le C,\notag\\
+ \int_{1/8}^{3/4}\!\!\int
+       \big(|l^{1/2}D_U F|^2+\delta|\nabla_X F|^2\big)
+                         \,\dd\pi\,\dd X\,\dd s&\le C .
+ \label{jointenergy}
+\end{align}
+The supremum is essential. The second estimate follows by multiplying
+\eqref{joint} by \(F\), starting at \(1/8\) with the first estimate.
+The computation can first be made for finitely many modes. We specify
+the approximation at the end of the proof.
+
+\topic{Freezing the coefficients}
+Localise in a compact subset of
+\[
+     1/8<s<3/4,\qquad x\ne0,\quad y\ne0,\quad x\ne y .
+\]
+On this set approximate \(W\) by its deterministic mean and the fresh
+frequencies in \(1/N\le|k|\le N\), then freeze time and space at the
+centre of each small patch. Write \(W_i(U)\) for the resulting vectors,
+and \(\psi_i\) for a smooth partition on the chosen compact set with
+bounded overlap and \(\sum_i\psi_i=1\) there. Choose them so that their sum is a fixed smooth cutoff
+supported away from the exceptional sets. For \(G_i=\psi_i F\)
+we can arrange
+\begin{equation}\label{smallerror}
+                \sum_i\|(W-W_i)G_i\|_2^2\le\epsilon_0^2
+\end{equation}
+in all variables, for arbitrarily small \(\epsilon_0\).
+Indeed \eqref{jointenergy} controls the spatial \(L^2\) norm uniformly
+in \(U\). At each time the omitted Gaussian frequencies tend to zero
+in mean square supremum on compact spatial sets, by the increment
+bound following \eqref{cov} and pointwise convergence. The retained
+coefficient is uniformly continuous in time and space in mean square
+supremum, as a function of the \emph{same} standard Gaussian variable.
+Use first large \(N\), then small patch diameters. The bound on \(m_s\)
+is uniform on the compact set.
+
+There is a fixed frequency annulus, say \(1\le|k|\le2\), on which
+the fresh part of \(\omega\cdot W_i\) has variance bounded below for
+every unit vector \(\omega\in\R^{2d}\). Otherwise, for some
+\((A,B)\ne0\), the Fourier transform of
+\(A(\delta_x-\delta_0)+B(\delta_y-\delta_0)\) would be parallel to
+\(k\) on that annulus. Its exterior product with \(k\) is real analytic
+and would vanish identically. Taking the distributional curl near
+\(x\) and \(y\) separately forces \(A=B=0\) since \(d\ge2\).
+Compactness gives the uniform lower bound.
+
+\topic{Large spatial frequencies}
+Take Fourier transforms in \(s,X\) with dual variables \(\tau,\xi\).
+Set \(L=|\xi|>0\) and \(A_i=\tau/L+(\xi/L)\cdot W_i\).
+Equation \eqref{joint} becomes
+\begin{equation}\label{hat}
+ (iLA_i+\delta L^2)\widehat G_i
+   =-D_U^*\widehat{l_s D_U G_i}
+       +i\xi\cdot\widehat{(W_i-W)G_i}+\widehat H_i .
+\end{equation}
+The terms \(H_i\) contain cutoff derivatives, including
+\(\delta\nabla_X\psi_i\cdot\nabla_X F\). Their squared \(L^2\)
+norms sum to a finite constant depending on the fixed partition,
+uniformly by \eqref{jointenergy}.
+
+For \(0<\sigma<1\) the region \(|A_i|\le2\sigma\) contributes
+at most \(C\sigma\) to the sum of the squared norms of \(\widehat G_i\).
+In fact condition on all coordinates except the unit Gaussian direction
+of the annular projection of \((\xi/L)\cdot W_i\). The remaining
+interval has length \(O(\sigma)\). For standard Gaussian measure
+\(\gamma\) on the line,
+\[
+        \sup_x |g(x)|^2 e^{-x^2/2}
+              \lesssim\int(|g|^2+|g'|^2)\,\dd\gamma .
+\]
+Apply the ordinary one-dimensional Sobolev inequality to
+\(g e^{-x^2/4}\), using Gaussian integration by parts to control
+\(\|xg\|_{L^2(\gamma)}\). Integrate and use Plancherel and
+\eqref{jointenergy}. In particular the constant is independent of the
+partition and \(N\).
+
+Away from this region multiply \eqref{hat} by
+\(\overline{\widehat G_i}\,\chi_\sigma(A_i)/(LA_i)\) and take the
+imaginary part after integration, initially on bounded frequency
+sets and then by exhaustion. Here \(\chi_\sigma\) is between zero and one, zero on
+\([-\sigma,\sigma]\), one outside \([-2\sigma,2\sigma]\), with
+derivative \(O(1/\sigma)\). The diffusion term is real. On \(L>K\)
+the Gaussian divergence costs \(C_{N,\sigma}/K\) by integration by
+parts, since the multiplier and its \(l^{1/2}D_U\) derivative are
+bounded by \(C_{N,\sigma}/K\), and
+\(\sum_i\|l^{-1/2}\widehat{l_s D_U G_i}\|_2^2\lesssim1\).
+The transport error costs \(C\epsilon_0/\sigma\) by
+\eqref{smallerror}. Thus
+\begin{equation}\label{freq}
+ \sum_i\int_{|\xi|>K}|\widehat G_i|^2\,\dd\pi\,\dd\tau\,\dd\xi
+       \lesssim \sigma+\epsilon_0/\sigma+C_{N,\sigma,\psi}/K .
+\end{equation}
+Choose \(\sigma\) first, then \(\epsilon_0,N\) and the patches,
+finally \(K\). To reassemble, multiply each low spatial frequency
+approximation by a second product cutoff \(\alpha_i(s)\beta_i(X)\)
+equal to one on the first support, still with bounded overlap. The squared errors then sum with a
+bounded factor. On a bounded domain the spatial low frequency
+projection followed by restriction is Hilbert--Schmidt as an operator
+from \(L^2(\R^{2d})\), hence can be approximated in operator norm by
+finite rank operators. This proves the assertion on the chosen compact
+set. The part of \(B\times B\) near either anchor or the diagonal
+costs \(C|\text{omitted set}|^{1-2/q}\) by \eqref{jointenergy}.
+This is the only use of \(q>2\) in the local compactness argument.
+
+\topic{Approximation of the field}
+Work on the real Fourier noise space with conjugate symmetry, measure
+\(\nu\) and \(d\) components. Cut frequencies to expanding annuli,
+divide these into finitely many cells paired by reflection and replace
+\(k\) by a representative in its cell in the phase, projection,
+spectral amplitude and damping. Use the Brownian coordinates along
+the normalised cell indicators, with real and imaginary parts paired.
+Take meshes and relative diameters tending to zero. On fixed annuli
+the step coefficients converge in \(L^2\). The tails are uniform on
+compact spatial sets by the phase bound \(C\min(1,|k||x|)\).
+Hence the fields converge locally uniformly in probability under the
+common driving noise. Tightness follows by the spatial and temporal
+increment bounds following \eqref{cov}, valid uniformly by comparability
+of the frequencies on each cell. The same reasoning applies to the
+coefficients evaluated at one standard Gaussian state on \([1/8,3/4]\).
+One may mollify the deterministic mean in space, keeping its growth
+bounds.
+
+For these systems \eqref{joint} follows by the indicated testing in
+finitely many coordinates. The energy inequality follows by spatial
+and Gaussian cutoffs and integration by parts. More explicitly, take
+smooth compact initial densities first. On compact sets the finite
+system is parabolic for each \(\delta>0\). Test with \(F\) times
+squared cutoffs in space and Gaussian coordinates, absorbing diffusion
+cross terms by half the energies. The transport boundary term tends
+to zero since the mean has sublinear growth, the noise grows linearly
+in the finitely many Gaussian coordinates and the first bound of
+\eqref{jointenergy} holds. The constants remaining after removing
+the cutoffs are independent of the approximation. The annular variance
+lower bound persists by uniform convergence on the fixed compact set
+of pairs. All choices in \eqref{freq} are thus common to sufficiently
+fine approximations.
+
+At fixed \(\delta>0\) the diffusions converge jointly in law with the
+field and finitely many coordinates of the standardised modes, also
+for two independent molecular motions in the same field. Indeed, up
+to exit from a ball one can use Girsanov for bounded drifts along any
+subsequence with locally uniform convergence of the fields. The common
+growth estimates control the exit probabilities. The standardised
+coordinates tested against any fixed Fourier functions converge at
+each \(s\in J\) in mean square by density of compact annular tests and
+unit variance. Identify all one-time Gaussian laws with \(\pi\),
+adjoining independent unused coordinates to the finite systems.
+Testing against bounded continuous cylinder functions of \(U_s\),
+compact spatial tests and functions of \(s\) gives weak convergence
+of the conditional pair densities in \(L^2(J\times\pi\times B^2)\).
+The bounds on the orthogonal projection off \(E\) pass by weak lower
+semicontinuity. Approximation of the initial data follows from contraction.
+No zero-diffusivity limit of trajectories is needed.
+\end{proof}
+
+\section{Changing the profile on a short interval}\label{end}
+We prove Lemma~\ref{pulse} under \eqref{median}. Fix the history at
+the beginning of the block. If \(A_R=0\) there is nothing to prove.
+Otherwise divide \(f_R\) by \(A_R\) and replace the terminal kernel by
+\[
+      K=\frac{A_R^2}{H_t}K_R\,\one_{\{A_R^2 B_R\le L H_t\}} .
+\]
+Thus \(f=f_R/A_R\) has mass zero and satisfies the bound of
+Lemma~\ref{smooth}. The new kernel depends only on the state at the
+end of the interval, with the initial history as parameter. It is
+positive and satisfies
+\begin{equation}\label{trace}
+ \int\ang{x}^{-2b_0}K(x,x)\,\dd x\le L,\qquad
+ 0\le\ang{K,g\otimes g}\le L\|\ang{x}^{b_0}g\|_2^2 .
+\end{equation}
+Here brackets denote integration in both spatial variables. The
+second inequality follows from \(|K(x,y)|^2\le K(x,x)K(y,y)\).
+The same argument bounds the Hilbert--Schmidt norm of the kernel
+divided by \(\ang{x}^{b_0}\ang{y}^{b_0}\) by \(L\).
+
+\topic{Bounds for the transport}
+Write \(P'_{s,t}\) for transport in the rescaled interval. For
+\(k\ge0\), \(1\le l<\infty\),
+\begin{equation}\label{weight}
+ \|\ang{x}^k P'_{s,t}g\|_l\le C_*\|\ang{x}^k g\|_l
+                   \qquad(0\le s\le t\le1),
+\end{equation}
+where \(C_*\) has bounded moments of all orders uniformly under the
+conditional law with \(M_R\le M\). It can be chosen independently of
+\(s,t\). The estimate still holds on adding a smooth solenoidal drift
+with bounded time integral of its supremum norm, with constants depending
+on this bound. Indeed for a common Brownian translation the smooth
+approximating flows preserve volume. The displacement divided by
+\(\ang{x}\) is bounded by a polynomial in the weighted velocity supremum,
+the Brownian maximum and the integrated additional drift as in
+\eqref{early}. Change variables, then integrate over the Brownian
+translation. The innovation is a Gaussian projection of the stationary
+field and hence has the same uniform moment bounds for its weighted
+supremum by conditional Jensen. The estimate passes to the limit by
+lower semicontinuity. On pairs the corresponding estimate in \(L^2\)
+with weight \(\ang{x}^{b_0}\ang{y}^{b_0}\) follows by tensorisation.
+Denote this last norm by \(\|\cdot\|_*\).
+
+\topic{An averaged rearrangement}
+Choose \(s\) uniformly in \(J\), independently. We also choose a
+volume-preserving map \(\Phi\) from a finite list, independently of all
+noise. The maps are compositions of time-one flows of smooth solenoidal
+fields supported compactly in \(B\setminus\{0\}\), where \(B=B(0,N)\).
+Imagine applying \(\Phi\) instantaneously to the density at \(s\) and
+then continuing with the original velocity. We claim that for any
+\(\epsilon>0\) we may choose \(N\), the list and its probabilities
+uniformly so that
+\begin{equation}\label{mix}
+       \E\ang{K,(P'_{s,1}\Phi\push f_s)^{\otimes2}}<\epsilon .
+\end{equation}
+Here and below expectations refer to the conditional law and include
+the independent choices when applicable.
+
+Split \(f_s\) into its restrictions inside and outside \(B\).
+By positivity it suffices to estimate twice the sum of the two
+quadratic forms. Outside \(B\) the map is the identity. By
+\eqref{weight} and \eqref{trace} the exterior contribution tends to
+zero uniformly as \(N\to\infty\), since
+\[
+ \|\one_{B^c}\ang{x}^{b_0} f_s\|_2
+ \lesssim N^{b_0-m+d(1/2-1/q)}\|\ang{x}^m f_s\|_q .
+\]
+Inside \(B\), conditional on \(U_s\), the future velocity is independent
+of the past. Thus the initial pair density to propagate in expectation
+is the average of
+\((\Phi\times\Phi)\push(\one_{B^2} F_s)\) over the list.
+
+On \(L^2(B^2)\) the only invariant functions of these simultaneous
+rearrangements are constants. Indeed on two disjoint small balls
+avoiding zero one can translate either coordinate locally while
+leaving the other fixed, by cutting off a stream function generating
+the translation. Invariance implies that the distributional gradient
+vanishes off the diagonal and the two anchors. This open set is
+connected for \(d\ge2\). The element of least norm in the closed
+convex hull of any orbit is invariant by unitarity and has the same
+integral, so it is the projection onto constants. Applying this
+argument in a finite direct sum shows that a single finite convex
+combination works to arbitrary accuracy on a fixed finite-dimensional
+unit ball.
+
+By Lemma~\ref{smooth} and \(\sup_{s,U}\|F_s(U)\|_2\le C\) we can
+therefore replace the averaged pair on \(B^2\), to arbitrarily small
+error in \(L^2(\dd s\,\dd\pi\,\dd X)\), by the constant
+\[
+          |B|^{-2}\E\left[\left(\int_B f_s\right)^2\ \middle|\ U_s\right].
+\]
+For fixed \(N\) this produces arbitrarily small error in the final
+pairing by \eqref{weight}, \eqref{trace} and Cauchy--Schwarz.
+The \(L^2(\dd s\,\dd\pi)\) norm of the spatial \(\|\cdot\|_*\)
+norm of the constant on \(B^2\) is at most
+\(C N^{2b_0-d+2(d(1-1/q)-m)}\), since
+\(\int_B f_s=-\int_{B^c}f_s\) and \eqref{weight} controls the fourth
+moment of the weighted spatial norm. This power is negative.
+Choose \(N\) first and then the approximation accuracy to obtain
+\eqref{mix}.
+
+\topic{Realising the maps without changing the terminal velocity}
+For each \(\Phi\) choose a smooth compactly supported time-dependent
+solenoidal field \(b_\sigma(x)\), \(0\le\sigma\le1\), generating \(\Phi\),
+zero near the time endpoints and the origin. On \([s,s+\rho]\) add the
+velocity \(\rho^{-1} b_{(\cdot-s)/\rho}\), for \(0<\rho<1/4\).
+This is obtained by a deterministic Cameron--Martin shift of the fresh
+driving noise. For an added field \(b'\) the squared cost is
+\begin{equation}\label{cost}
+  \frac1{2ac}\int\!\!\int
+  |(\partial_u+a|k|^z)\widehat b'_u(k)|^2 |k|^{d+2h-z}
+                                  \,\nu(\dd k)\,\dd u .
+\end{equation}
+Indeed the driving amplitude is
+\(\sqrt{2ac}\,|k|^{(z-d-2h)/2}\) on the solenoidal subspace and
+anchoring subtracts zero. For our pulses this costs at most
+\(C_\Phi(\rho^{-3}+\rho^{-1})\), independently of the physical scale.
+The added velocity is identically zero from \(s+\rho\) onwards,
+so both the terminal kernel and the truncation event are unchanged.
+
+Denote the changed transport on the short interval by \(P^b_{s,s+\rho}\).
+The mean in \eqref{mix} changes by \(o(1)\) as \(\rho\to0\), uniformly
+for the chosen finite list. To see this, by \eqref{weight} and
+\eqref{trace} it suffices to prove
+\begin{equation}\label{replace}
+ \E\left\|
+  \left((P^b_{s,s+\rho})^{\otimes2}-
+       (P'_{s,s+\rho}\Phi\push)^{\otimes2}\right) F_s(U_s)
+                      \right\|_*^2\ \longrightarrow\ 0 .
+\end{equation}
+The conditional pair can be used because the future innovations
+are independent of the past given \(U_s\). By \eqref{weight} and the
+incoming weighted \(L^q\) bound, \(F_s\) has uniformly small tails
+in \(\|\cdot\|_*\) in every finite moment. This follows by conditional
+Jensen applied to \(f_s^{\otimes2}\) and the exterior estimate above.
+On a fixed ball approximate \(F_s\) by a finite sum of smooth compactly
+supported spatial functions with bounded random coefficients, using
+Lemma~\ref{smooth}. For instance approximate an orthonormal basis of
+the finite-dimensional subspace by smooth functions after extension
+by zero. The error is small also in fourth mean since the spatial
+norms on this ball are uniformly bounded. This permits multiplication
+by the random bounds in \eqref{weight}.
+
+For each smooth density in this finite sum the extra transport in
+accelerated time is by \(b_\sigma\), the original velocity has factor
+\(\rho\), and the Brownian displacement has size \(O(\sqrt{\rho})\).
+The inverse flows for common molecular translations converge on compact
+sets to the inverse deterministic map by Gronwall's inequality applied
+to the smooth drift. The free short flow similarly tends to the identity.
+More explicitly, the error on any fixed ball is at most
+\(C_\Phi(\rho C_*+\sqrt{\rho}\sup_{\sigma\le1}|B_\sigma|)\)
+with a factor \(C_*\) having bounded moments, by sublinear growth.
+Images of the supports lie in random balls with bounded moments of
+every order. The Lipschitz bound of the test density and volume
+preservation give convergence in weighted \(L^2\), also after averaging
+over the two Brownian translations. These estimates hold first for
+smooth approximations of the velocity and pass by weak lower
+semicontinuity, comparing each term separately with the deterministic
+pushforward. This proves \eqref{replace}.
+
+\topic{Returning to the original law}
+Choose the list, then a fixed \(\rho>0\), so that the shifted mean
+of the truncated normalised quadratic form is at most \(1/32\).
+Under the mixture of shifts the probability of a value greater than
+\(1/4\) is at most \(1/8\). The probability of truncation itself is
+at most \(1/8\) by \eqref{median} and the endpoint identity.
+Thus the untruncated remaining energy is at most \(H_t/4\) with shifted
+probability at least \(3/4\). By the Cameron--Martin formula \cite{CM}
+and Cauchy--Schwarz, the original conditional probability is at least
+\((3/4)^2e^{-I_*}\), where \(I_*\) is the maximum squared cost in
+\eqref{cost}. Indeed each shifted density has second moment at most
+\(e^{I_*}\), and so does the mixture. This proves the lemma.
+
+\section{Strictness at a fixed scale}\label{strict}
+There is a conclusion for the stated ensemble which needs no uniform
+estimate on the transported profiles. At every fixed \(r,\kappa>0\)
+each interval \(0<t<t'<T\) has a strictly positive entropy increment
+in \eqref{chain}. Consequently
+\[
+                 S_p>m_p S_2^{p/2}\qquad(p>2).
+\]
+This is a strict excess over the Gaussian moment at one scale. To
+deduce intermittency we would have to control its accumulation as
+the number of scales increases.
+
+Indeed, if the increment were zero, \(H_{t'}=H_t\) almost surely.
+Use pulses ending at \(t'\) and supported in \((t,t')\), now in physical
+coordinates. The same equality holds after each shift by absolute
+continuity, with \(H_t\) unchanged. As pulse duration decreases to
+zero, the contribution of the shrinking pulse interval to the variance tends to zero
+uniformly by total variation contraction. The changed density at
+\(t'\) tends in \(L^1_x\) in probability to
+\(\Phi\push\mu_{t'}\). For clarity, the incoming densities at the
+beginning of these pulses converge in \(L^1_x\) to \(\mu_{t'}\).
+At positive times this follows from the heat semigroup formula for
+the density, with \(\|v_s\mu_s\|_1\) locally bounded by the particle
+moments and \(\|\nabla p_{\kappa u}\|_1\lesssim(\kappa u)^{-1/2}\)
+for the heat kernel. Approximate the limiting density by smooth
+compactly supported ones and use contraction and the short-flow
+argument of \eqref{replace}. The conditional future form is bounded
+on \(L^1_x\) at fixed parameters by the initial estimate on \(Q\)
+and Nash's inequality for long times.
+
+It follows that the conditional future energy of \(\mu_{t'}\) is
+unchanged under each fixed \(\Phi\). A countable set suffices. On
+each integer ball take finite convex combinations as in the proof of
+\eqref{mix}, converging strongly to projection onto constants by
+separability. Almost surely \(\mu_{t'}\in L^1\cap L^2\). Apply these
+combinations to the pair restricted to the ball and bound the exterior
+by its \(L^1\) tail. The mean on the ball contributes at most a constant
+times \(|\int_B\mu_{t'}|^2\), which tends to zero. Thus the remaining
+conditional energy would vanish almost surely.
+
+But the expected energy on any short interval after \(t'\) is positive.
+With positive probability the velocity is arbitrarily small on a
+prescribed compact space--time cylinder, by the Gaussian small ball
+property. On that event the two molecular trajectories are close to
+their free Brownian translations until exit, by integration of the
+drift. Choose the cylinder large enough that the probability of exit
+is arbitrarily small by the Brownian maximum bound. The Fourier
+transform then approximates
+\(e^{-\kappa s|k|^2}(e^{-ir k\cdot e}-1)\) uniformly on a compact
+frequency ball for \(s\) in the chosen interval. The latter has
+strictly positive forcing norm there for a suitable ball. This is a
+contradiction.
+
+\section{A test at one time for the free dipole}\label{unit}
+For finite time one can state the entire criterion using only the
+freely transported dipole at time one. Take \(T=2\) and fix
+\(0<\beta<2+z\), \(2b_0>d+\beta\), with \(m,q\) as in
+Section~\ref{criteria}. Write
+\[
+       g_{u,\delta}=P_{0,1}^{\delta}(\delta_{ue}-\delta_0),
+\]
+where the superscript denotes diffusivity. Consider the two
+two estimates for \(0<u\le1\) and \(0<\delta\le u^{2-z}\).
+\begin{align}
+ \E\|\ang{x}^m g_{u,\delta}\|_q^2
+                         &\le C u^\beta, \tag{U}\label{U}\\
+ \E\int_{\mathcal B}|\widehat g_{u,\delta}(k)|^2\,\nu(\dd k)
+                         &\ge c u^\beta. \tag{L}\label{L}
+\end{align}
+Here \(\mathcal B\) is a fixed closed ball of positive radius in
+\(\{w>0\}\). The lower bound is needed only for small \(u\).
+In particular, one fixed band must see the same power of \(u\)
+as the full weighted density.
+
+\begin{proposition}\label{unitprop}
+Assume \eqref{U} and \eqref{L}. Then \(S_2\asymp r^\beta\) and
+\(S_p/S_2^{p/2}\to\infty\) for every \(p>2\) as \(r\downarrow0\),
+uniformly for \(0<\kappa\le r^{2-z}\). The upper bound \eqref{U}
+alone gives \(S_2\lesssim r^\beta\).
+\end{proposition}
+
+\begin{proof}
+Put \(\ell=\kappa^{1/(2-z)}\). Write \(D(s)\) for the second
+moment at separation \(s\), keeping \(\kappa,T\) fixed.
+For \(\ell\le s\le1\) the contribution from times up to \(s^z\)
+is \(O(s^{2+z})\) by \eqref{early}. At time \(t=R^z\ge s^z\)
+the rescaled dipole has law \(g_{s/R,\kappa R^{z-2}}\).
+Its Fourier transform at \(Rk\) is bounded by \(R|k|\) times its
+absolute first moment. Thus \eqref{U} gives
+\[
+ D(s)\lesssim s^{2+z}
+     +\int_s^{2^{1/z}}R^2(s/R)^\beta R^{z-1}\,\dd R
+     \lesssim s^\beta .
+\]
+For \(1\le R\le1+c_*\) with \(c_*>0\) small,
+\(w(k/R)\) is bounded below on \(\mathcal B\).
+Changing frequency variables and using \eqref{L} on these times
+gives \(D(s)\gtrsim s^\beta\) for small \(s\).
+
+\topic{Separations below the diffusion scale}
+The integral defining \(B_R\) also sees separations smaller than
+\(\ell\), which are outside the hypotheses. We show that for every
+small \(\epsilon>0\),
+\begin{equation}\label{inner}
+             D_*=\sup_{s\le\ell}D(s)\lesssim_\epsilon
+                                      \ell^{\beta-\epsilon}.
+\end{equation}
+Wait until time \(t_*=L\ell^z\) for a large fixed \(L\), taking
+\(\ell\) sufficiently small. The cost up to that time is
+\(O_L(\ell^{2+z})\) as in \eqref{early}. Denote the two probability
+densities at \(t_*\) by \(p_1,p_2\). Nash's estimate on two half
+intervals, using the adjoint for the second one, gives
+\[
+                 \|p_i\|_\infty\le C L^{-d/2}\ell^{-d}.
+\]
+Let \(Y(y)\) be the variance given the velocity of the scalar
+increment from zero to \(y\) using times after \(t_*\).
+Then \(Y\lesssim1\) and \(\E Y(y)\le D(|y|)\) by stationarity
+of the velocity in time and isotropy. By Jensen the remaining
+contribution is at most
+\(2\sum_i\E\int p_i(y)Y(y)\,\dd y\).
+
+On \(|y|\le\ell\) this costs \(C L^{-d/2}D_*\). Take the supremum
+over \(s\le\ell\) and absorb this term by fixing \(L\) so large that
+\(C L^{-d/2}\le1/2\). On \(\ell<|y|\le\ell^{1-\alpha}\) the same
+density bound and the estimate above give
+\(C_L\ell^{\beta-\alpha(d+\beta)}\). The remaining mass has
+expectation at most \(C_{L,j}\ell^{\alpha j}\) for every \(j>0\),
+by the particle moment bound in units of \(\ell\). Take
+\(\alpha=\epsilon/(d+\beta)\), then \(j\) large. This proves
+\eqref{inner} without any independence between \(p_i\) and \(Y\).
+
+\topic{Choice of intervals}
+Choose \(\beta/(2+z)<\theta<\lambda<1\), and take geometrically
+spaced \(R\) in \([r^\lambda,r^\theta]\) with ratio \(2^{1/z}\).
+By \eqref{inner}, the bound on \(D(s)\) for \(s\ge\ell\) and
+\(2b_0>d+\beta\),
+\[
+  \E B_R\le\int\ang{x}^{-2b_0}D(R|x|)\,\dd x
+           \lesssim R^\beta+\ell^{\beta-\epsilon}
+           \lesssim R^\beta
+\]
+if \(\epsilon<(1-\lambda)\beta\). For \(s>1\) we used \(D(s)\lesssim1\).
+By scaling, \eqref{U} gives the last estimate in \eqref{example}.
+There are order \(\log(1/r)\) intervals, and the assertion follows
+from Theorem~\ref{div}.
+\end{proof}
+
+\topic{High orders require less}
+For \(\kappa\le\eta_0 r^{2-z}\) with \(\eta_0>0\) small, the
+separation event in Theorem~1 of the companion note
+\emph{Intermittency at critical correlation time} gives
+\(\PP(V\ge c_0)\ge c_1 r^{C_0}\), with \(C_0\) independent of \(p\).
+Together with the upper bound just proved this yields
+\[
+        \frac{S_p}{S_2^{p/2}}\gtrsim_p r^{C_0-p\beta/2}.
+\]
+Thus \eqref{U} alone gives power growth for \(p>\max(2,2C_0/\beta)\).
+
+For completeness, the event is obtained by moving the outer cloud
+successively from \(Re\) to \(2^{1/z}Re\) in times \(R^z\),
+starting at \(R=r\) and stopping after the last \(R\le1\).
+In each rescaled interval prescribe a smooth solenoidal velocity
+equal to the velocity of the moving centre in a fixed small tube
+and zero near the anchor, compactly supported in space and in the
+open time interval. Such fields are obtained by cutting off a stream
+function. The probability of uniform accuracy \(\epsilon\) in both
+tubes is at least \(c_\epsilon^n\) for \(n\) intervals. Indeed the
+centred constraints are symmetric convex and each has fixed positive
+probability, so Royen's Gaussian correlation inequality \cite{Royen}
+applies by finite grids. The shift costs \(O(n)\) by \eqref{cost}
+and scaling, so Cauchy--Schwarz gives the asserted exponential bound.
+
+The probability that a molecular displacement exceeds \(\epsilon\)
+in any rescaled interval is at most
+\(C\epsilon^{-2}\sum_R\kappa R^{z-2}\lesssim\epsilon^{-2}\eta_0\).
+Otherwise the rescaled error at the next entrance is at most the
+previous error plus \(2\epsilon\), divided by \(2^{1/z}\).
+Thus the errors stay \(O(\epsilon)\) by induction up to first exit.
+The last interval has length at least \(1/2\) and ends by time two.
+There the ideal dipole has forcing norm bounded below by compactness
+of the range of nonzero separations. The Fourier error is bounded
+by \(C\epsilon |k|+C\epsilon^{-2}\eta_0\), so choosing \(\epsilon\)
+small and then \(\eta_0\) small gives the claim as
+\(n=O(\log(1/r))\).
+
+\topic{What this leaves to prove}
+For the critical ensemble the decisive open estimate is the uniform
+comparison of \(A_R^2 B_R\) with \(D\) on many intermediate scales.
+The argument actually uses only a conditional quantile in the local
+step. The product bound \eqref{P} is a sufficient way of obtaining
+this quantile under the energy-biased law. The compactness argument
+estimates the pair averaged over part of the velocity history. It
+does not estimate the spatial \(L^q\) norm of the individual dipole
+relative to its contribution to the remaining scalar variance.
+The latter distinction is important near the diagonal of the pair
+space.
+
+All estimates above concern the regularised problem. They give the
+corresponding inviscid statements if the hypotheses hold uniformly
+in sufficiently small diffusivity and the moments have finite limits
+at fixed \(r\), with a positive limiting second moment. The existence
+of these limits is a separate question. In particular the proofs
+do not use the faster decorrelation hypotheses of
+\cite[Assumption~2.3]{LP}.
+
+\begingroup
+\small
+\begin{thebibliography}{CGHKV}
+\markboth{References}{}
+\setlength{\itemsep}{.36em plus .15em minus .1em}
+\setlength{\parsep}{0pt}
+\bibitem[AT]{AT}
+R.~J. Adler and J.~E. Taylor,
+\href{https://doi.org/10.1007/978-0-387-48116-6}{\emph{Random Fields and Geometry}},
+Springer, 2007.
+\bibitem[Bou]{Bouchut}
+F.~Bouchut, \href{https://doi.org/10.1016/S0021-7824(02)01264-3}{\emph{Hypoelliptic regularity in kinetic equations}},
+J. Math. Pures Appl. \textbf{81} (2002), 1135--1159.
+\bibitem[CGHKV]{CGHKV}
+M.~Chaves, K.~Gaw\k{e}dzki, P.~Horvai, A.~Kupiainen and M.~Vergassola,
+\emph{Lagrangian dispersion in Gaussian self-similar ensembles} (2003). \arx{nlin/0303031}.
+\bibitem[CM]{CM}
+R.~H. Cameron and W.~T. Martin,
+\href{https://doi.org/10.2307/1969276}{\emph{Transformations of Wiener integrals under translations}},
+Ann. of Math. \textbf{45} (1944), 386--396.
+\bibitem[LP]{LP}
+E.~Luongo and U.~Pappalettera,
+\emph{Transport by rough Ornstein--Uhlenbeck flows: well-posedness and turbulent properties}
+(2026). \arx{2612.40727}.
+\bibitem[Nash]{Nash}
+J.~Nash, \href{https://doi.org/10.2307/2372841}{\emph{Continuity of solutions of parabolic and elliptic equations}},
+Amer. J. Math. \textbf{80} (1958), 931--954.
+\bibitem[Royen]{Royen}
+T.~Royen, \emph{A simple proof of the Gaussian correlation conjecture extended to multivariate gamma distributions} (2014). \arx{1408.1028}.
+\bibitem[Zhu]{Zhu}
+Y.~Zhu, \emph{Velocity averaging and H\"older regularity for kinetic Fokker--Planck equations with general transport operators and rough coefficients} (2021). \arx{2010.03867}.
+\end{thebibliography}
+\endgroup
+\end{document}

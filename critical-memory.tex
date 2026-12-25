@@ -1,0 +1,868 @@
+% Standalone research note. Compile with latexmk -pdf critical-memory.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext}
+\usepackage{mathtools,amsthm,newpxmath,microtype,needspace}
+\usepackage[textwidth=158mm,textheight=242mm,centering,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{link}{rgb}{.05,.24,.40}
+\usepackage[colorlinks,allcolors=link,bookmarksnumbered,
+ pdftitle={Intermittency at critical correlation time}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\enspace #1}{}}
+\fancyhead[L]{\footnotesize\scshape Intermittency at critical correlation time}
+\fancyhead[R]{\footnotesize\itshape\nouppercase{\leftmark}\qquad\upshape\thepage}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.6em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus 1ex minus .2ex}{1ex}
+\newcommand{\topic}[1]{\par\addvspace{.6em}\Needspace{3\baselineskip}\noindent\emph{#1.}\enspace\ignorespaces}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\push}{_{\#}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\textup{arXiv:}\nolinkurl{#1}}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.03}
+\allowdisplaybreaks[1]
+\clubpenalty=9000 \widowpenalty=9000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Intermittency at critical correlation time\par}
+\smallskip
+{\itshape A Gaussian model in the frame of a tracer}
+\end{center}
+
+We ask whether the decay of a freely transported signed measure determines
+the exponents of a forced passive scalar when the lifetime of an eddy is
+comparable to its turnover time. In this regime temporal correlations survive
+every change of scale. Replacing the velocity by a fresh sample after each
+dilation would change the problem.
+
+Three results are obtained below. A single event on which two clouds remain
+separated gives an upper bound on the structure function exponents
+\emph{independent of the order}. An exact formula at the level of exponents
+uses the low frequencies of the freely decaying dipole, integrated over
+time. Finally, a space--time smoothing estimate would allow us to replace
+this observation by the total variation at a single time. We isolate this
+estimate as a hypothesis. We do not establish either uniqueness of the
+inviscid limit or existence of the total variation exponent.
+
+\section{The critical Gaussian ensemble}\label{sec:model}
+
+Fix \(d\ge2\), \(0<h<1\), \(z=1-h\) and \(a,c>0\). Let \(v_t(0)=0\)
+and prescribe a centred Gaussian velocity by
+\begin{equation}\label{cov}
+ \E v_t(x)v_s(y)^\top =
+ c\int_{\R^d}(e^{ik\cdot x}-1)(e^{-ik\cdot y}-1)
+ e^{-a|k|^z|t-s|}\Pi_k\,\frac{\nu(\dd k)}{|k|^{d+2h}},
+ \qquad \Pi_k=I-\frac{kk^\top}{|k|^2},
+\end{equation}
+where \(\nu(\dd k)=(2\pi)^{-d}\dd k\). We use the Fourier transform with
+phase \(e^{-ik\cdot x}\). This is the incompressible, infinite integral
+scale version of the quasi-Lagrangian ensemble of Chaves, Gaw\k{e}dzki,
+Horvai, Kupiainen and Vergassola \cite[\S\S3--4]{CGHKV}, on their line
+\(\alpha+2\beta=1\), with \(\alpha=h\) and \(2\beta=z\). We prescribe the
+relative velocity directly. Starting with an Eulerian Gaussian field and
+observing it from a particle would require a separate argument.
+
+A Fourier mode of wavelength \(R\) has correlation time of order \(R^z\),
+while the root mean square velocity difference is proportional to \(R^h\).
+Thus both time scales are of order \(R^{1-h}\). In particular \(h=1/3\)
+is included. Changing variables in \eqref{cov} gives, jointly in \(s,x\),
+\begin{equation}\label{scaling}
+             R^{-h}v_{t+R^zs}(Rx)\ \stackrel{\rm law}{=}\ v_s(x).
+\end{equation}
+Here \(t\) is deterministic. The velocity will be used in backward elapsed
+time, which is permissible since its law is invariant under time reversal
+and change of sign.
+
+\topic{Transport}
+Write \(K_t^\kappa(x,\cdot)\) for the law given \(v\) of
+\begin{equation}\label{sde}
+ \dd X_t=v_t(X_t)\,\dd t+\sqrt{2\kappa}\,\dd B_t,\qquad X_0=x ,
+\end{equation}
+with independent Brownian motion and \(\kappa>0\). Fix a unit vector \(e\)
+and put
+\[
+ \mu_t^{r,\kappa}=K_t^\kappa(re,\cdot)-K_t^\kappa(0,\cdot),\qquad
+ \mu_t^\eta=\mu_t^{1,\eta}.
+\]
+The anchor in \eqref{cov} is fixed. Both particles, including the one
+started at the anchor, undergo molecular diffusion. The total variation
+of \(\mu_t^\eta\) is nonincreasing and bounded by two.
+
+For completeness, on a unit time interval and for any \(h<b<1\),
+\begin{equation}\label{growth}
+ M=\sup_{0\le t\le 1,\,x\in\R^d}
+       \frac{|v_t(x)|}{(1+|x|)^b}
+ \quad\text{has moments of every order.}
+\end{equation}
+Indeed the spatial increment variance is \(O(|x-y|^{2h})\). For the
+time increment on a bounded ball, use \(1-e^{-u}\le u^\delta\)
+with \(0<\delta<\min(1,2h/z)\) to get \(O(|t-s|^\delta)\).
+Gaussian moments and Kolmogorov continuity bound the supremum on the
+unit cylinder in every \(L^q\). On the ball of radius \(2^j\) scaling
+costs at most \(2^{jh}\), so a geometric sum gives \eqref{growth}.
+On any finite interval the sublinear growth implies Novikov's condition
+under Wiener measure, since the exponent is bounded by a constant
+depending on the field times \(1+\sup|B|^{2b}\). Girsanov and localisation
+give existence and uniqueness in law at positive diffusivity.
+In particular the transition kernels compose for a fixed velocity.
+
+\topic{Forcing}
+Let \(u\) have law \eqref{cov}, put \(v_t=-u_{-t}\) and consider
+\[
+ \dd\theta+u\cdot\nabla\theta\,\dd t=\kappa\Delta\theta\,\dd t+\dd F,
+ \qquad \theta(-T)=0 .
+\]
+Here \(\dot F\) is independent Gaussian forcing, white in time, with
+nonzero radial, nonnegative Schwartz spectral density \(w=\widehat\chi\).
+For \(p>0\) put \(m_p=\E|N(0,1)|^p\).
+Conditionally on the velocity, \(\theta(0,re)-\theta(0,0)\) is Gaussian
+with variance
+\[
+ V_{r,\kappa}(T)=\int_0^T\int w(k)
+             |\widehat{\mu_t^{r,\kappa}}(k)|^2\,\nu(\dd k)\,\dd t .
+\]
+Indeed the stochastic convolution against the forcing uses the difference
+of the two backward kernels. This is the usual Lagrangian representation
+\cite{FMNV}. Only the forcing has to be white for this identity. Write
+\begin{equation}\label{S}
+ S_p(r,\kappa)=m_p\,\E V_{r,\kappa}(\infty)^{p/2}.
+\end{equation}
+The right hand side is allowed to be infinite. When finite it gives the
+stationary increment moment by convergence of the stochastic convolutions,
+since the conditional variance of the omitted tail tends to zero.
+All finite-time lower bounds below apply also to \eqref{S}.
+
+\topic{Two orders of limits}
+Brownian scaling and \eqref{scaling} give the identity of path laws
+\begin{equation}\label{rescale}
+ \mu_{r^zt}^{r,\kappa}\ \stackrel{\rm law}{=}\
+ (D_r)\push\mu_t^\eta,\qquad
+ D_r x=rx,\qquad \eta=\kappa r^{z-2}.
+\end{equation}
+We distinguish two orders of limits and write
+\[
+ S_p^\eta(r)=S_p(r,\eta r^{2-z})\quad(\eta>0\text{ fixed}),\qquad
+ S_p^*(r)=\limsup_{\kappa\downarrow0} S_p(r,\kappa).
+\]
+The first keeps the dimensionless diffusivity fixed at the initial scale.
+The second takes the upper limit at each fixed separation, in the order
+required by the inviscid question. At fixed \(r\) one can equivalently
+take \(\limsup_{\eta\downarrow0} S_p^\eta(r)\). An assertion about
+\(S_p^*\) concerns the usual inviscid moments whenever those limits exist.
+
+\topic{Why the scale process retains memory}
+Set \(\lambda=2^{1/z}\), \(L_j=\lambda^j\), \(t_j=L_j^z-1\), and
+\(v_j(x)=L_j^{-h}v_{t_j}(L_jx)\). The velocity alone is a stationary
+Markov chain in \(j\). Indeed the anchored field determines its Fourier
+modes away from zero by testing against functions of integral zero, and
+the modes evolve by Ornstein--Uhlenbeck dynamics. For \(x\ne0\),
+\begin{align}
+ \E\big|\E[v_j(x)\mid v_0]\big|^2
+ &=c(d-1)\int |e^{ik\cdot x}-1|^2
+  e^{-2a(1-L_j^{-z})|k|^z}\frac{\nu(\dd k)}{|k|^{d+2h}} .
+ \label{memory}
+\end{align}
+This follows by retaining the old part of each mode and changing
+frequency by \(L_j\). The limit is strictly positive. In particular
+the transition operator of the environment does not even send this
+centred observable to zero in \(L^2\) under iteration. The initial
+velocity contains information at arbitrarily large spatial scales.
+
+\section{Two clouds that remain separated}\label{sec:rare}
+
+Here and below we use \(\|\mu\|_{\TV}=|\mu|(\R^d)\). Define the
+unforced observation
+\[
+                    A_j^\eta=\|\mu_{L_j^z}^\eta\|_{\TV}.
+\]
+The difference of one unit between \(L_j^z\) and \(t_j\) will be
+convenient when summing over time intervals.
+
+\begin{theorem}\label{rare}
+There are \(C<\infty\), \(\eta_0>0\), \(c_0,c_1>0\), independent
+of \(p\), such that for every \(0<\eta\le\eta_0\)
+\begin{align}
+ \PP\{A_j^\eta\ge c_0\}&\ge c_1 L_j^{-C},\qquad j\ge0, \label{rareTV}\\
+ \PP\{V_{r,\eta r^{2-z}}(2)\ge c_0\}&\ge c_1 r^C,\qquad 0<r\le1 .
+ \label{rareV}
+\end{align}
+Consequently \(S_p^\eta(r),S_p^*(r)\ge c_p r^C\) for every \(p>0\).
+In particular the upper logarithmic exponents, whenever defined, are
+bounded above by the same \(C\) at all orders.
+\end{theorem}
+
+The mechanism is a coherent transport over a logarithmic number of
+scales. The cost of each prescribed displacement is bounded by scaling.
+The issue is to bound the cost of imposing all of them in the same
+velocity. For this we use the Gaussian correlation inequality of Royen
+\cite{Royen,LM}.
+
+\begin{proof}
+In the unit variables choose a smooth path \(y(s)\), \(0\le s\le1\),
+running along the segment from \(e\) to \(\lambda e\), constant near
+both endpoints. Choose a smooth compactly supported solenoidal field
+\(b_s\) equal to \(\dot y(s)\) in a fixed tube about \(y(s)\) and zero
+near the origin and the time endpoints. For instance, in coordinates with
+\(e=e_1\), take the first two components to be
+\((\partial_2\psi,-\partial_1\psi)\), with
+\(\psi=\dot y_1(s)x_2\) times a smooth spatial cutoff equal to one
+on the tube and zero near zero. Take a closed ball \(B\) containing both
+tubes, including a neighbourhood of the origin.
+
+For \(j=0,\ldots,n\) prescribe the velocity on \([t_j,t_{j+1}]\) to
+within \(\eps\) in the scaled coordinates. Thus we ask for the event
+\begin{equation}\label{tubes}
+ \sup_{s\in[0,1],\,x\in B}
+ |L_j^{-h}v_{t_j+L_j^zs}(L_j x)-b_s(x)|\le\eps
+                 \qquad (0\le j\le n).
+\end{equation}
+With \(b=0\) each constraint has the same positive probability
+\(q_\eps\) by continuity, Gaussianity and \eqref{scaling}. Positivity
+also follows by putting two independent samples in the same small
+ball of a countable cover and taking their difference. These centred
+constraints are symmetric and convex. Applying the Gaussian correlation
+inequality on finite grids and passing to a countable dense grid gives
+a probability at least \(q_\eps^{n+1}\) for their intersection.
+
+To translate these events, set
+\(b^{[j]}_t(x)=L_j^h b_{(t-t_j)/L_j^z}(x/L_j)\) on the corresponding
+interval and zero elsewhere. The stationary Fourier modes of
+\eqref{cov} have damping \(a|k|^z\) and driving amplitude
+\(\sqrt{2ac}\,|k|^{(z-d-2h)/2}\) in the transverse subspace.
+Consequently a deterministic shift \(b\) as above is realised by
+translating their driving white noise with squared norm
+\begin{equation}\label{CM}
+ I(b)=\frac1{2ac}\int\!\!\int
+ |(\partial_t+a|k|^z)\widehat b_t(k)|^2 |k|^{d+2h-z}
+ \,\nu(\dd k)\,\dd t .
+\end{equation}
+The projection fixes the shift and anchoring subtracts \(b_t(0)=0\).
+The integral is finite. Substitution gives \(I(b^{[j]})=I(b)\),
+and the controls have disjoint time supports. For a symmetric Gaussian
+event the Cameron--Martin formula \cite{CM} bounds its translated
+probability below by its probability times the exponential of minus
+half the squared shift norm. Indeed the average of the two opposite
+exponential factors contains a hyperbolic cosine bounded below by one.
+Thus \eqref{tubes} has probability at least
+\begin{equation}\label{cost}
+                  (q_\eps e^{-I(b)/2})^{n+1}.
+\end{equation}
+
+Fix such a velocity and \(0<\delta<1/4\). In each block, the rescaled Brownian displacement
+of either particle has law \(\sqrt{2\eta L_j^{z-2}}B_s\).
+With conditional probability at least \(1-\delta\) for each starting
+point its supremum is at most \(\eps\) in \emph{every} block. Indeed the
+union bound and the Brownian maximal inequality cost at most
+\[
+                 C_d\eps^{-2}\eta\sum_{j\ge0} L_j^{z-2},
+\]
+which can be made as small as desired. On this event an incoming error
+\(d_j\) from the prescribed centre is at most \(d_j+2\eps\) during
+the block, by integration up to first exit from the tube. At the next
+entrance it is at most \((d_j+2\eps)/\lambda\). Since \(d_0=0\),
+the errors stay below \(2\eps\lambda/(\lambda-1)\), which we choose
+smaller than the tube radii. The two conditional probability measures
+therefore concentrate in disjoint balls, each with mass at least
+\(1-\delta\). Hence the total variation is at least \(2(1-2\delta)\).
+At time \(L_n^z=t_n+1\) this proves \eqref{rareTV}.
+
+For \eqref{rareV} choose \(n=\lfloor\log_\lambda(1/r)\rfloor\), so
+\(R=rL_n\in(1/\lambda,1]\). In physical units, throughout the last
+block the ideal dipole is \(\delta_{R y(s)}-\delta_0\). Its squared
+norm against the forcing is
+\[
+  \int w(k)|e^{-ik\cdot R y(s)}-1|^2\,\nu(\dd k)
+       =2(\chi(0)-\chi(Ry(s))) .
+\]
+This has a strictly positive minimum since \(w\) is positive on an
+open set and \(1/\lambda\le |R y(s)|\le\lambda\).
+The Fourier transform of the actual dipole differs by at most
+\(C\eps|k|+4\delta\) on the event \eqref{tubes}, by integration over
+the molecular motions. Choosing \(\eps,\delta\) small and then
+\(\eta_0\) small preserves a positive lower bound in \(L^2(w\,\dd\nu)\).
+The block lasts \(R^z\ge1/2\) and ends by physical time two.
+Now use \eqref{rescale} and \eqref{cost} with
+\(C=-\log(q_\eps e^{-I(b)/2})/\log\lambda\).
+\end{proof}
+
+\topic{Starting from a smooth profile}
+The power \(C\) in \eqref{rareTV} also works for the total variation
+of the transport starting from any nonzero real \(f\in C_c^\infty\)
+of integral zero, with the other constants allowed to depend on \(f\).
+To see this, choose a unit vector \(e'\) and a slab \(a'<e'\cdot x<b'\)
+whose closure misses zero and on which the signed integral is \(m\ne0\).
+Such a slab exists by Fourier uniqueness applied to the one-dimensional
+projections of \(f\). Put \(L=L_k\) large and \(c'=Le'/2\). On the
+support of \(f\),
+\[
+             L/2-|x-c'|=e'\cdot x+O_f(L^{-1}).
+\]
+Rotate about \(c'\) by angle \(\pi\) in a two-plane containing \(e'\)
+where \(L/2-|x-c'|\) belongs to \([a',b']\), with angle smoothly cut
+to zero just outside this interval. This is the flow of a solenoidal
+field, since the coefficient of the rotation generator depends only
+on the distance to \(c'\). Its support misses zero. By making the
+transition regions narrow and \(L\) large we send pieces of signed
+mass within \(|m|/10\) of \(m,-m\) into balls of radius \(O_f(1)\)
+about \(Le'\) and zero, leaving total variation less than \(|m|/10\)
+unaccounted for.
+
+Run the rotation over \([0,t_k]\) with a smooth time change constant
+near the endpoints. To track it, impose a sufficiently small uniform
+error on the velocity on a large ball and a small maximum on the
+Brownian displacement. Gronwall's inequality up to first exit, using
+the Lipschitz constant of the prescribed field, then puts the two
+pieces inside the entrance tubes in units of \(L\), with errors at
+most \(2\eps/(\lambda-1)\). Impose \eqref{tubes} from \(k\) onwards
+in direction \(e'\) with the same \(\eps\) by isotropy.
+By decreasing \(\eta_0\), the total variation lost to exceptional
+Brownian paths throughout is at most \(|m|/10\), by integration
+against \(|f|\). The separated pieces still have nonzero signed masses.
+The initial control has finite cost by \eqref{CM} and the initial
+centred small ball has positive probability. Including it in the same
+correlation inequality changes only the prefactor for \(j\ge k\).
+Monotonicity covers earlier times.
+
+\topic{An implication for intermittency}
+For either choice \(S_p=S_p^\eta\) or \(S_p=S_p^*\), suppose the
+moments considered are finite and
+\(\underline\zeta_2=\liminf_{r\downarrow0}\log S_2(r)/\log r>0\).
+Then
+\begin{equation}\label{largeorders}
+ \liminf_{r\downarrow0}
+ \frac{\log(S_p(r)/S_2(r)^{p/2})}{\log(1/r)}
+ \ \ge\ \frac p2\underline\zeta_2-C .
+\end{equation}
+Thus any positive power upper bound on \(S_2\) would give intermittency
+at sufficiently high orders. We have not proved this second moment estimate.
+
+There is an unconditional consequence at a fixed time horizon \(T=2\).
+Denote the corresponding moments in either order of limits by \(S_{p,T}\).
+Since \(V_{r,\kappa}(2)\le8\chi(0)\), for \(q>p\) one has
+\(S_{q,T}(r)\lesssim_{p,q} S_{p,T}(r)\). Both the lower and upper
+logarithmic exponents are therefore nondecreasing in the order, and
+both lie in \([0,C]\) by \eqref{rareV}. In particular each has a finite
+limit as \(p\to\infty\), even if the two exponents do not coincide.
+The same conclusion holds in the stationary problem if \(S_q(r)\)
+is bounded uniformly for small \(r\) at every sufficiently large
+order \(q\). Indeed for \(p<q<s\), H\"older gives
+\[
+ S_q(r)\le S_p(r)^{(s-q)/(s-p)}S_s(r)^{(q-p)/(s-p)} .
+\]
+Take either logarithmic slope and then send \(s\) to infinity.
+This argument gives no plateau at finite order. For comparison see
+the instanton prediction for the white model in \cite{BL}.
+
+\section{A formula using the unforced dipole}\label{sec:spectrum}
+
+The link between freely decaying and forced statistics has a long
+history, in particular in the theory of statistically preserved
+structures \cite{ABCPV}. For the present ensemble one can express the
+scaling problem entirely in terms of a single decaying dipole. The
+observation that arises naturally measures its low frequencies over
+its entire lifetime.
+
+For a Borel set \(U\) in frequency space let
+\[
+ \cE_\eta(U)=\int_0^\infty\int_U|\widehat{\mu_t^\eta}(k)|^2
+                         \,\nu(\dd k)\,\dd t,\qquad
+ Y_\eta(r)=\big(r^{z-d}\cE_\eta(B_r)\big)^{1/2},
+\]
+where \(B_r\) is the ball of radius \(r\) about zero. In what follows
+\(\|X\|_p=(\E|X|^p)^{1/p}\) refers to randomness in the velocity.
+We use \(\cL\) to mean either evaluation at one fixed \(\eta>0\)
+or \(\limsup_{\eta\downarrow0}\), throughout a given assertion. Write
+\[
+ s_p(r)=\cL\big[(S_p^\eta(r))^{1/p}\big],\qquad
+ y_p(r)=\cL\|Y_\eta(r)\|_p,\qquad S_p(r)=s_p(r)^p .
+\]
+Thus \(S_p\) is either \(S_p^\eta\) or \(S_p^*\).
+The notation \(\underline\zeta_p,\overline\zeta_p\) denotes the
+lower and upper limits of \(\log S_p(r)/\log r\).
+
+\begin{theorem}\label{low}
+Assume \(w(0)>0\) and, for the chosen \(p>0\),
+\begin{equation}\label{finite}
+ \cL\left\|\left(\int (1+|k|)^{-d-2}\cE_\eta(\dd k)
+                 \right)^{1/2}\right\|_p<\infty .
+\end{equation}
+Then
+\begin{align}
+ \underline\zeta_p&=p\liminf_{r\downarrow0}\frac{\log y_p(r)}{\log r},
+ &
+ \overline\zeta_p&=p\limsup_{r\downarrow0}\frac{\log y_p(r)}{\log r}.
+ \label{formula}
+\end{align}
+For \(d>2\) and each fixed \(\eta>0\), condition \eqref{finite}
+holds for all \(p>0\). In the inviscid upper limit it is an additional
+assumption. For compactly supported \(w\) it suffices to have
+\(\cL\|\cE_\eta(B_1)^{1/2}\|_p<\infty\).
+\end{theorem}
+
+Under the hypotheses of Theorem~\ref{low} at both orders \(p\)
+and \(2\), at fixed \(\eta\) and assuming both exponents exist,
+the intermittency exponent has the unforced representation
+\begin{equation}\label{relative}
+ \frac p2\zeta_2-\zeta_p
+ =\lim_{n\to\infty}\frac1{n\log\lambda}
+  \log\frac{\E[\cE_\eta(B_{\lambda^{-n}})^{p/2}]}
+               {(\E\cE_\eta(B_{\lambda^{-n}}))^{p/2}} .
+\end{equation}
+For the upper inviscid limit take the upper limit in \(\eta\)
+\emph{separately} on each expectation before forming the quotient.
+This distinction matters in the absence of convergence.
+
+\begin{proof}
+Changing time by \(r^z\) and frequency by \(1/r\) in the variance
+gives the exact identity
+\begin{equation}\label{exact}
+ \frac{S_p^\eta(r)}{m_p}
+ =r^{(z-d)p/2}\,
+  \E\left(\int w(k/r)\,\cE_\eta(\dd k)\right)^{p/2}.
+\end{equation}
+It holds for every forcing under consideration, with no restriction on
+\(w(0)\). There is also a uniform lower bound from short times. For
+any fixed \(0<\eta\le\eta_{\max}<\infty\), on a velocity event of
+probability bounded below on which \eqref{growth} is bounded,
+\[
+ \max_{x=0,e}\E_B|X_t^x-x|\ \le C(t+\sqrt{\eta_{\max} t})
+              \qquad (0\le t\le1)
+\]
+by the integral equation and Gronwall's inequality. On a small cone
+\(\{k:|k|\le r,\ |k\cdot e|\ge|k|/2\}\) one has
+\(|e^{-ik\cdot e}-1|\gtrsim |k|\) for \(r\le1\).
+The Fourier error is bounded by twice the displayed displacement bound
+times \(|k|\). Integrating up to a sufficiently small fixed time gives
+\begin{equation}\label{first}
+ \|\cE_\eta(B_r)^{1/2}\|_p\gtrsim_p r^{(d+2)/2},
+ \qquad y_p(r)\gtrsim_p r^\ell,\qquad \ell=1+z/2 .
+\end{equation}
+The same argument on a cone in an annulus where \(w>0\), using
+\eqref{exact}, gives \(s_p(r)\gtrsim_p r^\ell\) even when \(w(0)=0\).
+
+Put \(F(r)=\cL\|\cE_\eta(B_r)^{1/2}\|_p\) and
+\(G(r)=r^{(d-z)/2}s_p(r)\).
+For any \(0<\delta<1\) and \(N>d+2\), positivity near zero and rapid
+decay give, for some \(c_*>0\),
+\begin{equation}\label{sandwich}
+              F(c_*r)\lesssim G(r)
+     \lesssim_{\delta,N} F(r^{1-\delta})+r^{N/2}.
+\end{equation}
+Indeed outside \(B_{r^{1-\delta}}\) one has
+\(w(k/r)\lesssim_{\delta,N} r^N(1+|k|)^{-d-2}\).
+Apply \eqref{finite} and the quasi-triangle inequality. For compact
+spectral support the upper bound is simply \(C F(Cr)\) for small \(r\).
+By \eqref{first} the error can be absorbed. Taking both logarithmic
+slopes in \eqref{sandwich}, remembering that \(\log r<0\), and then
+letting \(\delta\downarrow0\) proves \eqref{formula}.
+
+It remains to check finiteness at fixed diffusivity. Incompressibility
+and Nash's inequality \cite{Nash} give, pathwise, for the transition
+of a finite signed measure \(\sigma\) over any time interval of length
+\(t>0\),
+\begin{equation}\label{nash}
+             \|K^\eta_{s,s+t}\sigma\|_{L^2_x}
+              \le C_d(\eta t)^{-d/4}\|\sigma\|_{\TV}.
+\end{equation}
+Here the kernel acts on measures. For smooth data the squared norm
+has derivative \(-2\eta\|\nabla g\|_2^2\) and
+\(\|g\|_2^{2+4/d}\lesssim\|\nabla g\|_2^2\|g\|_1^{4/d}\).
+Integration gives \eqref{nash}. One may mollify the drift in space,
+preserving incompressibility, and mollify the initial measure. Convergence
+against compact tests follows by tightness and uniqueness in law in
+\eqref{sde}, using the common sublinear growth bound. The norm bound
+passes by lower semicontinuity. On \(0\le t\le1\) use
+\(|\widehat\mu_t^\eta|\le2\) in \eqref{finite}. On \(t\ge1\)
+Plancherel and \eqref{nash} give an integrable bound
+\(C(\eta t)^{-d/2}\) if \(d>2\).
+\end{proof}
+
+\topic{A critical regularity index}
+At fixed \(\eta\) one can dispense with any assumption that the powers
+have limits. Suppose \eqref{finite} and \(w(0)>0\), and let
+\[
+ \sigma_p=\sup\left\{s\ge0:
+  \left\|\left(\int_{B_1}|k|^{-2s}\cE_\eta(\dd k)\right)^{1/2}
+              \right\|_p<\infty\right\}.
+\]
+Then
+\begin{equation}\label{index}
+              \underline\zeta_p=p\left(\sigma_p-\frac{d-z}{2}\right).
+\end{equation}
+Indeed finiteness at \(s\) gives \(F(r)\lesssim r^s\). Conversely,
+if \(s<s'<\liminf\log F(r)/\log r\), bound the square root of the
+weighted integral on the \(j\)-th dyadic annulus in \(L^p\) by
+\(2^{(j+1)s}F(2^{-j})\lesssim 2^{-j(s'-s)}\). These bounds are
+summable even after raising to \(p\wedge1\). This proves \eqref{index}.
+The order of the limits in the definition of the index is important.
+We use this argument only at fixed \(\eta\).
+
+\section{Recovering total variation}\label{sec:TV}
+
+Write \(g_{j,u}^\eta=(D_{1/L_j})\push\mu_{L_j^zu}^\eta\) for
+\(1\le u\le2\). These are the rescaled densities on successive time
+intervals. In particular
+\[
+              A_{j+1}^\eta\le\|g_{j,u}^\eta\|_{L^1_x}\le A_j^\eta .
+\]
+Define \(M_j=\cL\|A_j^\eta\|_p\) and put
+\[
+ \underline\tau_p=\liminf_{j\to\infty}
+       \frac{-p\log M_j}{\log L_j},\qquad
+ \overline\tau_p=\limsup_{j\to\infty}
+       \frac{-p\log M_j}{\log L_j}.
+\]
+For \(0<\eta\le\eta_0\), or for the inviscid upper limit,
+\(0\le\underline\tau_p\le\overline\tau_p\le C\) by Theorem~\ref{rare}.
+
+\topic{The estimate that is missing}
+Fix \(p>0\). Consider the following hypothesis for some \(\alpha>0\)
+and a deterministic sequence \(b_j\ge1\) with \(\log b_j=o(j)\).
+\begin{equation}\tag{R}\label{reg}
+ \left\|\left(\int_1^2\|g_{j,u}^\eta\|_{H^\alpha(\R^d)}^2
+                   \,\dd u\right)^{1/2}\right\|_p
+        \le b_j\|A_{j-1}^\eta\|_p,\qquad j\ge1 .
+\end{equation}
+For the fixed-\(\eta\) assertion this is requested only at that \(\eta\).
+For \(S_p^*\) we ask for the same \(\alpha,b_j\) at all
+\(0<\eta\le\eta_0\). The inhomogeneous Sobolev norm is in the rescaled
+coordinates. The bound is averaged over the velocity, including the
+history that produced the input. It is only needed for the transported
+dipole. No lower estimate, conditional on that history, is assumed.
+
+\begin{theorem}\label{conditional}
+Assume \(w(0)>0\), \(0<\eta\le\eta_0\) in the fixed case, and
+\eqref{reg} in the corresponding sense. Then \eqref{finite} holds and
+\begin{align}
+ \underline\zeta_p&=\min\{\underline\tau_p,p\ell\},&
+ \overline\zeta_p&\le\min\{\overline\tau_p,p\ell\}.
+ \label{liminf}
+\end{align}
+If the total variation rate exists, the structure function exponent
+exists and
+\begin{equation}\label{goal}
+                 \boxed{\ \zeta_p=\min\{\tau_p,p(1+z/2)\}.\ }
+\end{equation}
+Conversely, if \(\zeta_p\) exists and is strictly less than \(p\ell\),
+then the total variation rate exists and equals \(\zeta_p\).
+\end{theorem}
+
+The argument allows the time of observation to move by a small fraction
+of the total number of scales. This freedom permits the use of a
+positive Sobolev exponent as small as desired. In particular we will not
+need a lower bound on the first moment of the signed density.
+
+\begin{proof}
+We suppress \(\eta\) in expressions before application of \(\cL\).
+For all \(m,q\ge1\) we have
+\begin{equation}\label{tails}
+ \sup_{j,\,0<\eta\le\eta_0}
+ \left\|\sup_{1\le u\le2}\int(1+|x|)^m|g_{j,u}^\eta(x)|\,\dd x
+ \right\|_q<\infty .
+\end{equation}
+Indeed rescale the whole path up to time \(2L_j^z\) by \(L_j\).
+The initial points are now \(0,e/L_j\), the diffusivity is
+\(\eta L_j^{z-2}\le\eta_0\) and the velocity has the original law.
+Writing \(D=\sup_{t\le2}|X_t|\), we have
+\(D\le 1+\sqrt{2\eta_0}\sup_{t\le2}|B_t|+2M_2(1+D)^b\),
+where \(M_2\) is as in \eqref{growth} on \([0,2]\).
+Young's inequality bounds \(D\) by a polynomial in the random constants.
+Take conditional expectations for the two particles.
+
+We use \(\gamma=(d-z)/2>0\) in the remainder of the proof. Denote by
+\(Y_j(r)\) the square root of the contribution to \(Y_\eta(r)^2\)
+from \(L_j^z\le t\le 2L_j^z\). Scaling only the integration variables,
+\begin{equation}\label{bands}
+ Y_j(r)=(rL_j)^{-\gamma}
+ \left(\int_1^2\int_{|k|\le rL_j}|\widehat g_{j,u}(k)|^2
+                  \,\nu(\dd k)\,\dd u\right)^{1/2}.
+\end{equation}
+On \(0\le t\le1\) mass cancellation and the analogue of \eqref{tails}
+bound the corresponding \(L^p\) norm by \(C_p r^\ell\).
+On the interval \(j=0\) the same estimate holds.
+
+\topic{An upper estimate for the energy}
+For \(rL_j\le1\), the inequality
+\(|\widehat g(k)|\le |k|\int|x||g(x)|\,\dd x\) gives, on splitting at
+\(|x|=L_j^\eps\), for arbitrary \(\eps,D>0\),
+\begin{equation}\label{small}
+ \|Y_j(r)\|_p\lesssim_{\eps,D}
+ (rL_j)^\ell\left(L_j^\eps\|A_j\|_p+L_j^{-D}\right).
+\end{equation}
+The error follows from \eqref{tails} by increasing \(m\).
+For \(rL_j\ge1\), Plancherel and \eqref{reg} give
+\begin{equation}\label{big}
+ \|Y_j(r)\|_p\le(rL_j)^{-\gamma}b_j\|A_{j-1}\|_p,\qquad j\ge1 .
+\end{equation}
+Without any frequency restriction, the square root of the unscaled
+energy on the same time interval has \(L^p\) norm at most
+\(2L_j^{-\gamma} b_j\). This is summable to every positive power. On
+\(0\le t\le2\) use \(|\widehat\mu_t|\le2\) with the weight in
+\eqref{finite}. Thus \eqref{finite} follows. This uniform bound also
+justifies taking upper limits in \(\eta\) in the sum for fixed \(r\)
+by first truncating the sum and then using the uniform tail bound.
+
+Let \(r=\lambda^{-N}\), where \(N\) can be real. Set \(a_0=\underline\tau_p/p\),
+\(q=\min(p,2)\). For each \(\eps>0\), \(M_j\lesssim_\eps L_j^{-a_0+\eps}\)
+and \(b_j\lesssim_\eps L_j^\eps\). Since \(Y_\eta^2\) is a sum of
+nonnegative terms, Minkowski for \(p\ge2\) and subadditivity otherwise
+bound \(y_p(r)^q\) by the sum of the \(q\)-th powers of the bounds above.
+In particular, after taking \(\cL\), the bounds on the individual
+\(L^p\) norms for \(j\ge1\) are at most a constant times
+\begin{equation}\label{envelope}
+ \begin{cases}
+  \lambda^{-(N-j)\ell}\lambda^{-j(a_0-2\eps)},& j\le N,\\
+  \lambda^{-(j-N)\gamma}\lambda^{-j(a_0-2\eps)},& j>N .
+ \end{cases}
+\end{equation}
+Here \(D\) has been taken larger than \(a_0\). The second sum is
+geometric for \(2\eps<\gamma\). The first costs at most \(N+1\)
+times its largest term. Sending \(\eps\downarrow0\) and applying
+\eqref{formula} gives
+\(\underline\zeta_p/p\ge\min(a_0,\ell)\).
+
+\topic{Recovering the mass from a slightly larger frequency ball}
+For \(j\ge1\), \(K\ge1\) and \(B\ge1\), Cauchy--Schwarz on the ball
+of spatial radius \(B\), followed by Plancherel, gives
+\begin{align}
+ \|A_{j+1}\|_p
+ &\lesssim_{p,m} B^{d/2}
+   \left\|\left(\int_1^2\int_{|k|\le K}|\widehat g_{j,u}(k)|^2
+                \,\nu(\dd k)\,\dd u\right)^{1/2}\right\|_p
+ \notag\\[-2pt]
+ &\quad + C_{p,m} B^{d/2} K^{-\alpha}b_j\|A_{j-1}\|_p
+             + C_{p,m} B^{-m}.
+ \label{recover}
+\end{align}
+Indeed \(A_{j+1}\le\|g_{j,u}\|_{L^1_x}\) for each \(u\).
+Take the \(L^2\) norm in \(u\) and use \eqref{tails} outside the spatial
+ball and \eqref{reg} outside the frequency ball.
+
+Fix \(0<\delta<1/4\). Take \(K=L_j^\delta\), \(B=L_j^\beta\) with
+\(0<\beta d/2<\alpha\delta/4\). Call an index good if
+\[
+                   M_{j+1}\ge L_j^{-\alpha\delta/4} M_{j-1}.
+\]
+After taking \(\cL\) in \eqref{recover}, the second error is
+\(o(M_{j+1})\) at good indices. The last error is also \(o(M_{j+1})\)
+by \eqref{rareTV} on taking \(m\) sufficiently large.
+Consequently, whenever \(j\) is large and good and \(rL_j\ge L_j^\delta\),
+\begin{equation}\label{visible}
+               y_p(r)\gtrsim (rL_j)^{-\gamma}
+                      L_j^{-\beta d/2} M_{j+1}.
+\end{equation}
+For upper limits this uses only the upper limit of a finite sum and the
+pointwise domination of the block by the full energy.
+
+There are at most a bounded number of bad indices in \([J,2J]\),
+with a bound depending on \(\delta\). Indeed \(M_j\) decreases and
+\(\sum_{j=J}^{2J}\log(M_{j-1}/M_{j+1})=O(J)\) by \eqref{rareTV},
+whereas each bad index costs at least
+\(J(\alpha\delta/4)\log\lambda\).
+For every large \(N\) choose a good \(j=N/(1-\delta)+O_\delta(1)\)
+rounded upwards. Equation \eqref{visible} yields
+\[
+ \limsup_{N\to\infty}\frac{-\log y_p(\lambda^{-N})}{N\log\lambda}
+ \le \frac{\overline\tau_p/p+\beta d/2+\gamma\delta}{1-\delta}.
+\]
+For the lower limit take \(k\to\infty\) realising \(a_0\) along a
+subsequence of integers. Choose a good \(j\le k-1\) within bounded
+distance of \(k\) and put \(N=(1-\delta)j\). Then \(M_{j+1}\ge M_k\),
+giving the same upper estimate with \(a_0\) in place of
+\(\overline\tau_p/p\). Send \(\delta,\beta\downarrow0\) and use
+\eqref{first} and \eqref{formula}. This proves \eqref{liminf}.
+
+\topic{The converse below the threshold}
+Suppose \(\zeta_p/p=a_0<\ell\) and that along a subsequence
+\(M_k\le\lambda^{-k(a_0+c)}\) for some \(c>0\).
+Set \(N=(1+2u)k\), choosing \(0<u<1/4\) so small that \(2ua_0<c/2\).
+For \(|j-N|\le uk\) we have \(M_j,M_{j-1}\le M_k\). The bounds
+\eqref{small}--\eqref{big} therefore give at most
+\(C\lambda^{-Na_0-ck/4}\) there, for \(D\) large and \(\eps\) small.
+Ignoring the \(2\eps j\) loss for a moment, the powers in
+\eqref{envelope} outside this window gain
+\(\lambda^{-uk\min(\ell-a_0,\gamma+a_0)}\) over
+\(\lambda^{-Na_0}\), with a geometric decrease beyond the window.
+Taking \(\eps>0\) sufficiently small preserves half this gain.
+The initial interval has the same strict improvement since \(\ell>a_0\).
+Summing as above contradicts the asserted limit for \(y_p\) in
+\eqref{formula}. Thus \(\overline\tau_p=\underline\tau_p\).
+\end{proof}
+
+\topic{Forcing supported away from zero}
+For any nonzero radial \(w\) as in Section~\ref{sec:model}, the
+\emph{lower} exponent in \eqref{liminf} remains unchanged under
+\eqref{reg}. The lower exponent in \eqref{formula} also carries over
+at fixed \(\eta\) in \(d>2\) without \eqref{reg}.
+Indeed, in the notation of \eqref{sandwich}, \(F(r)\) decays at least
+as a positive power of \(r\). Under \eqref{reg} this follows from
+\eqref{envelope} and \(F(r)=r^\gamma y_p(r)\). At fixed \(\eta\) in
+\(d>2\), split \(\cE_\eta(B_r)\) at \(t=(\eta r^2)^{-1}\), using
+\(|\widehat\mu|\le2\) and then \eqref{nash}, to get
+\(F(r)^2\lesssim\eta^{-1}r^{d-2}\).
+
+Choose \(0<a'<b'\) with \(w\) bounded below on the corresponding
+annulus, put \(\theta=a'/b'\), and again take \(q=\min(p,2)\).
+Decompose \(B_{b'r}\) into \(J\) annuli and a remaining ball to obtain
+\[
+ F(b'r)^q\lesssim\sum_{j=0}^{J-1}G(\theta^jr)^q
+                          +F(b'\theta^Jr)^q .
+\]
+This holds after \(\cL\) since the sum is finite. Send \(J\to\infty\).
+Any positive power upper bound on \(G\) is inherited by \(F\).
+Together with the upper bound in \eqref{sandwich}, valid for every \(w\),
+this gives equality of the lower logarithmic slopes of \(F,G\).
+It makes no assertion about gaps in the energy of individual annuli.
+
+\section{What remains open}\label{sec:open}
+
+The gap in \eqref{reg} can be quantified without any information on
+the temporal correlations. The following bound also gives one side of
+the conjecture in part of the range of orders.
+
+\begin{proposition}\label{partial}
+At fixed \(0<\eta\le\eta_0\) and \(d>2\), let
+\(a_0=\underline\tau_p/p\). Then for every nonzero \(w\) as above,
+\begin{equation}\label{oneway}
+ \frac{\underline\zeta_p}{p}\ \ge\
+ \min\left\{\ell,\ a_0,\ \frac{2a_0}{z}+\frac z2-1\right\}.
+\end{equation}
+In particular if \(a_0\ge z/2\) the right hand side is
+\(\min(\ell,a_0)\). For \(a_0>z/2\) this latter estimate holds also
+in dimension two at fixed \(\eta\).
+\end{proposition}
+
+\begin{proof}
+Consider first the frequency ball in \eqref{bands}. For \(j\le N\)
+use \eqref{small}. Beyond \(N\), the total variation bound on the Fourier
+transform gives \(Y_j(r)\lesssim(rL_j)^{z/2}A_j\). Also, applying
+\eqref{nash} from time \(L_{j-1}^z=L_j^z/2\), and enlarging the
+frequency ball to all of space, gives
+\[
+ Y_j(r)\lesssim
+     \eta^{-d/4}r^{-(d-z)/2}L_j^{-z(d-2)/4}A_{j-1}.
+\]
+Use the first estimate on \(N<j\le 2N/z\) and the second thereafter.
+With \(M_j\lesssim_\eps L_j^{-a_0+\eps}\), the middle sum is governed
+by one of its two endpoints. The last sum decreases geometrically when
+\(z(d-2)/4+a_0>\eps\), and at \(j=2N/z\) the power of \(r\) in the
+last bound is \(2(a_0-\eps)/z+z/2-1\).
+Summing the \(q\)-th powers as before and sending \(\eps\) to zero
+proves the claim for \(y_p\). The same estimates at \(r=1\), with
+the short-time weight as in the proof of Theorem~\ref{low}, give
+\eqref{finite}. Only the upper bound in \eqref{sandwich} is needed
+to pass to \(s_p\), and it requires no positivity of \(w\) at zero.
+\end{proof}
+
+\topic{The cost of molecular smoothing}
+For comparison with \eqref{reg}, \eqref{nash} and the energy inequality
+on a block, with \(\delta_j=\eta L_j^{z-2}\), give
+\[
+ \left(\int_1^2\|g_{j,u}^\eta\|_{H^\alpha}^2\,\dd u\right)^{1/2}
+ \lesssim \delta_j^{-d/4-\alpha/2}A_{j-1}^\eta,
+                 \qquad 0\le\alpha\le1,\quad \delta_j\le1.
+\]
+Indeed apply Nash from time \(1/2\) to time one in the block coordinates,
+then integrate the squared gradient and interpolate. This bound loses
+an exponential factor in \(j\). The desired improvement is to replace
+this factor by \(\exp(o(j))\) for some \(\alpha>0\).
+Even just the case \(\alpha=0\) with subexponential loss would prove
+the lower bound on \(\underline\zeta_p\) in Theorem~\ref{conditional}
+at every order, by \eqref{big}.
+
+There is a concrete obstruction to a different shortcut. A fixed
+forcing block cannot be bounded below by a multiple of the incoming
+total variation over all signed profiles. Take
+\(f_m(x)=c_m\phi(x)\sin(mx_1)\) with \(\phi\) smooth, compactly
+supported, nonnegative and even, and \(c_m\) chosen to normalise the
+\(L^1\) norm. For any fixed velocity and transition kernel the test
+\(x\mapsto K_t^\kappa(e^{-ik\cdot(\cdot)})(x)\) is bounded.
+Riemann--Lebesgue gives convergence of its pairing with \(f_m\) to
+zero, since \(c_m\) stays bounded. Dominated convergence in frequency,
+time on the block and velocity gives convergence to zero of every
+positive moment of the contribution to the variance. What one needs
+to understand is the fine structure of the profiles that actually
+occur along the evolution.
+
+\topic{Relation to current results}
+Luongo and Pappalettera \cite[Assumption~2.3, (2.9)--(2.10)]{LP}
+prove regularisation and dissipation for a class of stationary Eulerian
+Ornstein--Uhlenbeck velocities on the torus. In their spatially
+H\"older regime the power of the Fourier decorrelation rate must be
+strictly larger than one. Here it is \(1-h<1\), and the velocity is
+anchored. Their theorem does not yield \eqref{reg}. The counterexamples
+of Rowan \cite{Rowan} also show the importance of specifying the
+temporal law. Perturbative evidence for dependence of exponents on
+that law goes back to Chertkov, Falkovich and Lebedev \cite{CFL}.
+
+Thus there are two distinct questions even after the reduction.
+Can one control the fine scales of the actual dipole as in \eqref{reg}?
+Does \(M_j\) have a logarithmic decay rate? For the stationary inviscid
+problem one must in addition justify convergence at each fixed \(r\).
+The exponent identities concern the dipole. Independence of the rate
+from an arbitrary smooth initial profile, the identity \(\zeta_2=z\),
+strict concavity, and the correction at coincident powers are not
+consequences of the results proved here.
+
+\begingroup
+\small
+\begin{thebibliography}{CGHKV}
+\markboth{References}{}
+\setlength{\itemsep}{.36em plus .15em minus .1em}
+\setlength{\parsep}{0pt}
+\bibitem[ABCPV]{ABCPV}
+I.~Arad, L.~Biferale, A.~Celani, I.~Procaccia and M.~Vergassola,
+\href{https://doi.org/10.1103/PhysRevLett.87.164502}{\emph{Statistical conservation laws in turbulent transport}},
+Phys. Rev. Lett. \textbf{87} (2001), 164502.
+\bibitem[BL]{BL}
+E.~Balkovsky and V.~Lebedev, \emph{Instanton for the Kraichnan passive scalar problem},
+Phys. Rev. E \textbf{58} (1998), 5776. \arx{chao-dyn/9803018}.
+\bibitem[CFL]{CFL}
+M.~Chertkov, G.~Falkovich and V.~Lebedev,
+\emph{Nonuniversality of the scaling exponents of a passive scalar convected by a random flow},
+Phys. Rev. Lett. \textbf{76} (1996), 3707. \arx{chao-dyn/9601016}.
+\bibitem[CGHKV]{CGHKV}
+M.~Chaves, K.~Gaw\k{e}dzki, P.~Horvai, A.~Kupiainen and M.~Vergassola,
+\emph{Lagrangian dispersion in Gaussian self-similar ensembles} (2003). \arx{nlin/0303031}.
+\bibitem[CM]{CM}
+R.~H. Cameron and W.~T. Martin,
+\href{https://doi.org/10.2307/1969276}{\emph{Transformations of Wiener integrals under translations}},
+Ann. of Math. \textbf{45} (1944), 386--396.
+\bibitem[FMNV]{FMNV}
+U.~Frisch, A.~Mazzino, A.~Noullez and M.~Vergassola,
+\emph{Lagrangian method for multiple correlations in passive scalar advection},
+Phys. Fluids \textbf{11} (1999), 2178--2186. \arx{cond-mat/9810074}.
+\bibitem[LM]{LM}
+R.~Lata{\l}a and D.~Matlak, \emph{Royen's proof of the Gaussian correlation inequality}
+(2015). \arx{1512.08776}.
+\bibitem[LP]{LP}
+E.~Luongo and U.~Pappalettera,
+\emph{Transport by rough Ornstein--Uhlenbeck flows: well-posedness and turbulent properties}
+(2026). \arx{2612.40727}.
+\bibitem[Nash]{Nash}
+J.~Nash, \href{https://doi.org/10.2307/2372841}{\emph{Continuity of solutions of parabolic and elliptic equations}},
+Amer. J. Math. \textbf{80} (1958), 931--954.
+\bibitem[Royen]{Royen}
+T.~Royen, \emph{A simple proof of the Gaussian correlation conjecture extended to
+multivariate gamma distributions} (2014). \arx{1408.1028}.
+\bibitem[Rowan]{Rowan}
+K.~Rowan, \emph{On anomalous diffusion in the Kraichnan model and correlated-in-time variants},
+Arch. Ration. Mech. Anal. \textbf{248} (2024), 93. \arx{2311.12147}.
+\end{thebibliography}
+\endgroup
+\end{document}

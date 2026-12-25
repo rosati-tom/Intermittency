@@ -1,0 +1,587 @@
+% Companion to to-read.tex. Compile with latexmk -pdf small-xi.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext}
+\usepackage{mathtools,amsthm,newpxmath,microtype,needspace}
+\usepackage[textwidth=158mm,textheight=244mm,centering,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{link}{rgb}{.05,.24,.40}
+\usepackage[colorlinks,allcolors=link,bookmarksnumbered,
+  pdftitle={The small-xi expansion in the Kraichnan model}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus 1ex minus .2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .6ex minus .2ex}{.7ex}
+\newcommand{\topic}[1]{\par\addvspace{.75em}\Needspace{3\baselineskip}\noindent\emph{#1.}\enspace\ignorespaces}
+\newtheorem*{theorem}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\textup{arXiv:}\nolinkurl{#1}}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.015}
+\allowdisplaybreaks[1]
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=7000
+\raggedbottom
+\newcommand{\D}{\mathcal D}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\draft}{\texttt{to-read.tex}}
+\newtheorem{lemma}{Lemma}
+\setlength{\fboxsep}{5pt}
+\fancyhead[L]{\footnotesize\scshape Intermittency in the Kraichnan model}
+\fancyhead[R]{\footnotesize\itshape The small-\(\xi\) expansion\qquad\upshape\thepage}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+ {\LARGE\bfseries The small-\(\xi\) expansion from the intermittency formula\par}
+\end{center}
+
+In the incompressible Kraichnan model, put \(\gamma=2-\xi\),
+\(H=\gamma/2\) and \(\lambda=2^{1/\gamma}\). Start from a smooth, compactly
+supported real density \(f\) on \(\R^d\) with
+\[
+           \int f=0,\qquad m(f):=\int x f(x)\,\dd x\ne0 .
+\]
+Let \(S_s f\) denote the homogeneous transport conditional on the velocity,
+in the frame of the velocity differences used in \draft, \S3. Write
+\(\D_c f(x)=c^{-d}f(x/c)\) for the density after multiplying positions by
+\(c\). One step is \(T=\D_{1/\lambda}S_1\). For independent copies of
+this map the intermittency formula reads
+\begin{equation}\label{formula}
+ f_n=T_n\cdots T_1f,\qquad
+ \tau_p=-\lim_{n\to\infty}\frac{\log\E\norm{f_n}_1^p}{n\log\lambda},
+ \qquad \Delta_p=pH-\tau_p .
+\end{equation}
+
+\begin{theorem}
+Assume the transport construction and intermittency theorem of \draft.
+For every \(d\ge2\) and fixed real \(p>0\), as \(\xi\downarrow0\),
+\begin{equation}\label{result}
+ \boxed{\displaystyle
+   \tau_p=p-\frac{p(d+p)}{2(d+2)}\,\xi+O_{d,p}(\xi^2),
+   \qquad
+   \Delta_p=\frac{p(p-2)}{2(d+2)}\,\xi+O_{d,p}(\xi^2).}
+\end{equation}
+In particular \(\Delta_4=4\xi/(d+2)+O_d(\xi^2)\). For sufficiently small
+\(\xi\) at fixed \(p\), the stationary exponent
+\(\zeta_p=\min\{\tau_p,p(1+H)\}\) equals \(\tau_p\).
+\end{theorem}
+
+At even orders the coefficient is the one obtained by Bernard,
+Gaw\k{e}dzki and Kupiainen \cite[eqs.~(5)--(6)]{BGK}, following the
+fourth-order calculation of Gaw\k{e}dzki and Kupiainen \cite{GK}.
+Our starting point is the martingale \(m(S_s f)\). At \(\xi=0\) its
+quadratic variation vanishes formally, since the constant part of the
+covariance pairs to zero against \(f\otimes f\). At first order the
+bracket depends on the entire profile. We cancel this dependence by
+solving a Poisson equation in the separation of just two particles.
+The logarithm in the solution produces the exponent when we change
+spatial units.
+
+The issue in passing to the exponent is that the error in this calculation
+is measured by a norm of the profile, whereas \(m\) can vanish on a
+nonzero profile. We will control the error uniformly in the number of
+steps. Only the last part of the proof, dealing with orders below four,
+uses a regularisation of the function \(v\mapsto |v|^p\).
+
+\section{Normalisation and transport estimates}
+
+Write \(A_\xi(z):D^2\) for the generator of a particle separation \(z\).
+By homogeneity, isotropy and incompressibility we can take, for \(z\ne0\),
+\begin{equation}\label{A}
+ A_\xi(z)=|z|^\xi\left(I+\frac{\xi}{d-1}(I-ee^\top)\right),
+ \qquad e=z/|z| .
+\end{equation}
+Indeed, the transverse eigenvalue is the longitudinal one plus
+\(r/(d-1)\) times its derivative, \(r=|z|\). A common factor \(a_*>0\)
+in \eqref{A} can be removed by spatial conjugation. If \(c^\gamma=a_*\),
+transport with factor \(a_*\) applied to \(\D_c f\) has the law of
+\(\D_c S_s f\), by scaling the particle equation. Dilation commutes with
+the change of units in \(T\) and preserves the \(L^1\) norm. We use here
+the independence of \eqref{formula} from the initial profile. Thus we
+can fix both the normalisation and one initial \(f\) depending only on
+\(d\), for instance a directional derivative of a fixed radial bump.
+
+\topic{The conditional transport}
+At infrared cutoff \(R>0\) the velocity contribution to
+the separation matrix is
+\[
+ A_{\xi,R}(z)=c_W\int_{\R^d}\frac{(1-\cos(k\cdot z))\Pi_k}
+                       {(R^2+|k|^2)^{(d+\xi)/2}}\,\frac{\dd k}{(2\pi)^d},
+ \qquad \Pi_k=I-\frac{kk^\top}{|k|^2}.
+\]
+Here \(c_W\) is chosen so that \(A_{\xi,R}\to A_\xi\) in \eqref{A} as
+\(R\downarrow0\). A particle at \(x\) moves by the It\^o increment
+\(\dd W_R(x)-\dd W_R(0)+\sqrt{2\delta}\,\dd \beta\), where \(W_R\) is the
+Brownian velocity field with the indicated spectrum and \(\beta\) an
+independent Brownian motion. The conditional density is the pushforward
+of the initial density averaged over the particle motion given \(W_R\).
+For the product of two such densities, the particles have independent
+molecular motions. Their difference has generator
+\((A_{\xi,R}+2\delta I):D^2\). The operator \(S_s\) is obtained by letting
+\(R+\delta\downarrow0\) in the conditional density at time \(s\).
+
+\topic{Several steps at once}
+We compensate for the deterministic scaling of the first moment by putting
+\(u_j=\lambda^j f_j\). For \(k\ge1\) put \(\Lambda=\lambda^k\) and
+\(t_k=2^k-1\). The transition over \(k\) steps, started at \(u\), has law
+\begin{equation}\label{block}
+           R_k u=\Lambda\D_{1/\Lambda} S_{t_k}u ,
+       \qquad m(R_k u)=m(S_{t_k}u).
+\end{equation}
+Indeed the successive physical time intervals have lengths \(2^i\),
+\(0\le i<k\). This follows by the restart and scaling in \draft,
+\S3.1, first at positive \(R,\delta\),
+with parameters \(\lambda^i R,\lambda^{-i\xi}\delta\) in step \(i\).
+The convergence in \S\S3.3--3.4 of that draft passes through any fixed
+number of independent factors by the moment bounds and approximation of
+random inputs by simple functions. The same construction defines \(S_s\)
+for any fixed \(s>0\) by time and space scaling.
+
+\topic{Uniform bounds}
+Fix an even \(M>d+10\) and set
+\[
+ N(u)^2=D\norm{u}_2^2+\int |x|^M u(x)^2\,\dd x,\qquad D\ge1 .
+\]
+We work on the space \(X_M\) of mass-zero profiles of finite norm \(N\).
+In particular \(\int(1+|x|^4)|u(x)|\,\dd x\lesssim N(u)\).
+For \(0<\xi\le1/2\), each fixed \(t\) and each finite \(q\ge1\),
+\begin{equation}\label{bounds}
+ \sup_{0\le s\le t}\E N(S_su)^q\le C_{q,t}N(u)^q,
+ \qquad \norm{S_su}_2\le\norm{u}_2,\qquad
+ \norm{S_su}_1\le\norm{u}_1 .
+\end{equation}
+Here and below constants may depend on \(d,M,D\). These are the
+weighted estimates of \draft, \S3.2. Uniformity follows since the
+one-particle matrix is bounded by \(C(1+|x|^{1/2})I\), also with the
+cutoffs \(R,\delta\le1\). In particular its generator applied to
+\(|x|^l\), for even \(l\ge2\), is bounded by
+\(\varepsilon |x|^l+C_{\varepsilon,l}\), uniformly in \(\xi\).
+
+For a scalar or matrix-valued kernel \(F\), use the notation
+\[
+ \Q_F(g)=\iint F(x-y)g(x)g(y)\,\dd x\,\dd y .
+\]
+Constants in \(F\) disappear. The elementary expansion we need is
+\begin{align}
+ B(z)&=\log|z|\,I+\frac{I-ee^\top}{d-1},\nonumber\\
+ |A_\xi-I|&\le C\xi\,w(z),\qquad
+ |A_\xi-I-\xi B|\le C\xi^2 w(z),\label{taylor}\\
+ w(z)&=1+|z|+\one_{\{|z|<1\}}|\log|z||^2 .\nonumber
+\end{align}
+This follows by Taylor expansion of \(r^\xi\) at \(\xi=0\).
+The local logarithms are integrable, so Young's inequality for the
+local part and the weighted \(L^1\) bound for the rest give
+\(\Q_w(|g|)\lesssim N(g)^2\). The same argument allows any fixed power
+of the local logarithm.
+
+\section{A correction depending on two particles}
+
+Set \(g_s=S_su\) and write \(\mu_s=m(g_s)\). The coordinate martingale
+in \draft, \S4.2, has bracket
+\begin{equation}\label{bracket}
+ \frac{\dd[\mu]_s}{\dd s}=-\Q_{A_\xi}(g_s)
+             =-\xi\Q_B(g_s)+O(\xi^2 N(g_s)^2).
+\end{equation}
+The sign comes from writing the velocity covariance as its value at
+zero minus the separation matrix. By the martingale moment inequality
+and \eqref{bounds}, for \(q\ge2\),
+\begin{equation}\label{bdg}
+ \E|m(R_k u)-m(u)|^q\le C_{k,q}\xi^{q/2}N(u)^q .
+\end{equation}
+
+To cancel the first term in \eqref{bracket}, choose
+\begin{equation}\label{K}
+ K(z)=L(z)\log|z|,\qquad
+ L(z)=\frac{(d+1)|z|^2I-2zz^\top}{2(d-1)(d+2)} .
+\end{equation}
+With \(K(0)=0\) we have \(\Delta K=B+\tfrac12 I\), componentwise.
+Indeed \(\Delta (r^2\log r)=2d\log r+d+2\) and
+\(\Delta(zz^\top\log r)=2I\log r+(d+2)ee^\top\).
+There is no distribution supported at zero since
+\(\nabla K=O(r(1+|\log r|))\) there.
+
+Write \(J(g)=\Q_K(g)\), so \(|J(g)|\lesssim N(g)^2\). Applying the
+conditional two-particle equation to \(K(x-y)\) gives
+\begin{equation}\label{J}
+ \dd J(g_s)=\left(\Q_B(g_s)+O(\xi N(g_s)^2)\right)\dd s+\dd Z_s ,
+ \qquad
+ \left|\frac{\dd[\mu,Z]_s}{\dd s}\right|\lesssim \xi N(g_s)^3 ,
+\end{equation}
+where \(Z\) is a matrix of martingales. For the drift, contract the
+Hessian of each entry of \(K\) with \(A_\xi\). The term with \(I\) gives
+\(\Q_{\Delta K}=\Q_B\), and the error follows from \eqref{taylor} and
+\(|D^2K|\lesssim 1+|\log r|\).
+
+For the cross variation, the spatial integrands paired with the velocity
+noise in \(\mu_i\) and \(J_{\alpha\beta}\) are respectively
+\[
+             v(x)=g(x)e_i,\qquad
+             w_1(x)=2g(x)(\nabla K_{\alpha\beta}*g)(x).
+\]
+Both have integral zero, the second by oddness. The bracket rate is
+therefore
+\[
+          -\iint v(x)^\top(A_\xi(x-y)-I)w_1(y)\,\dd x\,\dd y .
+\]
+Since \(|\nabla K*g|(x)\lesssim(1+|x|^2)N(g)\), the \(L^2\) and
+first-moment \(L^1\) norms of \(w_1\) are \(O(N(g)^2)\).
+This proves the second estimate in \eqref{J} by \eqref{taylor}, and
+the same argument bounds the bracket rate of \(Z\) by \(C\xi N(g)^4\).
+
+\topic{Justification of the identities}
+One can carry out all the It\^o calculations at positive \(R,\delta\)
+using the conditional kernels of \draft, \S2.1. For the drift of \(J\)
+the matrix is \(A_{\xi,R}+2\delta I\). The brackets use \(A_{\xi,R}\) alone. Smoothly
+truncate and mollify \(K\) first. The Hessians near zero are bounded by
+\(C(1+|\log r|)\) uniformly under mollification at radii below one,
+and the bounds at infinity require at most cubic growth. Young's
+inequality and \eqref{bounds} allow removal of these approximations.
+For fixed \(\xi\), \(0\le A_{\xi,R}\le A_\xi\) in quadratic form order and
+\(A_{\xi,R}\to A_\xi\) pointwise. The convergence of the densities in
+\(L^q(\Omega;X_M)\) at each positive time, for every finite \(q\),
+and \eqref{bounds} thus pass the integrated identities and their
+products with smooth functions of \(\mu_s\) to the limit. Indeed the
+kernels above define continuous multilinear forms with uniform bounds
+on \(X_M\), and for fixed inputs dominated convergence applies.
+In particular, convergence of the terminal values and integrated drifts
+in \(L^2(\Omega)\) gives convergence of the martingale parts by Doob's
+inequality on the common noise space. Passing to the limit in the
+martingale product identities identifies their brackets.
+Estimates using \(A_\xi-I\) are made after this limit.
+
+\topic{Cancellation and change of units}
+For a \(C^4\) function \(h\) of at most polynomial growth together
+with its derivatives put
+\[
+        \Phi_h(g)=h(m(g))+\frac{\xi}{2}D^2h(m(g)):J(g) .
+\]
+In the drift of \(\Phi_h(g_s)\), the term
+\(-\xi D^2h(\mu_s):\Q_B(g_s)/2\) from \eqref{bracket} cancels the
+corresponding term from \eqref{J}. The product rule and the cross
+variation estimate give
+\begin{equation}\label{drift}
+ \left|\E\Phi_h(S_tu)-\Phi_h(u)\right|
+ \le C\xi^2\int_0^t\E\sum_{i=2}^4 |D^ih(\mu_s)|N(g_s)^i\,\dd s .
+\end{equation}
+The correction has a simple behaviour under dilation. Since
+\(\Q_L(g)=-2L(m(g))\) by zero mass, we have exactly
+\begin{equation}\label{scale}
+ J(\Lambda\D_{1/\Lambda}g)=J(g)+2\log\Lambda\, L(m(g)).
+\end{equation}
+For \(h(v)=|v|^p\) and \(v\ne0\), use
+\(\operatorname{tr}L(v)=|v|^2/2\) and
+\(v^\top L(v)v=|v|^4/(2(d+2))\) to obtain
+\begin{equation}\label{cp}
+ D^2h(v):L(v)=\frac p2\left(1+\frac{p-2}{d+2}\right)|v|^p
+             =c_p|v|^p,\qquad c_p=\frac{p(d+p)}{2(d+2)} .
+\end{equation}
+For \(p\ge4\), \eqref{bounds} and \eqref{drift}--\eqref{cp} imply
+\begin{equation}\label{mainstep}
+ \E\Phi_h(R_k u)=\Phi_h(u)+\xi c_p\log\Lambda\,\E|m(R_k u)|^p
+                      +O_k(\xi^2 N(u)^p) .
+\end{equation}
+At \(p=2\) the computation gives \(c_2=1\). As a check,
+\(\operatorname{tr}K=\tfrac12|z|^2\log|z|\), so \(\Phi_h\) in that
+case is exactly the first-order Taylor polynomial of the quadratic
+invariant \(-\Q_{|\cdot|^{2-\xi}}/2\) of the draft.
+
+\section{Controlling the error over many steps}
+
+We need a bound in which the size of the profile can be replaced, on
+average, by the size of its first moment. The following estimate expresses
+the extra decay of the heat equation on profiles whose mass and first
+moment both vanish.
+
+\begin{lemma}\label{contract}
+For any \(q\ge2\) and \(\varepsilon>0\), we can choose \(D\), an integer
+\(k\ge1\) and \(C<\infty\) such that for all sufficiently small \(\xi>0\)
+and all \(u\in X_M\),
+\begin{equation}\label{contraction}
+              \E N(R_k u)^q\le\varepsilon N(u)^q+C|m(u)|^q .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first show that for every fixed \(t>0\), with \(G_t\) the centred
+Gaussian density of covariance \(tI\),
+\begin{equation}\label{heat}
+ \sup_{N(u)\le1}
+ \left|\E\norm{S_tu}_2^q-\norm{G_t*u}_2^q\right|\longrightarrow0
+                       \qquad(\xi\downarrow0).
+\end{equation}
+A common random translation of the particles is invisible to this
+estimate. We can therefore prove it using only two-particle tests.
+
+Let \(\phi_l(z)=l^{-d}\phi(z/l)\) for a nonnegative smooth radial
+probability density supported on the unit ball, \(0<l<1\).
+The mollification estimate in \draft, \S3.3, gives
+\begin{equation}\label{moll}
+  0\le \E\big(\norm{S_tu}_2^2-\Q_{\phi_l}(S_tu)\big)
+        \le C_t l^{2-\xi}\norm{u}_1^2 .
+\end{equation}
+We detail why its constant is uniform. In the Fourier representation
+of \(A_{\xi,R}\) the normalisation \eqref{A} gives
+\(c_W\asymp\xi\). Indeed at distance one the integral without \(c_W\)
+is comparable to \(1/\xi\). For the upper bound integrate
+\(\min(1,r^2)r^{-1-\xi}\). For the lower bound, the spherical average of
+\((1-\cos(b\,\omega\cdot e))\Pi_\omega\), with
+\(\Pi_\omega=I-\omega\omega^\top\), tends as \(b\to\infty\) to
+\((d-1)I/d\) by the Riemann--Lebesgue lemma and rotation invariance.
+Thus the frequencies \(r\ge C/(|z|\wedge1)\) alone give
+\(A_{\xi,R}(z)\ge c(|z|\wedge1)^\xi I\) uniformly for \(R\le1\).
+The radial Nash estimate of \draft, \S2.3, now has uniform constants
+(the interval bound there involves \(\int_0^l s^{1-\xi}\dd s\)
+for \(l\le1\)). At fixed \(t\) it bounds the time derivative of the
+radial pair semigroup from \(L^1\) to \(L^\infty\) uniformly. Integrating
+the radial flux identity gives
+\(|\partial_r K_t h(r)|\le C_t r^{1-\xi}\norm{h}_1\) for \(r\le1\),
+where \(K_t\) is that semigroup. Apply this to the spherical average
+of the autocorrelation of \(u\), whose \(L^1\) norm is at most
+\(\norm{u}_1^2\), and pass to the limit in the cutoffs to get
+\eqref{moll}.
+
+Now take \(F_s=e^{(t-s)\Delta}\phi_l\) in the calculation of \eqref{J}.
+The drift of \(\Q_{F_s}(g_s)\) is
+\(\Q_{(A_\xi-I):D^2F_s}(g_s)\), bounded by \(C_l\xi N(g_s)^2\).
+Since \(F_s\) is even with bounded gradient, the same zero-integral
+argument as for \(Z\) bounds its bracket rate by \(C_l\xi N(g_s)^4\).
+Consequently
+\[
+ \E\left|\Q_{\phi_l}(S_tu)-\Q_{\phi_l}(G_t*u)\right|
+        \le C_{t,l}\sqrt{\xi}\,N(u)^2 ,
+\]
+where we used \(\Q_{e^{t\Delta}\phi_l}(u)=\Q_{\phi_l}(G_t*u)\).
+The difference inside the expectation in \eqref{moll} is nonnegative
+pathwise by \(L^2\) contraction of convolution. Its deterministic heat
+analogue is bounded by \(C_t l^2\norm{u}_1^2\), by the translation
+estimate for the gradient of \(G_t*u\). First let \(\xi\downarrow0\),
+then \(l\downarrow0\). We have proved uniform convergence of the
+squared norms in \(L^1(\Omega)\). Both are bounded by one on this ball,
+which gives \eqref{heat}.
+
+For \(u_0=u\) and \(u_j\) the compensated iterates, \eqref{block}
+and \eqref{heat} give, for each fixed \(j\ge1\),
+\begin{equation}\label{unweighted}
+ (\E\norm{u_j}_2^q)^{2/q}
+ \le C|m(u)|^2+C 2^{-j}N(u)^2+o_{\xi\downarrow0,j}(1)N(u)^2 .
+\end{equation}
+Indeed the limiting squared norm is
+\(2^{j(1+d/2)}\norm{G_{2^j-1}*u}_2^2\).
+Taylor expansion of \(G_t(x-y)\) in \(y\) and \(\int u=0\) give
+\[
+ \norm{G_t*u}_2
+  \le C t^{-(d+2)/4}|m(u)|+C t^{-(d+4)/4}N(u),
+\]
+so the constants outside the little-oh in \eqref{unweighted}
+are independent of \(j\).
+
+Finally the weighted estimate of \draft, \S3.2, gives for \(D\)
+large enough and some \(\theta<1\) independent of small \(\xi\),
+\begin{equation}\label{weighted}
+ Y_j\le\theta Y_{j-1}+D(\E\norm{u_j}_2^q)^{2/q},
+             \qquad Y_j=(\E N(u_j)^q)^{2/q}.
+\end{equation}
+In detail, writing \(U_M(u)=\int|x|^M u^2\) and taking an integer
+\(l\ge q/2\), the particle bound from \eqref{bounds} and Jensen give
+\[
+ \norm{U_M(R_1 u)}_{L^l(\Omega)}
+ \le\lambda^{2+d-M}e^{\eta/l}
+                 \big(U_M(u)+C_{\eta,l}\norm{u}_2^2\big).
+\]
+The factor \(\lambda^2\) accounts for amplitude compensation. Choose
+\(\eta\) small so the prefactor is below \(\theta<1\), then increase
+\(D\) to absorb the unweighted term. Conditioning on the input and
+using Minkowski gives \eqref{weighted}. Inserting \eqref{unweighted}
+into its \(k\)-fold iteration bounds \(Y_k\) by
+\[
+ C'|m(u)|^2+
+ \left(\theta^k+CD\sum_{j=1}^k\theta^{k-j}2^{-j}
+          +o_{\xi\downarrow0,k}(1)\right)N(u)^2 .
+\]
+First fix \(k\) large and then take \(\xi\) small. Raising to the
+power \(q/2\) proves \eqref{contraction}.
+\end{proof}
+
+\section{Passage to the exponent for \texorpdfstring{\(p\ge4\)}{p at least four}}
+
+Choose \(q=p\), \(\varepsilon=1/2\) in Lemma~\ref{contract}. From now on
+we observe the compensated profiles every \(k\) steps, writing
+\[
+ v_n=u_{nk},\qquad m_n=m(v_n),\qquad N_n=N(v_n),\qquad B_n=\E|m_n|^p .
+\]
+The conditional mean of \(m_{n+1}\) is \(m_n\), so \(B_n\) is
+nondecreasing by Jensen. By \eqref{contraction},
+\[
+ \E N_{n+1}^p\le\tfrac12\E N_n^p+C B_n,\qquad
+                       \E N_n^p\lesssim_f B_n .
+\]
+The last inequality follows by iteration since \(B_0>0\). It implies
+\begin{equation}\label{compare}
+             \E\norm{v_n}_1^p\asymp_f B_n .
+\end{equation}
+Indeed \(\norm{v_n}_1\lesssim N_n\), while
+\(|m_n|^2\le\norm{v_n}_1\int |x|^2|v_n(x)|\,\dd x
+\lesssim\norm{v_n}_1 N_n\), so Cauchy--Schwarz gives the other direction.
+
+Let \(F_n=\E\Phi_h(v_n)\) with \(h(v)=|v|^p\). Since
+\(|D^2h(m_n):J(v_n)|\lesssim N_n^p\), we have
+\(F_n=(1+O(\xi))B_n>0\) for small \(\xi\), uniformly in \(n\).
+Taking expectations in \eqref{mainstep} yields
+\[
+       F_{n+1}=F_n+\xi c_p\log\Lambda\,B_{n+1}+O(\xi^2 B_n).
+\]
+Thus, moving the term proportional to \(F_{n+1}\) to the left,
+\begin{equation}\label{ratio}
+            \log\frac{F_{n+1}}{F_n}
+               =\xi c_p\log\Lambda+O(\xi^2)
+              \qquad\text{uniformly in }n .
+\end{equation}
+Summing, using \eqref{compare} and recalling
+\(v_n=\Lambda^n f_{nk}\), we obtain
+\begin{equation}\label{complete}
+ p-\tau_p
+   =\lim_{n\to\infty}\frac{\log \E\norm{v_n}_1^p}{n\log\Lambda}
+   =c_p\xi+O(\xi^2).
+\end{equation}
+Subtracting \(p\xi/2\) gives \eqref{result}. This proves the expansion
+for \(p\ge4\), and \(p=2\) already follows from the exact invariant.
+The estimates through \eqref{ratio} also bound the upper and lower
+logarithmic growth rates along these blocks without assuming the
+existence of a limit.
+
+\section{Orders below four}
+
+For \(0<p<4\) two difficulties arise. Derivatives of \(h(v)=|v|^p\)
+can be singular at zero, and for \(p<1\) we no longer have the Jensen
+argument for \(B_n\). We use the same correction, smoothing \(h\) near
+zero at a radius chosen at the start of each block. We show that the
+effect of changing this radius is \(O(\xi^3)\) relative to \(B_n\).
+
+\topic{A scale for the first moment}
+Apply Lemma~\ref{contract} with \(q=6\) and
+\(\varepsilon=2^{-q-1}\), and use the corresponding \(k\) in the
+notation of the previous section. Define
+\[
+ W_0=|m_0|,\quad W_{n+1}=\max\{|m_{n+1}|,W_n/2\},\quad
+ C_n=\E W_n^p .
+\]
+Since \(W_n\ge 2^{-n}|m_0|>0\), all the following expectations are
+finite at each \(n\) by \eqref{bounds}. We claim the uniform estimates
+\begin{equation}\label{UV}
+ U_n:=\E[W_n^{p-q}N_n^q]\lesssim C_n,\qquad
+ V_n:=\E[W_n^{p-q}(W_n-|m_n|)^q]\lesssim\xi^{q/2} C_n .
+\end{equation}
+Indeed \(C_{n+1}\ge2^{-p}C_n\) and \eqref{contraction} give
+\[
+ U_{n+1}\le 2^{q-p}(\varepsilon U_n+C C_n),
+ \qquad
+ \frac{U_{n+1}}{C_{n+1}}\le\tfrac12\frac{U_n}{C_n}+2^q C .
+\]
+Here we conditioned on the past through step \(nk\), using
+\(W_n^{p-q}|m_n|^q\le W_n^p\). This proves the first bound.
+
+Write \(d_n=W_n-|m_n|\) and \(e_n=|m_{n+1}-m_n|\). We have
+\(d_{n+1}\le d_n/2+e_n\) and
+\(\E[W_n^{p-q}e_n^q]\lesssim\xi^{q/2}U_n\) by \eqref{bdg}.
+Using \((x+y)^q\le(1+\eta)x^q+C_\eta y^q\) for \(x,y\ge0\) gives
+\begin{equation}\label{V}
+ V_{n+1}\le\theta V_n+C_*\xi^{q/2}C_n,\qquad
+                    \theta=(1+\eta)2^{-p}<1 ,
+\end{equation}
+where we chose \(\eta>0\) small. To compare successive \(C_n\), observe
+that \((W_n-W_{n+1})_+\le d_n+e_n\). Since
+\(1-r^p\le C_p(1-r)_+\) for \(r\ge1/2\), H\"older's inequality gives
+\[
+ C_{n+1}\ge C_n-C C_n^{1-1/q}
+                    \big(V_n^{1/q}+\sqrt{\xi}\,U_n^{1/q}\big).
+\]
+Choose \(K_*>2C_* /(1-\theta)\). If \(V_n\le K_*\xi^{q/2}C_n\),
+this implies \(C_{n+1}\ge(1-O_{K_*}(\sqrt{\xi}))C_n
+\ge(1+\theta)C_n/2\) for small \(\xi\).
+Then \eqref{V} gives \(V_{n+1}\le K_*\xi^{q/2}C_{n+1}\).
+Since \(V_0=0\), this proves \eqref{UV}.
+
+In particular, on \(E_n=\{|m_n|<W_n/2\}\),
+\begin{equation}\label{bad}
+ \E[W_n^p\one_{E_n}]\le 2^q V_n\lesssim \xi^{q/2}C_n .
+\end{equation}
+On its complement \(|m_n|\ge W_n/2\), so \(B_n\asymp C_n\).
+Also \(\E N_n^p\le U_n^{p/q}C_n^{1-p/q}\lesssim B_n\).
+This proves \eqref{compare} for these orders.
+
+\topic{The smoothed correction}
+Fix a smooth function \(\psi\) on \(\R^d\) equal to \(|v|^p\) for
+\(|v|\ge1/4\), and put
+\[
+ h_w(v)=w^p\psi(v/w),\quad w>0,\qquad
+ F_n=\E\Phi_{h_{W_n}}(v_n).
+\]
+For \(0\le i\le4\) we have
+\(|D^ih_w(v)|\lesssim w^{p-i}(1+|v|/w)^{(p-i)_+}\).
+Thus the right hand side of \eqref{drift} at \(t_k\) for fixed \(w,u\)
+is at most
+\[
+             C_k\xi^2\big(w^p+w^{p-q}N(u)^q\big).
+\]
+Indeed \(|\mu_s|\lesssim N(g_s)\), \(\max(i,p)\le q\), and
+\eqref{bounds} controls the moments of \(N(g_s)\).
+We may freeze \(w=W_n\) throughout the block. After conditioning
+and averaging, this error is \(O(\xi^2 C_n)\) by \eqref{UV}.
+Moreover \eqref{bad} bounds the error of replacing \(h_{W_n}(m_n)\)
+by \(|m_n|^p\), and
+\[
+       \E[W_n^{p-2}N_n^2]\le U_n^{2/q} C_n^{1-2/q}\lesssim C_n .
+\]
+Consequently \(F_n=B_n+O(\xi C_n)\).
+
+It remains to compare the two cutoffs at the end of the block.
+If \(|m_{n+1}|\ge W_n/4\), both functions and their derivatives at
+\(m_{n+1}\) agree with those of \(|\cdot|^p\). Otherwise
+\(W_{n+1}=W_n/2\) and \(E_{n+1}\) holds. In this case the change in
+the corrected observable is bounded by
+\[
+          C\big(W_{n+1}^p+\xi W_{n+1}^{p-2}N_{n+1}^2\big) .
+\]
+Its contribution in expectation is \(O(\xi^{q/2} C_{n+1})\).
+Indeed for the second term use
+\[
+ \xi\,\E[W_{n+1}^{p-2}N_{n+1}^2\one_{E_{n+1}}]
+ \le \xi\,U_{n+1}^{2/q}
+       \big(\E[W_{n+1}^p\one_{E_{n+1}}]\big)^{1-2/q}
+ \lesssim \xi^{q/2} C_{n+1}.
+\]
+Likewise the difference between
+\(D^2 h_{W_n}(m_{n+1}):L(m_{n+1})\) and \(c_p|m_{n+1}|^p\)
+is bounded by \(C W_{n+1}^p\one_{E_{n+1}}\).
+Using \eqref{scale} now gives
+\[
+ F_{n+1}=F_n+\xi c_p\log\Lambda\,B_{n+1}
+                   +O(\xi^2 C_n+\xi^3 C_{n+1}) .
+\]
+Since \(C_n\asymp B_n\) and \(F_n=(1+O(\xi))B_n\), we recover
+\eqref{ratio} and hence \eqref{complete}. This finishes the proof for
+all fixed \(p>0\). We do not claim uniformity as \(p\) tends to zero
+or infinity.\hfill\(\square\)
+
+\begin{thebibliography}{BGK96}
+\bibitem[GK95]{GK}
+K.~Gaw\k{e}dzki and A.~Kupiainen,
+\emph{Anomalous scaling of the passive scalar},
+Phys. Rev. Lett. \textbf{75} (1995), 3834--3837.
+\arx{chao-dyn/9506010}.
+\bibitem[BGK96]{BGK}
+D.~Bernard, K.~Gaw\k{e}dzki and A.~Kupiainen,
+\emph{Anomalous scaling in the \(N\)-point functions of a passive scalar},
+Phys. Rev. E \textbf{54} (1996), 2564--2572.
+\arx{chao-dyn/9601018}.
+\end{thebibliography}
+\end{document}

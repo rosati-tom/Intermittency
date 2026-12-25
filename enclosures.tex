@@ -1,0 +1,388 @@
+% Companion to to-read.tex. Compile twice with pdflatex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext,mathtools,amsthm,newpxmath,microtype}
+\usepackage[textwidth=161mm,textheight=246mm,centering,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,booktabs}
+\definecolor{ink}{rgb}{.05,.22,.37}
+\usepackage[colorlinks,allcolors=ink,pdftitle={Bounds on the intermittency exponents in the Kraichnan model}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\scshape Intermittency in the Kraichnan model}
+\fancyhead[R]{\footnotesize\itshape Bounds on the exponents\qquad\upshape\thepage}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{.65em}{}
+\titlespacing*{\section}{0pt}{1.6ex plus .5ex minus .2ex}{.8ex}
+\newcommand{\topic}[1]{\par\addvspace{.7em}\noindent\emph{#1.}\enspace\ignorespaces}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\dn}[1]{\,\nu(\dd #1)}
+\newcommand{\Fh}{\widehat g}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\draft}{\texttt{to-read.tex}}
+\newcommand{\longdraft}{\texttt{kraichnan-proof.tex}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.035}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+ {\LARGE\bfseries Bounds on the intermittency exponents\\[3pt]in the Kraichnan model\par}
+\end{center}
+
+\noindent
+For a passive scalar in the incompressible Kraichnan model, write
+\(S_p(r)=\E|\theta(x+re)-\theta(x)|^p\) for the stationary structure functions.
+Put \(\gamma=2-\xi\), where \(\xi\) is the roughness exponent of the velocity, and
+\(\lambda=2^{1/\gamma}\). For \(p>2\) the exponents in the draft satisfy
+\[
+ S_p(r)\asymp r^{\tau_p},\qquad
+ \frac{S_p(r)}{S_2(r)^{p/2}}\asymp r^{-\Delta_p},\qquad
+ \Delta_p=\frac{p\gamma}{2}-\tau_p .
+\]
+We give a sufficient condition for an upper bound on \(\Delta_p\) which
+can be checked using rational arithmetic. For instance, in dimension two
+at \(\xi=1/4\) it gives
+\[
+ \boxed{\quad \tau_4\ge 13/5,\qquad 0<\Delta_4\le 9/10 .\quad}
+\]
+The strict lower bound here comes from the draft. A finer choice of the
+trial exponent gives \(443/500\) in place of \(9/10\). The original upper
+endpoint was \(7/4\). These bounds do not estimate the distance of the
+true exponent from either endpoint. The argument works for real \(p>2\)
+and uses \(0<\xi<1\). A separate criterion at order four applies throughout
+\(0<\xi<2\).
+
+\section{A family of quadratic forms}
+
+We use the transport and moment comparison in \draft, \S\S3--5.
+In particular all conclusions about stationary exponents are conditional
+on the results of that draft. The map \(T\) transports a signed density for
+one unit of time, conditionally on the velocity, then divides positions by
+\(\lambda\). It is the limit of the corresponding maps at positive rescaled
+infrared cutoff \(R\) and diffusivity \(\delta\). Starting with a nonzero smooth
+compactly supported real density \(f\) of mass zero, let \(f_n=T_n\cdots T_1 f\)
+for independent copies of \(T\), and set \(P\Psi(f)=\E\Psi(Tf)\).
+
+With \(\widehat f(k)=\int e^{-ik\cdot x}f(x)\dd x\) and
+\(\nu(\dd k)=(2\pi)^{-d}\dd k\), put
+\[
+ B_s(f)=\int |\widehat f(k)|^2 |k|^{-d-s}\dn{k}.
+\]
+This is the squared homogeneous Sobolev norm of order \(-(d+s)/2\).
+The negative order gives more weight to the low frequencies, where the
+cancellation between the two signs of the transported density is visible.
+At \(s=\gamma\) this is proportional to the quadratic form
+\(-\iint |x-y|^\gamma f(x)f(y)\dd x\dd y\), invariant in expectation before
+dilation. For \(0<s<\gamma\)
+the same comparison in \S5.3 gives
+\begin{equation}\label{comp}
+                 \E B_s(f_n)^{p/2}\asymp_f \lambda^{-n\tau_p}.
+\end{equation}
+Indeed, on the zero-mass space \(X_m\) with norm
+\(\norm{f}_m^2=\int(1+|x|^m)f^2\dd x\), \(m>d+4\) sufficiently large,
+\(|\widehat f(k)|\lesssim \min(|k|,1)\norm{f}_m\).
+Pointwise Fourier evaluation is weakly continuous, so dominated convergence
+gives weak continuity of \(B_s\) on balls. The form is positive off zero.
+
+If transport before dilation does not increase the expectation of
+\(B_s^{p/2}\), the change of units multiplies this functional by
+\(\lambda^{-sp/2}\). Iterating and applying \eqref{comp} yields
+\begin{equation}\label{goal}
+ \boxed{\quad \tau_p\ge sp/2,\qquad \Delta_p\le p(\gamma-s)/2 .\quad}
+\end{equation}
+The reason to lower \(s\) from \(\gamma\) is that \(B_s\) then has a negative
+drift. We compare it with the positive contribution of quadratic variation
+to the drift of \(B_s^{p/2}\).
+
+\newpage
+\section{The drift and the quadratic variation}
+
+Take \(d\ge2,\ 0<\xi<1,\ 0<s<\gamma\), and write \(a=d+s,\ b=d+\gamma\).
+For a unit vector \(e\), put \(\Pi_k=I-kk^\top/|k|^2\) and
+\(K(z)=|e-z|^{-d-\xi}|\Pi_{e-z}e|^2\). Define, with \(r=|z|\),
+\begin{align}
+ D&=\int_{r<1} K(z)(1-r^a)(r^{-b}-r^{-a})\dn{z},\label{D}\\
+ C&=\int_{r<1} K(z)\frac{(1-r^a)^2r^{-a}}{1+r^b}\dn{z}.\label{C}
+\end{align}
+We claim that \(\boldsymbol{D\ge (p-2)C}\) implies \eqref{goal}.
+
+\topic{Fourier equations}
+For \(R,\delta>0\), let \(g=S_{R,t}f\) be the density before changing units,
+\(0\le t\le1\). The velocity differences have Fourier coefficient
+\((e^{ik\cdot x}-1)\sqrt{v_R(k)}\,\Pi_k\), with
+\(v_R(k)=c_W(R^2+|k|^2)^{-(d+\xi)/2}\).
+Write \(w(y)=|y|^{-a}\). Testing the conditional equation of \draft,
+\S2.1, against \(e^{-iy\cdot x}\) gives the noise coefficient
+\(-i\sqrt{v_R(k)}\Pi_k y(\Fh(y-k)-\Fh(y))\) for \(\Fh(y)\).
+The velocity drift of \(\Fh(y)\) is the integral of
+\(v_R(k)|\Pi_k y|^2(\Fh(y-k)-\Fh(y))\) against \(\nu\).
+In It\^o's formula for \(|\Fh(y)|^2\), the mixed terms cancel.
+Indeed, for \(U=\Fh(y-k)\) and \(V=\Fh(y)\), the two terms give
+\[
+           2\,\mathrm{Re}\big(\overline V(U-V)\big)+|U-V|^2=|U|^2-|V|^2 .
+\]
+After integrating against \(w\), the velocity drift of \(B_s\) becomes
+\[
+ \int |\Fh(q)|^2 A_R(q)\dn{q},\qquad
+ A_R(q)=\int v_R(y-q)|\Pi_{y-q}q|^2(w(y)-w(q))\dn{y}.
+\]
+Molecular diffusion adds \(-2\delta\int |q|^2w(q)|\Fh(q)|^2\dn{q}\).
+In the noise term the subtraction at the tracer cancels. The two conjugate
+terms give the coefficient
+\begin{equation}\label{noise}
+ -i\sqrt{v_R(k)}\int (w(y)-w(q))\Pi_k q\,
+              \Fh(q)\overline{\Fh(y)}\dn{y},\qquad q=y-k .
+\end{equation}
+
+\topic{The homogeneous drift}
+Replace \(v_R(k)\) by \(c_W|k|^{-d-\xi}\) and denote the multiplier by \(A_0\).
+Rescale \(y\) by \(|q|\) and rotate \(q/|q|\) to \(e\). In the integral over
+\(|z|>1\), the substitution \(z\mapsto z/|z|^2\) multiplies \(K(z)\dd z\)
+by \(r^{-b}\). Indeed the three factors are \(r^{d+\xi}\), \(r^{-2}\)
+and \(r^{-2d}\). Combining the two parts gives
+\[
+ A_0(q)=c_W |q|^{\gamma-a}
+ \int_{r<1} K(z)\big[r^{-a}-1+r^{-b}(r^a-1)\big]\dn{z}
+ =-c_W D |q|^{\gamma-a}.
+\]
+All changes of variables are absolutely integrable. At \(z=e\) we use
+\(\xi<1\) and the first-order difference of the weights. At zero,
+\(|\Pi_{e-z}e|\le |z|\) and \(s<2\) suffice for the original integral.
+The tail at infinity becomes \(O(r^{\xi-1})\dd r\) at zero after inversion.
+
+\topic{Symmetrising the noise}
+In \eqref{noise} we may insert a factor \(l(|y|/|q|)\), where
+\(l(r)=2/(1+r^b)\). Indeed at fixed \(k\), the change
+\((y,q)\mapsto(-q,-y)\) preserves the integrand because \(g\) is real
+and \(\Pi_k q=\Pi_k y\), while \(l(r)+l(1/r)=2\).
+
+\newpage
+\section{The one-step estimate}
+
+Apply Cauchy--Schwarz in \(y\) to the symmetrised coefficient
+\eqref{noise}, taking \(w(y)^{1/2}\overline{\Fh(y)}\) as one factor.
+Integrating its squared modulus in \(k\) and changing variables to
+\(q=y-k\) bounds the quadratic variation rate by
+\begin{align*}
+ \frac{\dd[B_s(g)]_t}{\dd t}
+ &\le B_s(g)\int |\Fh(q)|^2\dn{q}\int v_R(y-q)|\Pi_{y-q}q|^2
+       \frac{(w(y)-w(q))^2}{w(y)}l(|y|/|q|)^2\dn{y}\\
+ &\le 4c_W C B_s(g) B_{s-\gamma}(g).
+\end{align*}
+For the second inequality, majorise \(v_R\) by the homogeneous spectrum
+and use the same scaling and inversion as for \(A_0\).
+The factor \((1-r^a)^2r^{-a}\) is unchanged by inversion, while
+\[
+             l(r)^2+r^{-b}l(1/r)^2=\frac{4}{1+r^b}.
+\]
+This gives exactly \eqref{C}. In fact the chosen \(l\) minimises the left
+side subject to \(l(r)+l(1/r)=2\).
+
+\topic{Removal of the Fourier cutoffs}
+Here are details justifying the calculations at fixed \(R,\delta>0\).
+First take \(w_j(r)=r^{-a}\chi_j(r)\) with smooth \(0\le\chi_j\le1\),
+equal to one on \([1/j,j]\), supported in \([1/(2j),2j]\) and
+\(\sup_{j,r}|r\chi'_j(r)|<\infty\). At fixed \(j\), the finite velocity
+variance and the \(L^1\) contraction justify stochastic Fubini. Plane waves
+are bounded smooth tests with bounded derivatives.
+Integrating the radial derivative gives
+\[
+ |w_j(|y|)-w_j(|q|)|\lesssim |w(y)-w(q)|.
+\]
+Thus the absolute drift integrals are bounded by a constant times
+\(B_{s-\gamma}(g)\). The same Cauchy--Schwarz bound, applied to
+\(w_j-w\) in the difference in \eqref{noise} while keeping \(w(y)\)
+in the first factor, gives convergence of the noise coefficients in
+\(L^2(\nu)\) by dominated convergence. Indeed,
+\[
+ B_{s-\gamma}(g)+\int |q|^2 w(q)|\Fh(q)|^2\dn{q}
+       \lesssim \norm{g}_1^2+\norm{g}_2^2
+\]
+where the norms on the right are ordinary \(L^1,L^2\) norms.
+This follows by splitting at \(|q|=1\).
+For \(B_s(g)\) we use the weighted bound on page one and the uniform
+moment estimates of \draft, \S3.2. These bounds also justify passing
+to expectations in It\^o's formula for the truncated energy plus a
+constant \(\varepsilon>0\), raised to power \(u=p/2\).
+
+\topic{Removal of \(R,\delta\)}
+The drift error \(\int |\Fh(q)|^2|A_R(q)-A_0(q)|\dn{q}\) tends to zero
+uniformly for the transported profiles of a fixed input. In fact the
+multiplier difference is at most
+\(|q|^{\gamma-a}\eta(R/|q|)\), where \(\eta\) is bounded, nondecreasing
+and tends to zero at zero. This follows by rescaling the integral of the
+absolute difference and using the integrable majorant for \(A_0\).
+On \(|q|\le\sqrt R\) use \(\norm{\Fh}_\infty\le\norm{f}_1\) to obtain
+\(O_f(R^{(\gamma-s)/2})\). On the complement use
+\(\eta(\sqrt R) B_{s-\gamma}(g)\) and both contractions.
+
+Discarding the nonpositive molecular term, the drift of
+\((B_s+\varepsilon)^u\), up to this error times \(u(B_s+\varepsilon)^{u-1}\),
+is at most
+\[
+ u c_W(B_s+\varepsilon)^{u-1}B_{s-\gamma}
+               \big[-D+2(u-1)C\big].
+\]
+Here \(B_s/(B_s+\varepsilon)\le1\). When \(D\ge(p-2)C\), integrate
+to time one, take expectations, pass to the limit using convergence in
+the weighted norm and uniform moments, then let \(\varepsilon\downarrow0\).
+This proves \(P(B_s^u)\le\lambda^{-su} B_s^u\). The bound extends by density
+and the transport moment estimates to every input in \(X_m\), so it can
+be applied conditionally at each step.
+
+\newpage
+\section{A finite rational test}
+
+Both integrals have the same angular factor. Write
+\(L_d=(d-1)|\mathbb S^{d-1}|/[d(2\pi)^d]\).
+Since \(|\Pi_{e-r\omega}e|^2=r^2(1-(e\cdot\omega)^2)/|e-r\omega|^2\),
+weighting the spherical measure by \(1-(e\cdot\omega)^2\) changes the
+normalised distribution of \(e\cdot\omega\) to that in dimension \(d+2\).
+Thus the angular integral of \(K(r\omega)\) with the Fourier normalisation
+is \(L_d r^2\sum_{n\ge0}h_n r^{2n}\), where
+\[
+ h_0=1,\qquad h_{n+1}=h_n
+ \left(1+\frac{\xi}{2n+2}\right)\left(1+\frac{\xi}{2n+d+2}\right).
+\]
+Indeed the series is the spherical mean of \(|e-r\omega|^{-m-\xi}\)
+in dimension \(m=d+2\). It is analytic for \(|r|<1\). Applying the
+radial Laplacian \(n\) times at zero gives the recurrence, since
+\(\Delta |x|^{-v}=v(v+2-m)|x|^{-v-2}\).
+
+Take \(N\ge2\) and an even integer \(J\ge0\). For each \(n\) put
+\(u_n=2n+\xi,\ v_n=2n+2-s\), and write
+\[
+ d_n=\frac{1}{u_n}-\frac{1}{u_n+a}-\frac{1}{v_n}+\frac{1}{v_n+a},
+ \qquad c(t)=\frac{2a^2}{t(t+a)(t+2a)}.
+\]
+Termwise radial integration in \eqref{D}--\eqref{C} gives
+\begin{align*}
+ D/L_d &\ge D_N=\sum_{n=0}^{N-1}h_n d_n,\\
+ C/L_d &\le C_{N,J}=\sum_{n=0}^{N-1}h_n
+   \sum_{j=0}^{J}(-1)^j c(v_n+jb)+\frac{a^2 h_N}{4N(N-1)} .
+\end{align*}
+Indeed \(d_n>0\). For the second sum,
+\(1/(1+r^b)\le\sum_{j=0}^{J}(-r^b)^j\), and
+\(c(t)=\int_0^1 r^{t-1}(1-r^a)^2\dd r\).
+For \(n\ge N\) bound \(1/(1+r^b)\) by one.
+The recurrence gives \(h_{n+1}/h_n\le(n+2)/(n+1)\), hence
+\(h_n\le nh_N/N\). Now \(c(v_n)\le a^2/(4n^3)\) and
+\(\sum_{n\ge N}n^{-2}\le1/(N-1)\), proving the tail bound.
+
+\topic{Examples}
+The table reports lower bounds on \(10^6[D_N-(p-2)C_{N,J}]\), rounded
+down to integers. Running \texttt{python3 enclose.py} checks every row
+using fractions. The rounding is only for display.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+ \(d\)&\(\xi\)&\(p\)&\(s\)&\(N\)&\(J\)&Scaled margin&Upper bound on \(\Delta_p\)\\
+\midrule
+ 2&\(1/10\)&4&\(853/500\)&128&8&21600&\(97/250\)\\
+ 2&\(1/4\)&4&\(13/10\)&64&2&4320&\(9/10\)\\
+ 2&\(1/4\)&4&\(1307/1000\)&128&8&24&\(443/500\)\\
+ 3&\(1/4\)&4&\(63/50\)&64&8&317&\(49/50\)\\
+ 2&\(1/3\)&4&\(11/10\)&32&4&13624&\(17/15\)\\
+ 2&\(1/2\)&4&\(151/200\)&128&8&2604&\(149/100\)\\
+ 2&\(1/4\)&\(5/2\)&\(81/50\)&32&4&106717&\(13/80\)\\
+ 2&\(1/4\)&6&\(19/20\)&64&4&36157&\(12/5\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+For example, \texttt{python3 enclose.py 2 1/4 4 -N 128 -J 8} searches over
+\(s\) in steps of \(1/1000\). The margin decreases with \(s\).
+Indeed \(v_n<u_n+a\) implies \(d_n'<0\), while the integrand defining the
+upper sum increases with \(s\), as does the tail bound.
+Failure of this sufficient test gives no converse inequality.
+
+\topic{Small roughness}
+Fix \(d,p\) and take \(s=2-\alpha\xi\), \(\alpha>p-1\).
+Already at \(N=2,\ J=0\) the difference \(D_N-(p-2)C_{N,J}\)
+is \((1-(p-1)/\alpha)/\xi+O_{d,p,\alpha}(1)\), by the \(n=0\) terms.
+Letting \(\alpha\downarrow p-1\) in \eqref{goal} yields
+\(\limsup_{\xi\downarrow0}\Delta_p/\xi\le p(p-2)/2\).
+This bound does not identify the perturbative coefficient.
+
+\newpage
+\section{How to bound both endpoints at order four}
+
+The Fourier estimate loses information in Cauchy--Schwarz. Simply reversing
+the inequality cannot give a lower bound on \(\Delta_4\). For a radial input
+the vector integral before projection in \eqref{noise} is parallel to \(k\),
+so the instantaneous quadratic variation vanishes.
+
+The longer draft \longdraft, \S11, gives a separate, very small positive
+lower bound by imposing a deterministic strain. Its \S8.3 gives convergent variational bounds.
+Its lower bound tests whether the profile returns to a prescribed set.
+Here is a different way of handling the lower endpoint which only involves
+fourth moments. This part is a criterion for a future computation.
+
+\topic{A bound in terms of a residual}
+Use the weighted norm \(N(f)^2=\int(D_0+|x|^m)f(x)^2\dd x\)
+of \draft, \S3.2, for sufficiently large \(m,D_0\). Put
+\(G=N^4\) and \(\rho=\lambda^{-\tau_4}\), so
+\(1/4\le\rho\le1/2\) and \(\Delta_4=\log_\lambda(4\rho)\).
+Take a quartic form \(|Q|\lesssim G\), a trial value \(\mu\)
+and numbers \(A<1/4,\ B>0,\ \epsilon\ge0\). Suppose that, for every
+real profile of mass zero in \(X_m\),
+\begin{equation}\label{cert}
+     PG\le A G+B Q,\qquad |PQ-\mu Q|\le\epsilon G .
+\end{equation}
+Then
+\[
+                 \boxed{\,|\rho-\mu|\le\frac{B\epsilon}{1/4-A}\,}.
+\]
+Intersect the resulting interval with \([1/4,1/2]\) and apply
+\(x\mapsto\log_\lambda(4x)\) to its endpoints.
+
+Indeed fix \(f\ne0\) and let \(g_j=\rho^{-j}P^jG(f)\),
+\(q_j=\rho^{-j}P^jQ(f)\). The comparison in \draft, \S5.3, gives
+\(g_j\asymp_f 1\), so \(q_j\) is bounded. Applying \(\rho^{-j}P^j\)
+to \eqref{cert} and summing for \(0\le j<n\) gives
+\[
+ (\rho-A)\sum g_j\le B\sum q_j+O_f(1),\qquad
+ |\rho-\mu|\,\Big|\sum q_j\Big|\le\epsilon\sum g_j+O_f(1).
+\]
+Divide by \(\sum g_j\) and send \(n\) to infinity. This argument needs
+neither a rate of convergence of the iterates nor a spectral gap.
+It even allows signed \(Q\). A natural trial for small \(\xi\) is the
+corrected fourth power \(\Phi_h\) in \texttt{small-xi.tex}, with
+\(h(v)=|v|^4\). Its error constants would have to be made explicit.
+
+\topic{Why finite-dimensional trials suffice in principle}
+The construction in \draft, \S4.3, gives an eigenfunctional \(F_4\) as
+a pointwise limit of normalised sums of \(P^jG\). These are quartic
+forms, and the polarisation identity passes to pointwise limits.
+Hence \(F_4\) is a quartic form. Let \(\pi_k\) be the weighted orthogonal
+projections onto increasing finite-dimensional subspaces of \(X_m\) with
+dense union. On the weakly compact unit ball,
+\(Q_k=F_4\circ\pi_k\) converges uniformly to \(F_4\).
+Indeed if \(f_k\rightharpoonup f\) there, then
+\(\pi_k f_k\rightharpoonup f\) as well, and \(F_4\) is weakly continuous.
+For \(|Q_k-F_4|\le\eta_k G\), the residual at \(\mu=\rho\) is bounded by
+\(\eta_k(PG+\rho G)\). The draft's drift bound
+\(PG\le A_0G+B F_4\), with \(A_0<1/4\), gives the first inequality in
+\eqref{cert} with \(A=A_0+B\eta_k\). Thus arbitrarily small errors are
+possible at the level of trial forms.
+
+\topic{What a numerical proof would still have to check}
+For \(Q(f)=\int K\,\dd f^{\otimes4}\), interpreting \(f\) as a signed measure,
+\(PQ\) uses the four-particle transition with common velocity and independent
+molecular motions before passing to the limit. A computation would need
+validated errors near collisions, at large distances and in projecting the input.
+Both inequalities in \eqref{cert} must hold on the entire weighted unit ball.
+A pointwise sign check on the kernel alone is insufficient since
+\(f^{\otimes4}\) is signed. To handle \(PG\), one can use the weighted
+estimate in \draft, \S3.2. With \(U(f)=\|f\|_{L^2}^2\) it gives
+\[
+ (PG)^{1/2}\le \beta N^2+D_0\lambda^{d/2}(U\,PU)^{1/2},
+\]
+since \(U(Tf)\le\lambda^d U(f)\). Here \(\beta\) can be chosen below
+\(1/2\), and \(PU\) is given by the two-particle heat kernel.
+\end{document}

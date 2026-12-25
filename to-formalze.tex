@@ -1,0 +1,1062 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,amsthm,microtype,needspace}
+\usepackage[margin=1in,top=.88in,bottom=.9in,footskip=29pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{rgb}{.04,.21,.35}
+\usepackage[pdftitle={Intermittency at all orders in the Kraichnan model},
+  colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\push}{_{\#}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pair}[1]{\langle #1\rangle}
+\newcommand{\step}[2]{\par\addvspace{.9em}\Needspace{5\baselineskip}%
+  \pdfbookmark[1]{#1. #2}{step#1}\noindent{\color{ink}\bfseries #1.\enspace #2}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\substep}[1]{\par\medskip\noindent\textit{#1.}\enspace\ignorespaces}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\pdfbookmark[0]{Intermittency at all orders}{main}
+\begin{center}
+  \Large\bfseries\color{ink} Intermittency at all orders in the Kraichnan model
+\end{center}
+
+\begin{theorem}
+Let \(d\ge2\), \(0<\xi<2\), \(c_W>0\), \(\gamma=2-\xi\) and
+\(\lambda=2^{1/\gamma}\). Write \(\nu(\dd k)=(2\pi)^{-d}\dd k\),
+\(\Pi_k=I-kk^\top/|k|^2\) for \(k\ne0\), and \(L=d+11\). Let \(W^\eps\)
+and \(\mathcal F\) be independent two-sided Brownian fields with spatial
+covariances per unit time \(Q_\eps\) and \(\chi\), where
+\[
+ Q_\eps(x)=\int\cos(k\cdot x)\,q_\eps(k)\Pi_k\,\nu(\dd k),\qquad
+ q_\eps(k)=\frac{c_W(1+\eps^2|k|^2)^{-L}}{(1+|k|^2)^{(d+\xi)/2}} .
+\]
+We use \(\widehat f(k)=\int e^{-ik\cdot x}f(x)\,\dd x\).
+Assume \(\chi\) is real, radial, positive definite, Schwartz and nonzero.
+For \(0<\eps^\xi\le\kappa\le1\) start the Stratonovich equation
+\[
+ \dd\theta+\sum_{i=1}^d\partial_i\theta\circ\dd W^{\eps,i}
+   =\kappa\Delta\theta\,\dd t+\dd\mathcal F
+\]
+at zero at time \(-a\). For \(|e|=1\), let \(S_p(r)\) be the limit of
+\(\E|\theta(0,x+re)-\theta(0,x)|^p\), first as \(a\to\infty\) and then
+as \(\eps,\kappa\downarrow0\) at fixed \(r>0\), for each real \(p>0\).
+
+For a length \(R>0\) set \(\delta=\kappa/R^\xi\) and \(v_R(k)=R^{-d-\xi}q_\eps(k/R)\).
+In each step use a single \(d\)-component Fourier white noise \(\mathcal W\)
+with control \(\dd s\,\nu(\dd k)\) for all cutoffs, and an independent
+standard \(d\)-dimensional Brownian motion \(B\). In conjugate-symmetric
+Fourier notation solve the It\^o equation
+\[
+ \dd Y_s^y=\int (e^{ik\cdot Y_s^y}-1)\sqrt{v_R(k)}\,\Pi_k
+              \,\mathcal W(\dd s,\dd k)+\sqrt{2\delta}\,\dd B_s,
+ \qquad Y_0^y=y,\quad 0\le s\le1 .
+\]
+For a real signed density \(f\) and smooth compactly supported test \(\phi\) set
+\[
+ \pair{\phi,T_R f}=\int f(y)\,\E_B[\phi(Y_1^y/\lambda)]\,\dd y,
+ \qquad Tf=\lim_{R+\delta\to0}T_R f .
+\]
+Here \(\E_B\) holds the velocity fixed. The limit is in mean square in
+the real space \(X_m=\{f\in L^2((1+|y|^m)\dd y):\int f=0\}\)
+for each fixed \(f\in X_m\), where \(m>d+4\) is even.
+
+The limits exist. Let \(f_0=f,\ f_n=T_n\cdots T_1 f,\ A_n=\|f_n\|_1\)
+for independent copies \(T_j\) of \(T\) and any nonzero real
+\(f\in C_c^\infty(\R^d)\) of integral zero. Set
+\(H=\gamma/2,\ \ell=1+H\). For every real \(p>0\) the limits
+\[
+ \tau_p=-\lim_{n\to\infty}\frac{\log\E A_n^p}{n\log\lambda},
+ \qquad
+ \Delta_p=\lim_{n\to\infty}
+ \frac{\log\!\big(\E A_n^p/(\E A_n^2)^{p/2}\big)}{n\log\lambda}
+ =pH-\tau_p
+\]
+depend only on \(p,d,\xi,c_W\). As \(r\downarrow0\),
+\[
+ \boxed{\displaystyle
+ \zeta_p:=\lim_{r\downarrow0}\frac{\log S_p(r)}{\log r}
+       =\min\{\tau_p,p\ell\},\qquad
+ \frac{S_p(r)}{S_2(r)^{p/2}}\asymp
+ r^{-\max\{\Delta_p,-p\}}
+ \begin{cases}
+  1,&\Delta_p\ne-p,\\
+  \log(1/r),&\Delta_p=-p .
+ \end{cases}}
+\]
+Here \(\asymp\) means two-sided bounds by fixed positive multiples.
+If \(p\ge1\) or \(d\ge3\), then \(\Delta_p>-p\) and
+\(\zeta_p=\tau_p\). At most one order can satisfy \(\Delta_p=-p\). The function \(p\mapsto\tau_p\) is strictly increasing and strictly
+concave, with \(\tau_2=\gamma\). In particular
+\(0<\Delta_p<(p-2)H\) for \(p>2\).
+\end{theorem}
+
+\begin{proof}
+We first construct the one-step law, then find \(\rho_p>0\) such that
+\(\E A_n^p\asymp_f\rho_p^n\). On the physical scales the competition
+is between \(\rho_p\) and \(\lambda^{-p\ell}\).
+Write \(L_1(\mu)=\|\mu\|_{\rm TV}\) and
+\(I_2(\mu)=\int(1+|x|^2)\,|\mu|(\dd x)\), also for densities.
+All bounds are uniform in the indicated small parameters.
+
+\step{1}{The pair equation}
+Write \(\bar W_s=W^\eps_{-s}-W^\eps_0\) and
+\(\bar{\mathcal F}_s=\mathcal F_0-\mathcal F_{-s}\).
+For a finite signed measure \(\mu\), let
+\[
+ \dd X_s^x=\dd\bar W_s(X_s^x)+\sqrt{2\kappa}\,\dd B_s,\quad X_0^x=x,
+ \qquad \mu_s=\E_B[(X_s)\push\mu],\qquad
+ q(\mu)=\iint\chi(x-y)\,\mu(\dd x)\mu(\dd y).
+\]
+At positive cutoffs the coefficients and their spatial derivatives through
+order three are bounded and Lipschitz in the noise Hilbert norm, by the
+Fourier moments. The stochastic flow theorem and backward characteristics
+(Kunita, \emph{Stochastic Flows and Stochastic Differential Equations},
+\S\S3.4, 4.3, 4.6, 6.1--6.2) give a \(C^1\) flow with common \(B\).
+The It\^o correction vanishes by \(\Pi_k k=0\), and the Stratonovich
+Jacobian is one by incompressibility. Thus averaging preserves mass and
+contracts total variation and the \(L^2\) norm of densities.
+
+For \(\Theta_a(\mu)=\int\theta(0,x)\,\mu(\dd x)\) and its variance
+\(V_a(\mu)\) conditional on the velocity, we have
+\[
+ \Theta_a(\mu)=\int_0^a\pair{\mu_s,\dd\bar{\mathcal F}_s},\qquad
+ V_a(\mu)=\int_0^a q(\mu_s)\,\dd s .
+\]
+To see the representation, let \(\Phi_{u,t}\) be the forward flow with
+common molecular translation. For a smooth compact test \(\phi\) put
+\(L_t(\phi)=\E_B\int_{-a}^t\pair{\dd\mathcal F_u,\phi\circ\Phi_{u,t}}\),
+integrating first in the independent forcing. It\^o's formula gives
+\[
+ \dd L_t(\phi)=L_t(\kappa\Delta\phi+\tfrac12 Q_\eps(0):D^2\phi)\,\dd t
+ +\sum_i L_t(\sigma_i\cdot\nabla\phi)\,\dd\beta_t^i
+ +\pair{\dd\mathcal F_t,\phi},
+\]
+the weak equation, since averaging removes the molecular martingale.
+Here \(W^\eps=\sum_i\sigma_i\beta^i\). The interchanges follow by the two
+It\^o isometries, first for disjoint time rectangles, since
+\(q(\mu_s)\le\chi(0)L_1(\mu)^2\) and
+\(\sum_i\|\sigma_i\cdot\nabla\phi\|_1^2\le
+\operatorname{tr}Q_\eps(0)\|\nabla\phi\|_1^2\) by Minkowski.
+Changing variables by the inverse flow at \(t=0\) gives the asserted
+formula by backward characteristics. It extends to finite measures by
+flow continuity and boundedness and continuity of \(\chi\).
+Conditionally on the velocity \(\Theta_a\) is centred Gaussian.
+
+Two copies in the product \(\mu_s\otimes\mu_s\) have independent molecular
+noises. Their separation has semigroup \(K_s\) and symmetric generator
+\[
+ A(z)=Q_\eps(0)-Q_\eps(z)+2\kappa I,\qquad
+ \Lc=A:D^2=\nabla\cdot(A\nabla),\qquad
+ \Lc v(u)=u^{1-d}(u^{d-1}a(u)v'(u))'
+\]
+on radial functions, with \(a(u)=e^\top A(ue)e\).
+Indeed \(A\) is divergence free, bounded and uniformly elliptic at fixed
+cutoffs. Uniqueness of the regularised diffusion identifies its semigroup
+with that of the symmetric divergence form. Rotation invariance preserves
+radial functions. In particular
+\begin{equation}\label{pair}
+ \E q(\mu_s)=\iint K_s\chi(x-y)\,\mu(\dd x)\mu(\dd y).
+\end{equation}
+We use two bounds, the second only on radial functions,
+\begin{equation}\label{heat}
+ A(z)\asymp ((|z|\wedge1)^\xi+\kappa)I,\qquad
+ \|K_s\|_{1\to\infty}+s\|\partial_sK_s\|_{1\to\infty}
+ \lesssim s^{-d/\gamma}\vee s^{-d/2}.
+\end{equation}
+For the first, use \(1-\cos(k\cdot z)\lesssim1\wedge|k|^2|z|^2\).
+For \(\eps\le |z|\le1\) restrict to \(1\le|k||z|\le2\). The rescaled
+annulus integral is positive in every direction, uniformly by compactness.
+Below \(\eps\) use \(\kappa\ge\eps^\xi\), and above one use a fixed
+annulus, continuity and the Riemann--Lebesgue lemma.
+
+For the second, divide the half-line into intervals \(I=[b,b+l]\)
+with measure \(\dd\omega=u^{d-1}\dd u\). Put \(w(u)=(u\wedge1)^\xi\).
+Cauchy--Schwarz on \([u,b+l]\) and integration in \(u\) give
+\[
+ \int_I |v-v(b+l)|^2\dd\omega
+ \le\int_I w|v'|^2\dd\omega
+       \int_b^{b+l}\frac{s^d-b^d}{d s^{d-1}w(s)}\,\dd s
+ \lesssim(l^\gamma+l^2)\int_I w|v'|^2\dd\omega .
+\]
+Indeed the fraction is at most \((s-b)/w(s-b)\). The mean minimises
+the left side among constants and \(\omega(I)\ge l^d/d\). Summing yields
+\[
+ \|v\|_2^2\lesssim(l^\gamma+l^2)\pair{-\Lc v,v}+l^{-d}\|v\|_1^2 .
+\]
+For \(y=\|K_sv\|_2^2,\ \|v\|_1=1\), take \(l=(C/y)^{1/d}\) with \(C\)
+large. Then \(-y'\gtrsim y\min(y^{\gamma/d},y^{2/d})\).
+Integration gives \(y\lesssim s^{-d/\gamma}\vee s^{-d/2}\).
+Use self-adjointness at two half times. For the derivative split the
+time into three equal parts and use \(\|\Lc K_{s/3}\|_{2\to2}\lesssim s^{-1}\) in the middle
+by the spectral theorem. At fixed positive cutoffs elliptic regularity
+gives classical solutions at positive times. For \(v_s=K_sv\) radial
+we will repeatedly use zero flux at zero,
+\begin{equation}\label{flux}
+ v_s'(u)=\frac{\int_0^u z^{d-1}\partial_s v_s(z)\,\dd z}
+                    {u^{d-1}a(u)} .
+\end{equation}
+
+\step{2}{The stationary variance and the cutoff limit}
+Suppose \(\int\dd\mu=0\), \(I_2(\mu)<\infty\), and put
+\(V=\int_0^\infty q(\mu_s)\,\dd s\). Then
+\begin{equation}\label{potential}
+ \E V=-\iint g(|x-y|)\,\mu(\dd x)\mu(\dd y),\qquad
+ g(u)=\int_0^u\frac{\int_0^v z^{d-1}\chi(z)\,\dd z}{v^{d-1}a(v)}\,\dd v .
+\end{equation}
+Indeed \(U_t=\int_0^t K_s\chi\,\dd s\) solves \(\Lc U_t=K_t\chi-\chi\).
+Thus \(U_t(0)-U_t(u)\) has the displayed integral with \(\chi-K_t\chi\)
+in place of \(\chi\). The inner integral is bounded by \(C(v^d\wedge1)\)
+by \(L^\infty\) and \(L^1\) contraction. The difference is bounded by
+\(Cu^\gamma\) below one and \(C(1+\log u)\) above one. In \eqref{pair}
+the constant \(U_t(0)\) cancels. Now \(K_t\chi\to0\) uniformly by
+\eqref{heat}, proving \eqref{potential} by dominated convergence.
+
+Write \(q_s=q(\mu_s)\) and let \(\mathcal H_s\) be the velocity history.
+By restarting \eqref{pair} and using \eqref{heat},
+\(\E[q_{s+u}\mid\mathcal H_s]\lesssim L_1(\mu)^2/(1+u)\).
+For \(s\ge1\), \eqref{heat} and \eqref{flux} give
+\[
+ |K_s\chi(z)-K_s\chi(0)|\lesssim
+ s^{-1-d/2}(|z|^\gamma+|z|^2),\qquad
+ \E q_s\lesssim s^{-2} I_2(\mu)^2 .
+\]
+For an integer \(k\ge1\), order the \(k\) integration times on
+\([t,2t]\), \(t\ge1\). Integrate the final gap conditionally and repeat
+\(k-1\) times. This gives
+\[
+ \E\left(\int_t^{2t}q_s\,\dd s\right)^k
+ \le k!\big(C L_1(\mu)^2\log(1+t)\big)^{k-1}\int_t^{2t}\E q_s\,\dd s
+ \lesssim_k I_2(\mu)^{2k}\frac{(\log(1+t))^{k-1}}{t}.
+\]
+The \(k\)-th roots sum over \(t=2^j\). Together with
+\(q_s\le\chi(0)L_1(\mu)^2\) on \([0,1]\), Minkowski gives
+\(\|V\|_{L^k}\lesssim_k I_2(\mu)^2\) and vanishing tails.
+Thus \(\Theta_a\to\Theta\) in every finite \(L^q\), \(q\ge1\).
+By conditional Gaussianity, for all \(p>0\),
+\begin{equation}\label{moments}
+ \E|\Theta(\mu)|^p=c_p\,\E V^{p/2}\lesssim_p I_2(\mu)^p,\qquad
+ c_p=\E|\mathcal N(0,1)|^p .
+\end{equation}
+
+Couple cutoffs \(i,j\) by the same Fourier noise and forcing. The mixed
+covariance \(\E[\Theta_i(\mu)\Theta_j(\mu)]\) is \eqref{potential} with
+matrix
+\[
+ A_{ij}(z)=\tfrac12(Q_i(0)+Q_j(0))-Q_{ij}(z)+(\kappa_i+\kappa_j)I,
+ \qquad \widehat Q_{ij}=\sqrt{q_i q_j}\,\Pi .
+\]
+Indeed the mixed separation has this matrix, bounded below by
+\((A_i+A_j)/4\) since
+\((a^2+b^2)/2-abu\ge(a^2+b^2)(1-u)/4\) for \(a,b\ge0,\ |u|\le1\).
+This lower bound suffices for the preceding radial estimates. The three
+potentials for \(ii,ij,jj\) have the same limit by spectral convergence
+and the integrable majorant \(Cv^{1-\xi}\) at zero. Hence the observables
+are Cauchy in \(L^2\). The uniform bounds
+\eqref{moments} at every larger order give convergence of the absolute
+moments for each \(p>0\) by uniform integrability.
+
+For the dipole \(\delta_{re}-\delta_0\) the second moment is \(2g(r)\).
+At zero cutoffs \(a(u)\sim a_*u^\xi\) as \(u\downarrow0\), by scaling
+the Fourier integral, where
+\[
+ a_*=c_W\int(1-\cos(k\cdot e))\,e^\top\Pi_k e\,|k|^{-d-\xi}\,\nu(\dd k)>0 .
+\]
+Thus, with \(c_\chi=\chi(0)/(d\gamma a_*)>0\),
+\begin{equation}\label{second}
+ S_2(r)\sim2c_\chi r^\gamma .
+\end{equation}
+
+\step{3}{One scale and its weighted norm}
+Follow a tracer with the same velocity and no molecular motion. Subtract
+its position, divide distances by \(R\) and use time units \(R^\gamma\).
+Subtracting the two It\^o equations gives the \(Y\) of the theorem,
+since the Fourier phase of the tracer is a predictable unitary rotation.
+The rotated noise is Brownian and independent of the preceding history
+by the martingale characterisation on finite sets of coordinates.
+The rotation uses no molecular motion. In particular successive intervals
+use fresh noise. In these coordinates
+\[
+ v_R(k)=c_W(R^2+|k|^2)^{-(d+\xi)/2}(1+(\eps/R)^2|k|^2)^{-L}.
+\]
+Let \(S_{R,s}f=\E_B[(Y_s)\push f]\), so
+\(T_R f(y)=\lambda^d(S_{R,1}f)(\lambda y)\).
+We take \(R,\delta\le1\). Put
+\[
+ U(f)=\|f\|_2^2,\qquad U_m(f)=\int |y|^m f(y)^2\,\dd y,\qquad
+ N(f)^2=D U(f)+U_m(f)
+\]
+with \(D\ge1\) fixed below. Cauchy--Schwarz gives
+\begin{equation}\label{tail}
+ \int_{|y|>t}(1+|y|^2)|f(y)|\,\dd y
+ \lesssim (1+t)^{-(m-d-4)/2} N(f).
+\end{equation}
+The particle generator matrix is bounded by \(C(1+|y|^\xi)I\) by
+\eqref{heat}. For every even \(k\ge2\) the generator on \(|y|^k\) is
+bounded by \(C_k(|y|^{k-2}+|y|^{k-\gamma})\le\eta |y|^k+C_{\eta,k}\).
+Thus \(\E |Y_s^y|^k\le e^{\eta s}(|y|^k+C_{\eta,k}s)\).
+For any \(w\ge0\), Jensen and preservation of volume give
+\[
+ \int w(S_{R,s}f)^2\le\int f(y)^2\E_B w(Y_s^y)\,\dd y .
+\]
+With \(w=|\,\cdot\,|^m\), Minkowski and the estimate at \(k=mj\)
+give, for any integer \(j\ge1\),
+\[
+ \|U_m(T_R f)\|_{L^j(\Omega)}
+ \le\lambda^{d-m}e^{\eta/j}
+       \big(U_m(f)+C_{\eta,mj}^{1/j}U(f)\big).
+\]
+Before dilation the same bound drops \(\lambda^{d-m}\).
+Thus for every \(q>0\), by taking \(2j\ge q\),
+\begin{equation}\label{bounded}
+ \E N(S_{R,s}f)^q+\E N(T_R f)^q\lesssim_q N(f)^q .
+\end{equation}
+For a chosen \(j\), fix any \(\beta>\lambda^{d-m}\).
+Taking \(\eta\) small and then \(D\) large gives
+\begin{equation}\label{defect}
+ \|N(T_R f)^2\|_{L^j(\Omega)}
+ \le\beta N(f)^2+D\|U(T_R f)\|_{L^j(\Omega)},\qquad
+ U(T_R f)\le\lambda^d U(f).
+\end{equation}
+These estimates also apply to \(|f|\). Adding a smooth compactly supported divergence-free drift \(b_s\) that is piecewise constant in time
+preserves volume. Gronwall on \(1+|y|^{mj}\) with \(2j\ge q\) gives
+\eqref{bounded} with an extra dependence only on
+\(\int_0^1\|b_s\|_\infty\dd s\).
+
+\step{4}{Coupling and smoothing}
+For every \(q>0\) we prove, with some \(\alpha_q>0\),
+\begin{equation}\label{rate}
+ \E\|T_R f-Tf\|_2^q\lesssim_q(R+\delta)^{\alpha_q} N(f)^q,\qquad
+ f_i\rightharpoonup0\text{ in }X_m\ \Longrightarrow\
+ \E\|Tf_i\|_2^q\longrightarrow0 .
+\end{equation}
+Write \(\Sigma_i(y;k)=(e^{ik\cdot y}-1)\sqrt{v_i(k)}\Pi_k\) for one
+choice of parameters and use \(*\) for \(v_*=c_W|k|^{-d-\xi}\).
+In Hilbert--Schmidt norm,
+\[
+ \|\Sigma_i(y)-\Sigma_*(y)\|_{\rm HS}^2
+ \lesssim R_i^\gamma |y|^2+(\eps_i/R_i)^\xi .
+\]
+Indeed bound the squared difference of square roots by the difference of
+weights. For the first cutoff integrate
+\(C|y|^2 t^{1-\xi}\min(1,R_i^2/t^2)\) in \(t=|k|\), and for the second
+integrate \(Ct^{-1-\xi}\min(1,(\eps_i t/R_i)^2)\).
+For two particles with common Fourier noise and independent molecular
+noises, the matrix acting on tests of their difference is
+\[
+ D_{ij}(x,y)=\tfrac12(\Sigma_i(x)-\Sigma_j(y))
+                    (\Sigma_i(x)-\Sigma_j(y))^*+(\delta_i+\delta_j)I .
+\]
+In particular \(D_{ii}(x,y)=A_i^R(x-y)\) with
+\(A_i^R(z)=R_i^{-\xi}A_i(R_i z)\). Put \(u=\max_{k=i,j}(R_k+\delta_k)<1\),
+\(b=\min(1,\gamma)/2\). Since \((\eps_i/R_i)^\xi\le\delta_i\) and
+\(\|\Sigma_i(x)\|_{\rm HS}\lesssim |x|^{\xi/2}\), expanding the products gives
+\begin{equation}\label{matrix}
+ |D_{ij}-D_{ii}|+|D_{jj}-D_{ii}|\lesssim u^b(1+|x|^2+|y|^2).
+\end{equation}
+
+Let \(K_t^i\) be the semigroup with matrix \(A_i^R\). Set
+\(\phi_l(z)=l^{-d}\phi(z/l)\), \(0<l<1\), with \(\phi\) a fixed smooth
+radial probability density supported in the unit ball.
+For \(v_s=K_{1-s}^i\phi_l\) we have
+\[
+ \|\partial_s v_s\|_\infty\lesssim l^{-d-2},\qquad
+ |D^2v_s(z)|\lesssim l^{-d-2}(1+|z|^{-\xi})\quad(z\ne0).
+\]
+For the first bound apply the generator to the mollifier. For the second,
+the scaled longitudinal eigenvalue satisfies \(a_i^R(t)\gtrsim(t\wedge1)^\xi\)
+and the transverse eigenvalue is comparable. Use \eqref{flux} to bound
+\(v_s'(t)/t\) and then the equation to bound \(v_s''(t)\).
+
+Apply It\^o to \(v_s\) of the difference and integrate the starting points
+against \(f\otimes f\). The drift vanishes for \(ii\). For \(ij\) and
+\(jj\) its absolute integral is \(O(u^b l^{-d-2}N(f)^2)\) by
+\eqref{matrix}. Indeed at time \(s\) integrate the bound against the two
+transported absolute densities. The singular part
+\(\one_{|z|<1}|z|^{-\xi}\) is integrable since \(d>\xi\), so Young's
+inequality uses two \(L^2\) norms with a factor \(1+|x|^2\) on one
+density. The bounded part uses \(I_2\). Both are controlled by
+\eqref{tail}--\eqref{bounded}. All tests are classical at positive
+cutoffs. The initial terms cancel, so for \(g_i=S_{R_i,1}f\),
+\[
+ \big|\E\pair{g_i-g_j,\phi_l*(g_i-g_j)}\big|
+ \lesssim u^b l^{-d-2}N(f)^2 .
+\]
+
+To remove the mollifier, let \(h\) be the spherical average of
+\(z\mapsto\int f(x)f(x+z)\,\dd x\). For any radial test \(\phi\),
+\[
+ \E\pair{g_i,\phi*g_i}
+ =\iint f(x)f(y)(K_1^i\phi)(x-y)\,\dd x\dd y
+ =\pair{K_1^i h,\phi}
+\]
+by symmetry. Taking a radial approximate identity gives
+\(\E U(g_i)=(K_1^i h)(0)\) by translation continuity and \(L^2\)
+contraction. The same identity at \(0<s\le1\) and \eqref{heat} yield
+\begin{equation}\label{heatU}
+ \E U(S_{R,s}f)=(K_s^R h)(0)\lesssim s^{-d/\gamma}L_1(f)^2 ,
+\end{equation}
+where \(K_s^R\) is the scaled pair semigroup. This calculation uses
+only \(f\in L^1\cap L^2\) and holds conditionally on the previous history. By rescaling \eqref{heat} to time one,
+\(\|\partial_tK_t^i h|_{t=1}\|_\infty\lesssim\|h\|_1\le L_1(f)^2\).
+Thus \eqref{flux} gives
+\(\E\pair{g_i,g_i-\phi_l*g_i}\lesssim l^\gamma L_1(f)^2\).
+The form \(I-\phi_l*\) is positive semidefinite by \(L^2\) contraction,
+so its value on the difference is at most twice the sum. Choosing
+\(l=u^{b/(d+2+\gamma)}\) gives
+\[
+ \E\|g_i-g_j\|_2^2\lesssim u^{b\gamma/(d+2+\gamma)}N(f)^2 .
+\]
+
+For powers \(q\ge2\) use \(\|g_i-g_j\|_2\le2\|f\|_2\), and for
+\(q<2\) use Jensen. This gives the rate in \eqref{rate} after dilation
+and passage to the limit in one parameter. For compactly supported
+inputs \eqref{bounded} with \(m+2\) controls the weighted tails
+uniformly. Truncate in space, then approximate arbitrary inputs by compact
+ones using \eqref{bounded}. We obtain convergence in \(L^q(\Omega;X_m)\)
+for every finite \(q\ge1\) on mass-zero inputs. The integral passes by
+\eqref{tail}.
+The limit inherits \eqref{bounded}, \eqref{defect}, \(L_1(Tf)\le L_1(f)\)
+and \(U(Tf)\le\lambda^d U(f)\). On a countable rational subspace dense in \(X_m\), linearity and the
+last bound hold simultaneously almost surely. Extend by ordinary \(L^2\)
+continuity to its closure. For each fixed input this agrees with the
+weighted limit by \eqref{bounded}. Independent \(X_m\)-valued random
+inputs are allowed by simple approximation and the same estimate.
+
+Finally at fixed cutoffs and \(l\), the integral against
+\((K_1^i\phi_l)(x-y)\) tends to zero on a weakly null sequence. Truncate
+by \eqref{tail} and approximate the continuous kernel on compact sets by
+finite sums of products. The mollifier error tends to zero uniformly as
+\(l\downarrow0\). The pathwise \(L^2\) bound and Jensen give all positive moments, and the uniform rate just proved transfers it to \(T\).
+This proves \eqref{rate}.
+
+\step{5}{The exact quadratic functional}
+For \(P D_0(f)=\E D_0(Tf)\) and \(P_R D_0(f)=\E D_0(T_R f)\), we claim
+\begin{equation}\label{energy}
+ M(f)=-\iint |y-z|^\gamma f(y)f(z)\,\dd y\dd z,\qquad PM=\tfrac12 M .
+\end{equation}
+First \(M(f)>0\) off zero. Indeed, with
+\(c=\int(1-\cos k_1)|k|^{-d-\gamma}\,\dd k\in(0,\infty)\),
+rotation, scaling and \(\int f=0\) give
+\[
+ cM(f)=\int|\widehat f(k)|^2|k|^{-d-\gamma}\,\dd k .
+\]
+Fubini before cancellation follows from \eqref{tail}. Also
+\(M\lesssim N^2\) and \(M\) is weakly continuous on bounded balls by the
+same kernel truncation as in Step~4.
+
+Write \(J_R(f)\) for the expected full variance \eqref{potential} with
+initial measure the image of \(f(y)\dd y\) by \(y\mapsto Ry\). Then
+\begin{equation}\label{JR}
+ J_R(f)=-\iint g(R|y-z|) f(y)f(z)\,\dd y\dd z,\qquad
+ \sup_{N(f)\le1}|R^{-\gamma}J_R(f)-c_\chi M(f)|\longrightarrow0
+\end{equation}
+as \(R+\delta\to0\). In fact \(R^{-\gamma}g(Ru)\) is the integral in
+\eqref{potential} with \(\chi(Rz)\) and \(a_R(v)=R^{-\xi}a(Rv)\).
+For \(v>0\), \(a_R(v)\to a_*v^\xi\) by Fourier scaling. The integrand
+is bounded by \(C(v^{1-\xi}+v)\) by \eqref{heat}. This gives local
+uniform convergence to \(c_\chi u^\gamma\) for the integral, and
+\eqref{tail} makes the truncation uniform.
+
+The contribution of the first time interval is
+\[
+ B_R(f)=R^\gamma\int_0^1\iint\chi(R(y-z))
+       (S_{R,s}f)(y)(S_{R,s}f)(z)\,\dd y\dd z\,\dd s .
+\]
+Subtract \(\chi(0)\) by mass cancellation and use
+\(|\chi(x)-\chi(0)|\lesssim |x|^2\). By \eqref{tail}, \eqref{bounded}
+and Jensen at an integer power at least \(p/2\),
+\begin{equation}\label{block}
+ 0\le B_R(f),\qquad \E B_R(f)^{p/2}
+ \lesssim_p R^{p\ell}N(f)^p,\qquad
+ J_R(f)=\E B_R(f)+\E J_{\lambda R}(T_R f).
+\end{equation}
+The identity restarts the transport after time \(R^\gamma\). Translation
+of the centre disappears from \(q\). Divide by \(R^\gamma\), use
+\eqref{JR} at both scales and \eqref{bounded} for the random input.
+Since \(T_R f\to Tf\) in mean square and \(M\) is a bounded quadratic
+form, we get \(c_\chi M=\lambda^\gamma c_\chi PM\), proving \eqref{energy}.
+
+\step{6}{A functional at each order}
+Write \(m_1(f)=\int y f(y)\,\dd y\). In a regularised interval
+\(g_s=S_{R,s}f\), the vector \(m_1(g_s)\) is a martingale with covariance
+rate
+\begin{equation}\label{bracket}
+ D_s=\int|\widehat g_s(k)|^2 v_R(k)\Pi_k\,\nu(\dd k).
+\end{equation}
+Indeed integrate the particle equation in \(f(y)\dd y\) and average in
+\(B\). The molecular term averages to zero and the tracer term vanishes
+by mass cancellation. The isometry and \eqref{tail} and \eqref{bounded}
+justify the interchange. Dilation and passage to the limit give
+\(\E m_1(Tf)=\lambda^{-1}m_1(f)\).
+
+Fix \(p>0\), put \(G=N^p\), and define
+\[
+ b_n=\sup_{N(f)\le1}P^nG(f),\qquad
+ \rho=\lim_{n\to\infty}b_n^{1/n}=\inf_{n\ge1}b_n^{1/n}.
+\]
+Here \(b_{n+j}\le b_nb_j\) by homogeneity and independence.
+The radius is finite by \eqref{bounded}. For every weight we have
+\begin{equation}\label{lower}
+ \rho\ge r_p,\qquad
+ r_p=\begin{cases}
+ \lambda^{-p}, & p\ge1\ \text{or}\ d\ge3,\\
+ \lambda^{-2}, & 0<p<1,\ d=2 .
+ \end{cases}
+\end{equation}
+Choose a smooth compactly supported input of mass zero with \(m_1(f)\ne0\). For \(p\ge1\) use Jensen on
+\(\E m_1(f_n)=\lambda^{-n}m_1(f)\) and \(|m_1|\lesssim N\).
+For \(0<p<1,\ d=2\), first observe \(\sup_n\E I_2(f_n)<\infty\).
+Indeed \(L_1(f_n)\le L_1(f)\), and the particle estimate of Step~3 gives
+\[
+ \E\int |y|^2|Tf(y)|\,\dd y
+ \le\lambda^{-2}e^\eta\int(|y|^2+C_\eta)|f(y)|\,\dd y .
+\]
+Choose \(e^\eta<\lambda^2\) and iterate. Thus
+\(\lambda^{-2n}|m_1(f)|^2\le\E L_1(f_n)\,\E I_2(f_n)\) by
+Cauchy--Schwarz, while \(L_1(f_n)\le L_1(f)^{1-p}L_1(f_n)^p\).
+This proves the second bound.
+
+For \(d\ge3,\ 0<p<1\), use \eqref{bracket} and
+\(\operatorname{tr}D_s\ge(d-1)\|D_s\|_{\rm op}\). For \(a>0\) the
+Hessian of \(h(x)=(a+|x|^2)^{p/2}\) satisfies
+\[
+ D_s:D^2 h(x)=p(a+|x|^2)^{p/2-1}
+ \left(\operatorname{tr}D_s-(2-p)\frac{x^\top D_s x}{a+|x|^2}\right)\ge0 .
+\]
+It\^o's formula gives \(\E h(m_1(g_1))\ge h(m_1(f))\), with integrability
+from \eqref{bounded} at fixed cutoffs. Send \(a\downarrow0\), dilate
+and pass to \(T\). Iterating \(\E|m_1(Tf)|^p\ge\lambda^{-p}|m_1(f)|^p\)
+proves \eqref{lower}.
+
+\substep{Controlling weakly null inputs}
+Choose \(m\) even and large and \(\beta>\lambda^{d-m}\) so that
+\(\beta^{p/2}<r_p\). Use \eqref{defect} with \(2j\ge p\), choosing \(D\)
+accordingly. These choices work simultaneously for any fixed finite set of orders
+by taking the strongest requirements. Use \(G,b_n,\rho\) for the
+resulting norm. If \(u_i\rightharpoonup0\) in \(X_m\),
+\eqref{rate}, \eqref{defect} and Jensen give
+\begin{equation}\label{weak}
+ \limsup_i PG(u_i)\le\beta^{p/2}\limsup_i G(u_i).
+\end{equation}
+The same holds with \(P_{R_i}\) if \(R_i+\delta_i\to0\), by
+\eqref{rate}. Also, for any \(a\in(\beta^{p/2},r_p)\),
+\begin{equation}\label{rough}
+ PG\le a G+C\|\,\cdot\,\|_2^p ,
+\end{equation}
+by raising \eqref{defect} to \(p/2\), using the pathwise \(U\) bound
+and \((x+y)^{p/2}\le(1+\epsilon)x^{p/2}+C_\epsilon y^{p/2}\).
+
+\substep{Construction}
+For \(t>\rho\) define
+\[
+ H_t=\sum_{n\ge0}t^{-n}P^nG,\qquad
+ c_t=\sup_{N(f)\le1}H_t(f),\qquad F_t=H_t/c_t .
+\]
+The series converges uniformly on the unit ball. If \(c_t\) stayed
+bounded by \(C\) as \(t\downarrow\rho\), then
+\(G\le H_\rho\le CG\) and
+\(PH_\rho=\rho(H_\rho-G)\le\rho(1-1/C)H_\rho\).
+Iteration contradicts the definition of \(\rho\).
+
+Put \(b=\max(1,p)\). By Minkowski when \(p\ge1\) and subadditivity of
+\(x^p\) when \(p<1\),
+\[
+ |F_t(u)^{1/b}-F_t(v)^{1/b}|
+ \le F_t(u-v)^{1/b}\le N(u-v)^{p/b}.
+\]
+Separability and this common modulus give a subsequence
+\(t_i\downarrow\rho\) with pointwise limit \(F_{t_i}\to F\).
+From \(F_t=G/c_t+t^{-1}PF_t\) by dominated convergence,
+\begin{equation}\label{eigen}
+ PF=\rho F,\qquad 0\le F\le G,\qquad F(cu)=|c|^p F(u).
+\end{equation}
+The same modulus inequality holds for \(F\), so its zero set is a closed
+linear subspace. If \(F\equiv0\), choose \(N(u_i)\le1\) with
+\(F_{t_i}(u_i)\to1\). Along a subsequence \(u_i\rightharpoonup u\).
+The Hilbert norm gives \(\limsup N(u_i-u)\le1\), and the modulus gives
+\(F_{t_i}(u_i-u)\to1\). But the recursion and \eqref{weak} bound this
+upper limit by \(\beta^{p/2}/\rho<1\).
+
+\substep{Continuity and the scale error}
+Writing \(d_p=\lambda^{dp/2}>1\), iteration of \eqref{rough} gives
+\begin{equation}\label{interpolate}
+ F(h)\le\rho^{-k}P^kG(h)
+ \le(a/\rho)^k G(h)+C(d_p/\rho)^k\|h\|_2^p .
+\end{equation}
+Indeed \(P\|\,\cdot\,\|_2^p\le d_p\|\,\cdot\,\|_2^p\) and \(a<1\).
+For \(u_i\rightharpoonup0\) take \(h=Tu_i\), average and let \(i\to\infty\)
+then \(k\to\infty\). Equations \eqref{rate} and \eqref{eigen} give
+\(F(u_i)\to0\). By the modulus \(F\) is weakly continuous on bounded balls.
+
+Next take \(h=T_R f-Tf\) and \(v=R+\delta\).
+The expectations of \(G(h)\) and \(\|h\|_2^p\) are bounded by \(CG(f)\)
+and \(Cv^{\alpha_p}G(f)\). Taking \(k=\lfloor c\log(1/v)\rfloor\)
+with \(c>0\) small gives \(\E F(h)\lesssim v^{\alpha'}G(f)\) for some
+\(\alpha'>0\). The modulus above, applied in \(L^b(\Omega)\), gives
+\[
+ |(P_RF(f))^{1/b}-(PF(f))^{1/b}|
+ \le(\E F(h))^{1/b}.
+\]
+Both terms are \(O(G(f)^{1/b})\), so for some \(\eta>0\),
+\begin{equation}\label{perturb}
+ |P_R F-\rho F|\le C(R+\delta)^\eta G .
+\end{equation}
+
+\step{7}{Deformations and positivity}
+Let \(\mathcal G\) consist of finite compositions of time-one flows of
+smooth compactly supported divergence-free fields vanishing near zero.
+For every real function \(\Psi\) weakly continuous on bounded balls we prove
+\begin{equation}\label{support}
+ \Psi(Tf)=0\ \text{a.s.}\quad\Longrightarrow\quad
+ \Psi(\Phi\push g)=0\quad
+ (\Phi\in\mathcal G,\ g\in\operatorname{supp}\operatorname{Law}(Tf)).
+\end{equation}
+Support here is for the norm topology of \(X_m\). It contains a nonzero
+point for \(f\ne0\) by \eqref{energy} and separability.
+
+\substep{Shifting the final interval}
+Fix \(\Phi\). During the last fraction \(h\) of a regularised step run
+its generating fields successively in accelerated time, conjugating by
+the final dilation. Thus before dilation the desired map is
+\(y\mapsto\lambda\Phi(y/\lambda)\). A conjugated field \(b\) run for
+time \(h'\) requires the deterministic Fourier control
+\(\widehat b(k)/(h'\sqrt{v_R(k)})\). It adds drift
+\((b(y)-b(0))/h'=b(y)/h'\) since \(b\) is solenoidal. Its squared cost is
+\[
+ \frac1{h'}\int|\widehat b(k)|^2/v_R(k)\,\nu(\dd k)\le C_b/h'
+\]
+by rapid decay and \(\eps/R\le1\). Taking equal subintervals gives total
+cost at most \(C_\Phi/h\). By the Cameron--Martin formula the shifted law
+has density of \(L^2\) norm at most \(\exp(C_\Phi/(2h))\). For fixed \(h\),
+\(\Psi(T_R f)\to0\) in probability under the original law, hence also under
+this shift by Cauchy--Schwarz.
+
+Couple free and shifted outputs using the same history and noises.
+In accelerated time the shifted particle follows the prescribed ODE
+plus a martingale of trace rate \(\lesssim h(1+|Y|^\xi)\).
+Doob's inequality, the particle moment bound and Gronwall bound the
+root mean square endpoint error from the ODE by
+\(C_\Phi\sqrt h(1+|y|)\) from \(y\). The free endpoint has the same
+estimate relative to \(y\). Integrate against the incoming absolute
+density using \eqref{tail} and \eqref{bounded}. For every smooth compact
+test, the expected absolute discrepancy between the shifted output and
+\(\Phi\push(T_R f)\) is \(O(\sqrt h)\), uniformly in the cutoffs.
+
+Both outputs have uniformly bounded fourth moments of \(N\) by
+\eqref{bounded} with drift and boundedness of \(\Phi\push\) on \(X_m\).
+Discard the complement of a large ball by Markov's inequality. On this
+weakly compact ball a countable separating family of smooth compact
+tests metrises the weak topology, so finitely many tests control \(\Psi\)
+to any prescribed accuracy by uniform continuity. First sending
+\(R+\delta\to0\) at fixed \(h\), then \(h\downarrow0\), gives
+\(\Psi(\Phi\push Tf)=0\) almost surely. Norm continuity gives \eqref{support}.
+
+\substep{Averaging on a set}
+For \(g\in X_m\) and any bounded connected open \(D_0\), write
+\[
+ A_{D_0}g=\one_{D_0^c}g+\one_{D_0}\,\frac1{|D_0|}\int_{D_0}g .
+\]
+We prove that \(A_{D_0}g\) is in the weak closure of the orbit of \(g\)
+under the subgroup generated by flows supported compactly in
+\(D_0\setminus\{0\}\).
+This orbit is bounded in \(X_m\), since outside \(D_0\) the functions
+agree and inside they preserve the unweighted \(L^2\) norm.
+Its weak closure is compact and invariant under each such flow.
+Minimise the \(L^2(D_0)\) norm on it and call a minimiser \(v\).
+
+If \(v\) is nonconstant, there is a small ball in \(D_0\setminus\{0\}\)
+on which it is nonconstant, since this set is connected for \(d\ge2\).
+Choose Lebesgue points \(x,y\) of different values close enough that a
+ball about \(z=(x+y)/2\) containing both is still compactly inside
+\(D_0\setminus\{0\}\). In a two-plane containing \(x-y\) let \(J\)
+generate unit rotation, zero on the orthogonal complement. The field
+\[
+ b(u)=\pi\psi(|u-z|^2)J(u-z)
+\]
+with a smooth radial cutoff supported in that ball and equal to one near
+the common radius is divergence free. Its time-one map \(\Phi\) exchanges
+neighbourhoods of the two points by a rigid half-turn, so
+\(\Phi\push v\ne v\).
+
+The same closure contains \((v+\Phi\push v)/2\). Indeed multiply \(b\)
+by \(p_j(j|u-z|^2)\), with smooth one-periodic \(p_j\) equal to one
+on half the period and zero on the other half apart from transitions
+of vanishing length. These fields are solenoidal and preserve radius.
+On the plateaux the maps are \(\Phi\) and the identity. In polar
+coordinates the two indicators converge weak-star to \(1/2\) against
+integrable functions of squared radius, first on intervals and then
+by approximation. The transitions have vanishing volume in the ball,
+so Cauchy--Schwarz removes them for bounded tests. The uniform norm
+bound gives weak convergence in \(X_m\). This average has strictly
+smaller \(L^2(D_0)\) norm, a contradiction. Thus \(v\) is constant
+on \(D_0\), and preservation of the integral identifies it as \(A_{D_0}g\).
+
+\substep{Positivity}
+For \(g\ne0\), let \(E\) be the closed linear span of its orbit.
+It is invariant under \(\mathcal G\) and weakly closed. Hence
+\(A_{D_0}v\in E\) whenever \(v\in E\).
+For equal balls \(B,C\) with disjoint closures, joining them by a tube
+of vanishing volume gives \(A_{B\cup C}g\in E\) by norm convergence on
+a fixed bounded set. Subtract this from \(A_B A_C g\).
+If the two means of \(g\) differ then \(\one_B-\one_C\in E\).
+Any continuous annihilator of \(E\) extends to the weighted \(L^2\)
+space and is represented against Lebesgue measure by a locally \(L^2\)
+function \(w\). Shrinking the balls at common Lebesgue points shows
+\(w(x)=w(y)\) whenever \(g(x)\ne g(y)\). Comparing with a third point
+of different value gives equality also when \(g(x)=g(y)\), since \(g\)
+is nonconstant. Thus \(w\) is constant and annihilates \(X_m\), proving
+\(E=X_m\).
+
+If \(F(f)=0\) for \(f\ne0\), then \(F(Tf)=0\) almost surely by
+\eqref{eigen}. Its zero set is a closed linear space, so \eqref{support}
+and the span argument would give \(F\equiv0\). Hence
+\begin{equation}\label{positive}
+ F(f)>0\qquad(f\ne0).
+\end{equation}
+
+\substep{Halving a profile}
+We also need the nonlinear relation in \eqref{support} at \(g/2\).
+In a cube \(D_0=(-L_0,L_0)^d\) let
+\[
+ D_j=D_0\cap\big(\{\sin(jy_1)>0\}\cup\{|y_2|<1/j\}\big).
+\]
+The thin strip connects every slab, and \(\one_{D_j}\) tends weak-star
+to \(\one_{D_0}/2\) in \(L^\infty\). Thus
+\(A_{D_j}g\rightharpoonup(g+A_{D_0}g)/2\) with uniform bounds at fixed
+\(L_0\). By the averaging result and weak continuity, \(\Psi\) vanishes
+at this limit. As \(L_0\to\infty\), \(A_{D_0}g\to0\) in \(X_m\).
+Indeed the outer tail vanishes, and the squared norm of the constant
+part is bounded, using \(\int g=0\), by
+\[
+ C L_0^{m-d}\left|\int_{D_0^c}g\right|^2
+ \lesssim \int_{D_0^c}|y|^m g(y)^2\,\dd y\longrightarrow0 .
+\]
+Norm continuity now gives \(\Psi(g/2)=0\).
+
+\step{8}{Comparison of moments}
+Restore the order in the notation by writing \(G_p=N^p\), \(F_p=F\),
+\(\rho_p=\rho\). We have \(PF_p=\rho_p F_p\) and \(0<F_p\le G_p\)
+off zero.
+Choose \(\beta^{p/2}<a_p<\rho_p\). For sufficiently small \(R+\delta\),
+\begin{equation}\label{drift}
+ PG_p\le a_pG_p+B_p F_p,\qquad
+ P_R G_p\le a_pG_p+B_p F_p .
+\end{equation}
+Otherwise take \(N(u_i)=1\) violating the bound with \(B_p=i\) and,
+for the second inequality, \(R_i+\delta_i\to0\).
+By \eqref{bounded} we have \(F_p(u_i)\to0\), so every weak limit is zero
+by positivity and weak continuity. This contradicts \eqref{weak} for the corresponding operators.
+
+Fix \(f\ne0\). Choose \(C_f>0\) so \(G_p(f)\le C_f F_p(f)\) and
+\(a_p C_f+B_p\le\rho_p C_f\). Induction gives
+\[
+ \E G_p(f_n)\le C_f\E F_p(f_n)=C_f\rho_p^n F_p(f).
+\]
+Let \(D_0\) be nonnegative, homogeneous of degree \(p\), bounded by
+a multiple of \(G_p\), weakly lower semicontinuous on bounded balls and
+positive off zero. On the weakly compact set
+\(\{G_p\le1,\ F_p\ge1/K\}\), \(K=2C_f\), its minimum is positive and \(F_p\) is bounded.
+Normalising by \(N\) gives \(D_0\ge c_K F_p\) where \(G_p\le K F_p\).
+Consequently
+\begin{equation}\label{compare}
+ D_0\ge c_K(F_p-G_p/K),\qquad
+ \E D_0(f_n)\asymp_f \rho_p^n .
+\end{equation}
+Indeed the subtracted term costs at most half the mean of \(F_p\).
+This applies to \(L_1^p\) and to \(M^{p/2}\) by \eqref{tail},
+weak lower semicontinuity of a continuous norm and Step~5. Thus
+\begin{equation}\label{two}
+ \E A_n^p\asymp_{p,f}\rho_p^n\asymp_{p,f}\E M(f_n)^{p/2}.
+\end{equation}
+Using the same smooth input identifies \(\rho_p\) independently of all
+sufficiently large weights. It depends only on the law of \(T\) and \(p\).
+Equation \eqref{energy} gives \(\E M(f_n)=2^{-n}M(f)\), so
+\(\rho_2=1/2\) and \(\tau_2=\gamma\). More generally \eqref{two} gives
+\(\tau_p=-\log_\lambda\rho_p\). For \(Z_n=2^n M(f_n)/M(f)\),
+\eqref{energy} gives the mean-one martingale property by conditioning, and
+\[
+ \frac{\E A_n^p}{(\E A_n^2)^{p/2}}
+ \asymp_{p,f}(2^{p/2}\rho_p)^n
+ \asymp_{p,f}\E Z_n^{p/2}.
+\]
+Taking logarithms and dividing by \(n\log\lambda\) gives
+\(\Delta_p=pH-\tau_p\) with error \(O_{p,f}(1/n)\) for either expression.
+
+\step{9}{Strict inequalities between orders}
+Take \(0\le u<v\), \(0<t<1\) and \(s=tu+(1-t)v\), using common
+weights for the positive orders. Put \(F_0\equiv1,\ \rho_0=1,\ \tau_0=0\)
+and set
+\[
+ W=F_u^t F_v^{1-t},\qquad \Lambda=\rho_u^t\rho_v^{1-t},\qquad
+ D_0=\Lambda W-PW .
+\]
+H\"older gives \(D_0\ge0\). Equality at \(f\ne0\) requires
+\(F_u(Tf)=cF_v(Tf)\) almost surely with deterministic \(c>0\),
+since both means are positive. By Step~7 this holds at a nonzero support
+point \(g\) and at \(g/2\). Strict positivity and the two different
+degrees make this impossible.
+
+The function \(PW\) is weakly continuous on bounded balls. Indeed if
+\(h_i\rightharpoonup h\), then for \(q=u,v\) positive,
+\(\E F_q(T(h_i-h))=\rho_q F_q(h_i-h)\to0\).
+The modulus of Step~6 gives convergence of the \(1/\max(1,q)\) powers
+in \(L^{\max(1,q)}\), hence \(F_q(Th_i)\to F_q(Th)\) in \(L^1\).
+For \(q=0\) this is automatic. Use
+\(|x^t-y^t|\le|x-y|^t\) for \(x,y\ge0\) and H\"older on the product.
+Thus \(D_0\) satisfies \eqref{compare} at order \(s\).
+Writing \(w_n=\E W(f_n)\) gives
+\[
+ w_{n+1}=\Lambda w_n-\E D_0(f_n)
+ \le\Lambda w_n-c_f\rho_s^n .
+\]
+If \(\rho_s\ge\Lambda\), the nonnegative sequence
+\(\Lambda^{-n}w_n\) decreases by at least \(c_f/\Lambda\) each step.
+Therefore
+\begin{equation}\label{gap}
+ \rho_s<\Lambda,\qquad \tau_s>t\tau_u+(1-t)\tau_v,\qquad
+ \rho_{p/2}<\sqrt{\rho_p}\quad(p>0).
+\end{equation}
+Taking \(u=0\) shows \(\tau_p/p\) strictly decreases. Also \(\tau_p\)
+is nondecreasing since \(A_n\le A_0\) and \eqref{two} holds. If two distinct orders gave equal values, monotonicity would force
+constancy between them, contradicting strict concavity. This proves the stated bounds on \(\Delta_p\)
+by comparison with order two. By \eqref{lower},
+\(\tau_p\le p<p\ell\) when \(p\ge1\) or \(d\ge3\).
+The equality \(\tau_p=p\ell\) can occur at most once.
+
+\step{10}{The first interval from two points}
+At positive cutoffs define \(S_{R,s},T_R,B_R\) on finite signed measures
+by the same averaged pushforwards and covariance integral. In units of
+its separation \(r\), the physical dipole is \(u_0=\delta_e-\delta_0\). Write \(u_1=T_r u_0\) for the output after
+time \(r^\gamma\), with \(\kappa/r^\xi\le1\). We prove, uniformly,
+\begin{equation}\label{start}
+ \E N(u_1)^q\lesssim_q1\quad(q>0),\qquad
+ \E F_p(u_1)\gtrsim_p1,\qquad
+ \E B_r(u_0)^{p/2}\lesssim_p r^{p\ell}.
+\end{equation}
+
+First smooth one of the atoms into a probability density supported in a
+ball of radius \(1/2\) about it. For an undilated transition \(S\)
+over an interval of length \(s\le1\) in these coordinates, a nonnegative
+incoming \(h\in L^1\cap L^2\) and an integer \(k\ge1\),
+\[
+ \E[U(Sh)^k\mid\text{past}]
+ \le\big(C(k/s)^{d/\gamma}L_1(h)^2\big)^k .
+\]
+Indeed split the interval into \(k\) equal pieces. By pathwise contraction
+the final \(k\)-th power is at most the product of the \(k\) endpoint
+energies. Condition backwards using \eqref{heatU} and conservation of mass.
+
+Now let \(h\) be the output at time \(1/2\), \(S\) the second half and
+\(g=Sh\). As \(S\) averages volume-preserving transports, \(g^2\le S(h^2)\)
+by Jensen. The mollifier is bounded, so \(L^\infty\) contraction gives
+\(h^2\in L^1\cap L^2\).
+The preceding estimate on each half gives
+\[
+ \E\left(\int g^4\right)^k\le \E U(S(h^2))^k
+ \lesssim_k \E U(h)^{2k}\lesssim_k 1 .
+\]
+For \(w(y)=D+|y|^m\), H\"older gives
+\[
+ N(g)^2=\int w g^2
+ \le\left(\int w^{3/2}g\right)^{2/3}\left(\int g^4\right)^{1/3}.
+\]
+The first integral has all moments uniformly by Jensen for a probability
+measure and the particle estimates of Step~3. This proves the weighted
+bound independently of the mollifier. At fixed cutoffs the outputs
+converge against compact tests by flow continuity. The weighted norm,
+extended by infinity on measures without such a density, is lower
+semicontinuous by its dual description on compact tests. Fatou, subtraction
+of the two outputs and dilation give the first bound of \eqref{start}.
+
+The particle martingale gives \(\E m_1(u_1)=e/\lambda\).
+The first bound and \(|m_1|\lesssim N\) therefore give probability bounded
+below for \(\{N(u_1)\le C,\ |m_1(u_1)|\ge1/(2\lambda)\}\) with \(C\)
+large. On this weakly compact set \(F_p\) has positive minimum.
+Finally, for \(0\le s\le1\), \(I_2(S_{r,s}u_0)\) has all moments
+bounded uniformly by the same particle estimates for the two atoms.
+Subtracting \(\chi(0)\) as in \eqref{block} gives the last bound.
+
+\step{11}{Accumulating the scale errors}
+Fix \(p>0\). Use a common weight for \(p,p/2\), and let
+\[
+ R_j=\lambda^j r,\qquad t_j=R_j^\gamma-r^\gamma,\qquad
+ n=\lfloor\log_\lambda(R_*/r)\rfloor,\qquad R_*/\lambda<R_n\le R_* .
+\]
+We take \(r\) small enough that \(n\ge2\). Since
+\(t_{j+1}-t_j=R_j^\gamma\), the profiles in the moving frame satisfy
+\(u_{j+1}=T_{R_j}u_j\) with fresh noise. Work at positive cutoffs with
+\(\eps^\xi\le\kappa\le b r^\xi\). Fix \(q\in\{p,p/2\}\).
+Starting at any \(i\ge1\), put
+\[
+ g_j=\rho_q^{i-j}\E G_q(u_j),\qquad h_j=\rho_q^{i-j}\E F_q(u_j)
+ \quad (i\le j\le n),
+\]
+where both expectations may also be conditional on \(\mathcal H_{t_i}\).
+For small \(R_*,b\), \eqref{drift} and \eqref{perturb} give
+\[
+ g_{j+1}\le A g_j+B h_j,\qquad
+ |h_{j+1}-h_j|\le e_j g_j,\qquad
+ A=a_q/\rho_q<1,\quad B=B_q/\rho_q,\quad
+ e_j=C(R_j+\kappa/R_j^\xi)^\eta .
+\]
+Since \(R_j\le R_*\lambda^{j-n}\) and
+\(\kappa/R_j^\xi\le b\lambda^{-j\xi}\), two geometric series give
+\(E_*=\sum_{j<n}e_j\lesssim R_*^\eta+b^\eta\), uniformly in \(r,n\).
+
+Take \(C_0\ge\max\{1,2B/(1-A)\}\) and \(C_0 E_*\le1\).
+Starting from \(h_i\le g_i\), induction gives
+\(g_j\le C_0 g_i,\ |h_j-h_i|\le C_0 E_*g_i\).
+Indeed telescope the second recursion and use \(h_j\le2g_i\) in the
+first. Conditionally this proves
+\begin{equation}\label{upper}
+ \E[G_q(u_j)\mid\mathcal H_{t_i}]
+ \le C_0\rho_q^{j-i}G_q(u_i) .
+\end{equation}
+Unconditionally at \(i=1,\ q=p\), \eqref{start} gives
+\(g_1\le C_1,\ h_1\ge c_1>0\). Decrease \(R_*,b\) so
+\(C_0 E_* C_1\le c_1/2\). Absorbing the fixed factor \(\rho_p^{-1}\)
+in constants yields
+\begin{equation}\label{propagate}
+ \E G_p(u_j)\le C_2\rho_p^j,\qquad
+ \E F_p(u_j)\ge c_2\rho_p^j\qquad(1\le j\le n).
+\end{equation}
+All constants in \eqref{propagate} remain valid if \(R_*,b\) decrease.
+
+\step{12}{The contribution of one interval}
+Let \(B_j=B_{R_j}(u_j)\) for \(0\le j<n\).
+We prove the matching bounds
+\begin{equation}\label{interior}
+ \E B_j^{p/2}\asymp_p R_j^{p\ell}\rho_p^j\qquad(1\le j<n).
+\end{equation}
+The upper bound follows from \eqref{block} and \eqref{propagate}.
+For the lower bound fix \(K=2C_2/c_2\) and normalise on
+\(\mathcal C=\{N\le1,\ F_p\ge1/K\}\). This set is weakly compact
+and excludes zero.
+
+For \(f\in\mathcal C\), \(g_s=S_{R,s}f\), the Taylor expansion at zero
+and mass cancellation give, uniformly for \(\delta\le1\),
+\begin{equation}\label{taylor}
+ R^{-2\ell}\E B_R(f)
+ =c\int_0^1\E|m_1(g_s)|^2\,\dd s+o(1)
+ \quad(R\downarrow0),\qquad c=-\partial_{11}\chi(0)>0 .
+\end{equation}
+Indeed the nonnegative, radial, nonzero Schwartz spectrum gives
+\(c=\int k_1^2\widehat\chi(k)\,\nu(\dd k)>0\).
+The kernel \(R^{-2}(\chi(Rz)-\chi(0))\) tends locally uniformly to
+\(-c|z|^2/2\) and is bounded by \(C|z|^2\). Equations \eqref{tail}
+and \eqref{bounded} control the tails uniformly. The quadratic term
+integrates to \(c|m_1(g_s)|^2\).
+
+There is a fixed annulus \(A=\{1/a\le|k|\le a\}\) with
+\(\inf_{f\in\mathcal C}\int_A|\widehat f|^2\,\dd\nu>0\).
+These integrals are weakly continuous on the ball by dominated convergence
+and \eqref{tail}. As \(a\) increases the sets where they are positive
+cover \(\mathcal C\) by Fourier uniqueness, so compactness suffices.
+The particle isometry and Step~3 give
+\(\E|Y_s^y-y|\lesssim\sqrt s(1+|y|)\). Consequently
+\[
+ \sup_{k\in A}|\E\widehat g_s(k)-\widehat f(k)|
+ \lesssim_A\sqrt s\,N(f).
+\]
+On \(A\), \(v_R\) is bounded below uniformly since \(R,\eps/R\le1\).
+Thus Jensen and \eqref{bracket} give
+\(\E\operatorname{tr}D_s\gtrsim_K1\) for \(0\le s\le s_0\) with
+a fixed \(0<s_0<1/2\). By It\^o isometry,
+\[
+ \E|m_1(g_s)|^2=|m_1(f)|^2+\int_0^s\E\operatorname{tr}D_t\,\dd t
+ \gtrsim_K1\qquad(1/2\le s\le1).
+\]
+Hence \(X=R^{-2\ell}B_R(f)\) satisfies \(\E X\ge c_0>0\) for small
+\(R\), and \(\E X^2\le C\) by \eqref{block} at order four.
+Cauchy--Schwarz gives
+\(\mathbb P(X\ge c_0/2)\ge c_0^2/(4C)\).
+This yields \(\E X^{p/2}\gtrsim_{p,K}1\) even for \(p<1\).
+
+By homogeneity and \(F_p\le G_p\), as in \eqref{compare}, for every
+input in \(X_m\) we have
+\[
+ \E B_R(f)^{p/2}\ge c_{p,K} R^{p\ell}
+          \big(F_p(f)-G_p(f)/K\big).
+\]
+Decrease \(R_*\) once more to meet the smallness requirement. Applying
+this bound conditionally and then \eqref{propagate} gives \eqref{interior}.
+
+\step{13}{Summing the intervals}
+Write \(V=\sum_{j=0}^{n-1}B_j+C_n\), where \(C_n\) is the remaining
+variance after \(t_n\). Given \(\mathcal H_{t_n}\), translating the fresh
+velocity by the current tracer position preserves its law. Thus we restart
+with the image of \(u_n(y)\dd y\) by \(y\mapsto R_n y\), whose \(I_2\)
+is at most \(C N(u_n)\). By \eqref{moments}, \eqref{propagate} and
+\eqref{start},
+\[
+ \E C_n^{p/2}\lesssim_p\rho_p^n,\qquad
+ \E B_0^{p/2}\lesssim_p r^{p\ell}.
+\]
+Put \(a=p/2,\ b_r=r^{p\ell},\ Q=\lambda^{p\ell}\rho_p\).
+The interior moments in \eqref{interior} are comparable to \(b_r Q^j\),
+and \(b_r Q^n=R_n^{p\ell}\rho_p^n\asymp\rho_p^n\).
+Since every contribution is nonnegative,
+\[
+ \max_{1\le j<n}\E B_j^a\le \E V^a
+ \lesssim_p
+ \begin{cases}
+ b_r\sum_{j=0}^n Q^j,&a\le1,\\[2pt]
+ b_r\big(\sum_{j=0}^n Q^{j/a}\big)^a,&a>1 .
+ \end{cases}
+\]
+The upper bounds use subadditivity and Minkowski respectively.
+For \(Q\ne1\) the terms at \(1,n-1\) give the matching lower bound.
+Thus \(\E V^a\asymp_p\max\{r^{p\ell},\rho_p^n\}\).
+
+\substep{Equal powers}
+If \(Q=1\), then \(p<1\) by Step~9 and the upper bound is \(O(n b_r)\).
+Put \(X_j=B_j^a\) for \(1\le j<n\), so \(\E X_j\asymp b_r\).
+For \(i<j\), \(X_i\) is measurable at \(t_{i+1}\).
+Use \eqref{block} at \(t_j\) and \eqref{upper} from \(i+1\) to \(j\)
+at order \(p/2\). Then Cauchy--Schwarz and \eqref{propagate} give
+\begin{align*}
+ \E\sqrt{X_i X_j}
+ &\lesssim R_j^{p\ell/2}\rho_{p/2}^{\,j-i-1}
+ \big(\E X_i\big)^{1/2}\big(\E G_p(u_{i+1})\big)^{1/2}\\
+ &\lesssim b_r\left(\rho_{p/2}/\sqrt{\rho_p}\right)^{j-i-1}.
+\end{align*}
+Here \(\lambda^{p\ell}=\rho_p^{-1}\). The ratio is strictly below
+one by \eqref{gap}, so \(\E(\sum_j\sqrt{X_j})^2\lesssim n b_r\).
+Finally,
+\[
+ n b_r\lesssim\E\sum_j X_j
+ \le\big(\E\max_j X_j\big)^{1/2}
+     \left(\E\Big(\sum_j\sqrt{X_j}\Big)^2\right)^{1/2}.
+\]
+It follows that \(\E V^a\ge\E\max_j X_j\gtrsim n b_r\).
+
+\substep{Removal of the cutoffs}
+For each fixed small \(r\) the estimates hold for all sufficiently small
+cutoffs. Use Step~2 and \eqref{moments} for the dipole. Since
+\(\rho_p^n=(r/R_n)^{\tau_p}\asymp r^{\tau_p}\) and
+\(n\asymp\log(1/r)\), we obtain
+\[
+ S_p(r)\asymp_p
+ \begin{cases}
+   r^{\tau_p},&\tau_p<p\ell,\\
+   r^{p\ell}\log(1/r),&\tau_p=p\ell,\\
+   r^{p\ell},&\tau_p>p\ell .
+ \end{cases}
+\]
+Taking logarithms gives \(\zeta_p=\min\{\tau_p,p\ell\}\), because
+\(\log\log(1/r)=o(\log(1/r))\).
+By \eqref{second}, \(S_2(r)^{p/2}\asymp r^{pH}\). Division gives the
+claimed normalised formula since
+\(pH-\zeta_p=\max\{pH-\tau_p,-p\}=\max\{\Delta_p,-p\}\).
+\end{proof}
+\end{document}
+
