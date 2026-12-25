@@ -1,0 +1,118 @@
+<h3 class="unnumbered" id="flatness">1. Flatness of a scalar increment</h3>
+
+<p>How much do unusually large increments contribute as the distance \(r\) shrinks? For a passive scalar \(\theta\) with stationary increments, fix a unit vector \(e\) and write
+<span class="math display">\[
+  \delta_r\theta=\theta(x+re)-\theta(x),\qquad
+  S_p(r)=\mathbb E|\delta_r\theta|^p .
+\]</span>
+The <em>flatness</em>
+<span class="math display">\[
+  \mathcal A(r)=\frac{S_4(r)}{S_2(r)^2}
+\]</span>
+is the fourth moment of the normalised increment \(\delta_r\theta/\sqrt{S_2(r)}\). If this increment had the same distribution at every scale, its flatness would stay constant. The proposed scaling law predicts that it grows like \(r^{-\Delta_4}\) as \(r\downarrow0\).</p>
+
+<h3 class="unnumbered" id="transport">2. The same measurement on a transported profile</h3>
+
+<p>Fix a dimension \(d\ge2\), a velocity roughness \(0&lt;\xi&lt;2\) and an amplitude \(c_W&gt;0\). Set
+<span class="math display">\[
+  \gamma=2-\xi,\qquad H=\gamma/2,\qquad \lambda=2^{1/\gamma}.
+\]</span>
+The difference of two local averages of the scalar pairs it with a positive bump and a negative bump of equal mass. More generally, take any nonzero smooth, compactly supported real function \(f\) on \(\mathbb R^d\) with \(\int f=0\).</p>
+
+<p>One random map \(T\) transports this signed profile backwards, averages over molecular motion and divides positions by \(\lambda\). Take independent copies \(T_j\) and put
+<span class="math display">\[
+  f_0=f,\qquad f_n=T_n\cdots T_1 f,\qquad
+  A_n=\|f_n\|_1=\int_{\mathbb R^d}|f_n(y)|\,\mathrm dy .
+\]</span>
+Where the transported bumps overlap, opposite signs cancel. The positive mass left over is \(A_n/2\).</p>
+
+<p>The proposed intermittency formula is
+<span class="math display">\[
+  \mathcal A(r)\asymp r^{-\Delta_4},\qquad 0&lt;\Delta_4&lt;\gamma,
+\]</span>
+<span class="math display">\[
+  \boxed{\displaystyle
+    \Delta_4=\lim_{n\to\infty}\frac{1}{n\log\lambda}
+    \log\!\left(\frac{\mathbb E A_n^4}{(\mathbb E A_n^2)^2}\right).}
+\]</span>
+Here \(\mathbb E\) averages over the random maps. If every realisation left the same \(A_n&gt;0\), the ratio would be one, however small \(A_n\) became. The fourth moment gives extra weight to histories in which the two bumps remain unusually distinct.</p>
+
+<p>Starting at \(r=\lambda^{-n}\), it takes \(n\) steps to reach unit scale. At this distance the ratio inside the logarithm agrees with \(\mathcal A(r)\) up to positive constant factors, denoted by \(\asymp\). Dividing its logarithm by \(n\log\lambda=\log(1/r)\) gives the growth rate. The limit is independent of the initial profile and of the choice of smooth forcing within the model.</p>
+
+<h3 class="unnumbered" id="moment-orders">3. Other moment orders</h3>
+
+<p>For each real \(p&gt;0\), the decay rate of the transported profile and the scaling exponent of the scalar are related by
+<span class="math display">\[
+  \tau_p=-\lim_{n\to\infty}\frac{\log\mathbb E A_n^p}{n\log\lambda},
+\]</span>
+<span class="math display">\[
+  \zeta_p=\lim_{r\downarrow0}\frac{\log S_p(r)}{\log r}
+         =\min\{\tau_p,\,p(1+H)\}.
+\]</span>
+For \(p\ge1\) or \(d\ge3\), one has \(\zeta_p=\tau_p\). In particular, \(\tau_2=\gamma\) and \(\Delta_4=2\gamma-\tau_4\). The competing power \(p(1+H)\) comes from smooth forcing at scale \(r\). If the two powers coincide, the prediction is \(S_p(r)\asymp r^{\tau_p}\log(1/r)\).</p>
+
+<h3 class="unnumbered" id="scalar-model">4. The scalar model</h3>
+
+<p><em>Choice of cutoff.</em> The two-page note smooths the velocity at length \(h^2\) and sets the molecular diffusivity to \(h^{2\xi}\). The <a href="../paper/">main paper</a> keeps the velocity rough down to arbitrarily small scales, takes the diffusivity \(\kappa\) to zero independently and chooses time units with \(c_W=1\).</p>
+
+<p>For \(0&lt; h\le1\), let \(W_h\) and \(F\) be independent two-sided Brownian fields with spatial covariances per unit time \(Q_h\) and \(\chi\), respectively. Take \(\chi\) real, radial, positive definite, Schwartz and nonzero. To make the velocity incompressible, project onto the hyperplane perpendicular to each frequency \(k\ne0\) using \(\Pi_k=I-kk^\top/|k|^2\). With \(L=d+11\) and \(\nu(\mathrm dk)=(2\pi)^{-d}\mathrm dk\), set
+<span class="math display">\[
+  q_h(k)=\frac{c_W(1+h^4|k|^2)^{-L}}{(1+|k|^2)^{(d+\xi)/2}},
+\]</span>
+<span class="math display">\[
+  Q_h(z)=\int_{\mathbb R^d}\cos(k\cdot z)\,q_h(k)\Pi_k\,\nu(\mathrm dk).
+\]</span></p>
+
+<p>Starting from \(\theta_h(-a,\cdot)=0\), \(a&gt;0\), solve the Stratonovich equation
+<span class="math display">\[
+  \mathrm d\theta_h+\sum_{i=1}^d\partial_i\theta_h\circ\mathrm d W_h^i
+     =h^{2\xi}\Delta\theta_h\,\mathrm dt+\mathrm dF .
+\]</span>
+To obtain \(S_p(r)\), take the absolute \(p\)-th moment of the increment at time zero, then let \(a\to\infty\) followed by \(h\downarrow0\) at fixed \(r\).</p>
+
+<h3 class="unnumbered" id="one-step">5. How to construct one map \(T\)</h3>
+
+<p>One step takes a signed density at scale \(R\) to a density in units of \(\lambda R\). Work in coordinates relative to a tracer that moves with the velocity alone. One unit of backward time at scale \(R\) lasts \(R^\gamma\) in physical units. The next interval lasts twice as long since \(\lambda^\gamma=2\). To construct the common small-scale law, set \(R=h\) and let \(h\downarrow0\).</p>
+
+<p><strong>Rescale the velocity.</strong> In units of length \(h\) and time \(h^\gamma\), its spectral weight becomes
+<span class="math display">\[
+  v_h(k)=h^{-d-\xi}q_h(k/h)
+     =\frac{c_W(1+h^2|k|^2)^{-L}}{(h^2+|k|^2)^{(d+\xi)/2}}
+     \longrightarrow c_W|k|^{-d-\xi}.
+\]</span>
+Take centred, jointly Gaussian \(\mathbb R^d\)-valued fields \(U_h\). For \(0&lt; h,h'\le1\), \(s,t\in[0,1]\) and \(x,z\in\mathbb R^d\), prescribe their covariance by
+<span class="math display">\[
+  \begin{aligned}
+  &amp;\mathbb E\!\left[U_h(s,x)U_{h'}(t,z)^\top\right]\\
+  &amp;\quad=\min(s,t)\int_{\mathbb R^d}\cos(k\cdot(x-z))
+       \sqrt{v_h(k)v_{h'}(k)}\,\Pi_k\,\nu(\mathrm dk).
+  \end{aligned}
+\]</span>
+This uses the same random Fourier modes at all cutoffs within one step. Only differences of this field enter the particle motion.</p>
+
+<p><strong>Move each starting point.</strong> Use the same standard \(d\)-dimensional Brownian motion \(B\), independent of the fields, for all \(x\in\mathbb R^d\). In backward elapsed time \(s\in[0,1]\), solve the Itô equation with \(Y^{h,x}_0=x\),
+<span class="math display">\[
+  \mathrm dY^{h,x}_s
+    =\mathrm d_s U_h(s,Y^{h,x}_s)-\mathrm d_s U_h(s,0)
+      +\sqrt{2h^\xi}\,\mathrm dB_s .
+\]</span>
+Here \(\mathrm d_s U_h(s,y)\) is the time increment of the field evaluated at the current position \(y\). Subtracting its value at the origin removes the tracer’s motion. The rescaled diffusivity is \(h^{2\xi}h^\gamma/h^2=h^\xi\).</p>
+
+<p><strong>Average and rescale.</strong> Hold the velocity fixed and average only over \(B\). For every smooth compactly supported test function \(\varphi\), define \(T_h f\) by
+<span class="math display">\[
+  \int_{\mathbb R^d}\varphi(y)(T_h f)(y)\,\mathrm dy
+    =\int_{\mathbb R^d} f(x)\,\mathbb E_B\!\left[
+      \varphi\!\left(Y^{h,x}_1/\lambda\right)\right]\,\mathrm dx .
+\]</span>
+Equivalently, if \(g_h\) is the averaged density before changing units, then \((T_h f)(y)=\lambda^d g_h(\lambda y)\). The factor \(\lambda^d\) preserves mass. Rescaling alone leaves the \(L^1\) norm unchanged.</p>
+
+<p><strong>Remove the cutoff.</strong> Fix an even integer \(m&gt;d+4\). Let \(X_m\) consist of real densities of integral zero with finite weighted norm
+<span class="math display">\[
+  \|u\|_m^2=\int_{\mathbb R^d}(1+|y|^m)|u(y)|^2\,\mathrm dy .
+\]</span>
+For each \(u\in X_m\), define the random linear map \(T\) by the mean-square limit
+<span class="math display">\[
+  Tu=\lim_{h\downarrow0}T_hu,\qquad
+  \lim_{h\downarrow0}\mathbb E\|T_hu-Tu\|_m^2=0 .
+\]</span>
+The limit concerns the averaged density. It requires no limiting trajectory for a single particle. For each new \(T_j\), draw an independent family \((U_h)_{0&lt; h\le1}\) and apply the map to the preceding output.</p>
