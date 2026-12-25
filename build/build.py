@@ -1,7 +1,7 @@
-"""Regenerate the three GitHub Pages files with python3 build/build.py.
+"""Regenerate the GitHub Pages site with python3 build/build.py.
 
-The paper is typeset from to-read.tex and the other pages use the HTML
-fragments here. PDFs are linked in place and compiled separately. The
+The paper is typeset from to-read.tex and the overview uses the HTML
+fragment here. PDFs are linked in place and compiled separately. The
 conversion supports the environments in this manuscript, not arbitrary TeX.
 """
 from html import escape
@@ -11,7 +11,7 @@ import re
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 REPO = 'https://github.com/rosati-tom/Intermittency/blob/main/'
-PAGES = {'Overview': '', 'Paper': 'paper/', 'Notes': 'notes/'}
+PAGES = {'Overview': '', 'Paper': 'paper/'}
 TEMPLATE = (HERE / 'template.html').read_text(encoding='utf-8')
 
 
@@ -116,12 +116,10 @@ def paper():
     out.append('<h3 id="references">References</h3>\n<ul class="bib">')
     for key, text in entries:
         out.append(f'<li id="bib-{key}">[{key}] {prose(MATH.sub(typeset, text.strip()))}</li>')
-    out.append('</ul>\n<hr>\n<p><a href="../to-read.pdf">PDF</a> &nbsp;·&nbsp; <a href="../notes/">Notes</a></p>')
+    out.append('</ul>\n<hr>\n<p><a href="../to-read.pdf">PDF</a> &nbsp;·&nbsp; <a href="../">Overview</a></p>')
     return '\n'.join(out)
 
 
 if __name__ == '__main__':
     page('Overview', (HERE / 'overview.html').read_text(encoding='utf-8'))
-    page('Notes', (HERE / 'notes.html').read_text(encoding='utf-8') +
-         (HERE / 'formula.html').read_text(encoding='utf-8'))
     page('Paper', paper())
